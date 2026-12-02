@@ -54,7 +54,7 @@ The coefficients tell us the estimated effect of each independent variable on th
 
 Is this a useful model, based on what you've seen? Why?
 
-ANSWER HERE
+ANSWER HERE: I would say yes, this is a useful model, especially because the R-squared is 62.32%, which means that it explains 62.32% of the differences in wins in NFL teams. The overall model is also statistically significant, which means that the factors included do explain the wins. In this model, the points scored has the strongest statistical significant score of p = 0.00665, while the other two aren't statistically significant. This means that the points scored is the biggest predictor to whether a team will win or not. All that being said, I still don't think the model is perfect because of the residual standard error being 2. This residual could be because the model doesn't include other factors that could be influencing wins such as how many new players a team has, or how many hours they practiced. But it is still overall a useful model.
 
 ## Correlation Analysis
 
@@ -80,8 +80,10 @@ The results from our correlation analysis show the strength of the relationships
 
 Which of these three factors - Yards Gained, Takeaways and Points Scored - have the most impact on wins? Are there any that do not seem impactful at all?
 
-ANSWER HERE
+ANSWER HERE: Points scored has the most impact on wins with a correlation coefficient of .7078293 between points scored and wins. Takeaways has a .5704108 correlation relationship with wins, and yards gained has the weakest relationship with wins at .4430188. None of them seem to have no impact at all on wins. Overall, all three factors have some sort of impact on wins, with points scored having the largest.
 
 ## Using the Model (3 points)
 
 Without using the words "multiple regression model", describe how you could use this model to cover a team or game.
+
+Looking at the three factors (points scored, takeaways, and yards gained) and the wins a team has gotten in previous seasons would help me as a journalist then try and predict the performance of a team in the upcoming season. I could compare these predictions to other teams, and this might help me identify which teams to play close attention to. If a team's scoring is completely different than my prediction model, I would be able to look into why that is (whether they are doing better or worse) and potentially get a story from that. 
