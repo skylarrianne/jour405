@@ -1,6 +1,6 @@
 ---
 title: "Multiple Regression Analysis: Maryland Voter Turnout"
-name: "YOUR NAME HERE"
+name: "Skylar Mullin"
 ---
 
 # Introduction
@@ -26,7 +26,9 @@ head(md_turnout)
 
 Before building our model, let's explore the data to understand the variables and their relationships. Examine the correlation matrix to see how the independent variables relate to each other and to the dependent variable (voter turnout). Which variables seem to be correlated? Are there any that are not correlated at all? Also look at the multiple scatterplots. Which variables seem to have a linear relationship with the dependent variable? Which do not?
 
-ANSWER HERE
+ANSWER HERE: Looking at the correlation matrix below, there are multiple correlated relationships between voter turnout and each variables. The strongest is the percentage unemployed, which has a negative relationship of -.74 which means that counties that have a lot of unemployed people in that county don't tend to vote as much. Percentage Whit also has a pretty strong correlation, which means that the counties with a lot of white people tend to vote more. The weakest correlation is between the residents with bachelor's degree or higher, which has a positive correlation of .30.
+
+Based on the scatterplots, they all show some degree of a linear relationship, aka: all of them have some degree of correlation with the dependent variable "voter turnout". None of them have exactly a straight horizontal line on the plot, which would mean zero linear correlation.
 
 ```{r}
 # Summary statistics
@@ -87,7 +89,11 @@ The coefficients tell us the estimated effect of each independent variable on th
 
 Examine the output of the model, checking the coefficients, residuals, and overall model fit. How well does this multiple variable model predict turnout? Do any of the variables seem to be insignificant? Is this a useful model, based on what you've seen? Why?
 
-ANSWER HERE
+ANSWER HERE: For the residuals, the median is 0.000494 which means the model prediction is pretty accurate to what the actual voting turnout is. The coefficients for income, median age, and white percentage are all statistically significant because their p-values are below .05. Population, education, and unemployment are not statistically significant because their p-values are above .05. I found this interesting because the unemployment was one of the strongest linear relationships, so it is interesting to see that it is not statistically significant. 
+
+Overall, the model is a pretty good representation. The R-squared is 0.8539, which means that 85% of voter turnout is explained by the other independent variables listed. Even the adjusted R-squared is in the 80%. 
+
+While the model explains a large percentage (85%) of the variation in voter turnout, some of the variables it uses are not statistically significant. But I still think it's useful because there are some that do and the overall model is statistically significant according to the F-statsitic.
 
 ```{r}
 # Build initial model with all predictors
@@ -101,19 +107,19 @@ summary(initial_model)
 
 Create three alternative models by adding or removing variables to see if we can improve the model's performance. Turnout will always be the dependent variable, but you should alter the independent variables by removing or adding some. Then compare the models using adjusted R-squared values. Are any of the models significantly better than the others?
 
-ANSWER HERE
+ANSWER HERE: I chose to do one model based on the statistically significant variables, another based on the non-statistically significant variables, and one with the statistically significant variables + the unemployment because that variable stood out to me. Comparing all the models' adjusted R-squared, 1 and 2 were almost identical, which is interesting beucase I removed half the variables. 3 had the lowest of .59, which means that these 3 variables do not explain voter turnout very well, however, the variables become statistically significant. The last model 4, has the highest of .82, which is the highest performance of the all, even though it is only a small improvement. 
 
 ```{r}
 # Model 2
-model2 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model2 <- lm(turnout ~ income + median_age + pct_white, data = md_turnout)
 summary(model2)
 
 # Model 3
-model3 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model3 <- lm(turnout ~ pct_bachelors_higher + population + pct_unemployed, data = md_turnout)
 summary(model3)
 
 # Model 4
-model4 <- lm(turnout ~ REPLACE ME, data = md_turnout)
+model4 <- lm(turnout ~ income + pct_unemployed + pct_white + median_age, data = md_turnout)
 summary(model4)
 
 # Compare models
@@ -141,4 +147,4 @@ ggplot(model_comparison, aes(x = reorder(Model, Adjusted_R_squared), y = Adjuste
 
 Without using the words "multiple regression model", describe how you could use this analysis to cover an election or voter participation story.
 
-ANSWER HERE
+ANSWER HERE: This could be useful when covering an election because it helps identify which variables are correlated with voter turnout. I can see how the variables effect turnout and see whether there are things instated in that county that effects those variables. For example, if one county has big mansions and expensive homes, then that influences how many people with high income would be coming to live there, and I can see whether/ how it influences voter turnout. Similarly, if the county has more unemployed/homeless people, I can look into that effect on voter turnout. So using this model, I can investigate different counties and why they might have the demographics they do and compare that with their voter turnout.
