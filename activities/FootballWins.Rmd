@@ -87,3 +87,85 @@ ANSWER HERE: Points scored has the most impact on wins with a correlation coeffi
 Without using the words "multiple regression model", describe how you could use this model to cover a team or game.
 
 Looking at the three factors (points scored, takeaways, and yards gained) and the wins a team has gotten in previous seasons would help me as a journalist then try and predict the performance of a team in the upcoming season. I could compare these predictions to other teams, and this might help me identify which teams to play close attention to. If a team's scoring is completely different than my prediction model, I would be able to look into why that is (whether they are doing better or worse) and potentially get a story from that. 
+
+# Logistic Regression
+
+So far we've predicted a number: how many games a team wins. But many questions journalists ask have yes-or-no answers. Did the team make the playoffs? Did the candidate win? Did the bill pass? For outcomes like these, we use **logistic regression**. Instead of predicting a number of wins, it predicts the *probability* that something happens.
+
+## Creating a Yes/No Outcome
+
+Our data doesn't have a yes/no column, so we'll make one. In the 2019 season, teams played 16 games, so a team needed at least 9 wins for a winning record, so we'll create a column called `winning` that is 1 if a team won at least 9 games and 0 if it didn't.
+
+```{r}
+teams <- teams |> mutate(winning = if_else(Wins >= 9, 1, 0))
+
+teams |> count(winning)
+```
+
+In 2019, 13 teams had a winning record and 19 did not.
+
+## Building the Model
+
+The code looks a lot like `lm()`, with two changes: we use `glm()` (generalized linear model), and we tell it `family = binomial` because our outcome has only two possible values. Let's start with one predictor, `Points Scored`.
+
+```{r}
+logit_model <- glm(winning ~ `Points Scored`, data = teams, family = binomial)
+summary(logit_model)
+```
+
+The p-value for `Points Scored` is about 0.004, so points scored is a statistically significant predictor of whether a team has a winning season. But the coefficient (about 0.029) is harder to interpret than in a linear model. It isn't "wins per point" — it's measured in *log odds*, which almost nobody thinks in.
+
+## Odds Ratios
+
+To make the coefficient readable, we convert it with `exp()`. The result is an **odds ratio**: how much the odds of a winning season are multiplied for each one-unit increase in the predictor.
+
+```{r}
+exp(coef(logit_model))
+```
+
+The odds ratio for `Points Scored` is about 1.029. That means each additional point scored over a season multiplies the odds of a winning record by 1.029 — roughly a 3% increase in the odds. An odds ratio above 1 means the factor helps; below 1 means it hurts; exactly 1 means it makes no difference.
+
+## Predicting Probabilities
+
+The most useful thing a logistic model can do for a journalist is produce a probability. Here we ask: what's the chance of a winning record for a team that scores 300, 400 or 450 points in a season?
+
+```{r}
+new_teams <- tibble(`Points Scored` = c(300, 400, 450))
+
+new_teams |> mutate(probability = predict(logit_model, newdata = new_teams, type = "response"))
+```
+
+A team scoring 300 points has only about an 8% chance of a winning record. At 400 points, it's about 62%, and at 450 it's about 87%. Notice the probabilities never go below 0 or above 1 — that's one advantage of logistic regression over a linear model for yes/no questions.
+
+## Turnovers and Winning Seasons (2 points)
+
+Football broadcasters love to say turnovers decide games. Let's test that by creating a turnover margin: takeaways minus giveaways.
+
+```{r}
+teams <- teams |> mutate(turnover_margin = Takeaways - Giveaways)
+
+turnover_model <- glm(winning ~ turnover_margin, data = teams, family = binomial)
+summary(turnover_model)
+exp(coef(turnover_model))
+```
+
+Evaluate the model and the odds ratio. Is the result significant and how much of an odds multiplier is each additional turnover?
+
+ANSWER HERE: The p-value in the turnover margin is 0.00709, which is below 0.05, meaning it is statistically significant. The odds ratio is 1.392 (rounded), which means that each additional turnover increases the odds of winning by about 39.2%. This means that teams who take the ball from their opponents more than having the ball taken from them have a better chance at a winning season.
+
+## A Word of Caution
+
+Logistic regression needs more data than linear regression to find reliable patterns, because a yes/no outcome carries less information than a number. We only have 32 teams. If you try the same three predictors we used in the linear model above, none of them is statistically significant:
+
+```{r}
+full_logit <- glm(winning ~ `Yards Gained` + Takeaways + `Points Scored`, data = teams, family = binomial)
+summary(full_logit)
+```
+
+That doesn't mean those factors don't matter — the linear model showed that points scored clearly does. It means that with this little data, adding several related predictors to a logistic model makes it hard to separate their effects.
+
+## Comparing the Two Approaches (3 points)
+
+What's the difference between what the linear model tells you and what the logistic model tells you? Which would you use to write a preview story about whether a team is likely to finish with a winning record, and why?
+
+ANSWER HERE: The linear model predicts the number of wins a team gets based on factors that might influence it, such as points scored, takeaways, and yards gained. On the other hand, the logistic model predicts the probability of whether a team will have a winning season (in this model it said that if they win at least 9 times that makes it a winning season). For a preview story, I would probably use the logistic model because it predicts the probability of them having a winning season, and doesn't focus on the factors that might affect the team's total wins. The logistics model is better for overall season prediction, which is what the preview story should contain. Once the teams start playing, I think writing stories based on the linear model would be good then.
