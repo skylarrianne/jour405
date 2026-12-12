@@ -1788,32 +1788,16 @@ the tidyverse, and I am importing the NOAA CSV files using
 read_csv().</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR2xpY21GeWVTaDBhV1I1ZG1WeWMyVXBYRzVwYm5OMFlXeHNMbkJoWTJ0aFoyVnpLRndpWW5KdmIyMWNJaWxjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbmxpYnJhcnkodGlkeXZlcnNlKVxuaW5zdGFsbC5wYWNrYWdlcyhcImJyb29tXCIpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeSh0aWR5dmVyc2UpXG5pbnN0YWxsLnBhY2thZ2VzKFwiYnJvb21cIilcbmBgYCJ9 -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViR2xpY21GeWVTaDBhV1I1ZG1WeWMyVXBYRzVzYVdKeVlYSjVLR3R1YVhSeUtWeHViR2xpY21GeWVTaGljbTl2YlNsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5saWJyYXJ5KHRpZHl2ZXJzZSlcbmxpYnJhcnkoa25pdHIpXG5saWJyYXJ5KGJyb29tKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubGlicmFyeSh0aWR5dmVyc2UpXG5saWJyYXJ5KGtuaXRyKVxubGlicmFyeShicm9vbSlcbmBgYCJ9 -->
 <pre class="r"><code>library(tidyverse)
-install.packages(&quot;broom&quot;)</code></pre>
-<!-- rnb-source-end -->
-<!-- rnb-output-end -->
-<!-- rnb-output-begin eyJkYXRhIjoiXHUwMDFiRzI7V0FSTklORzogUnRvb2xzIGlzIHJlcXVpcmVkIHRvIGJ1aWxkIFIgcGFja2FnZXMgYnV0IGlzIG5vdCBjdXJyZW50bHkgaW5zdGFsbGVkLiBQbGVhc2UgZG93bmxvYWQgYW5kIGluc3RhbGwgdGhlIGFwcHJvcHJpYXRlIHZlcnNpb24gb2YgUnRvb2xzIGJlZm9yZSBwcm9jZWVkaW5nOlxuXG5odHRwczovL2NyYW4ucnN0dWRpby5jb20vYmluL3dpbmRvd3MvUnRvb2xzL1x1MDAxYmdcbnRyeWluZyBVUkwgJ2h0dHBzOi8vY3Jhbi5yc3R1ZGlvLmNvbS9iaW4vd2luZG93cy9jb250cmliLzQuNi9icm9vbV8xLjAuMTMuemlwJ1xuQ29udGVudCB0eXBlICdhcHBsaWNhdGlvbi96aXAnIGxlbmd0aCAxNjMxMzU2IGJ5dGVzICgxLjYgTUIpXG5kb3dubG9hZGVkIDEuNiBNQlxuIn0= -->
-<pre><code>G2;WARNING: Rtools is required to build R packages but is not currently installed. Please download and install the appropriate version of Rtools before proceeding:
-
-https://cran.rstudio.com/bin/windows/Rtools/g
-trying URL &#39;https://cran.rstudio.com/bin/windows/contrib/4.6/broom_1.0.13.zip&#39;
-Content type &#39;application/zip&#39; length 1631356 bytes (1.6 MB)
-downloaded 1.6 MB</code></pre>
-<!-- rnb-output-end -->
-<!-- rnb-output-begin eyJkYXRhIjoicGFja2FnZSDigJhicm9vbeKAmSBzdWNjZXNzZnVsbHkgdW5wYWNrZWQgYW5kIE1ENSBzdW1zIGNoZWNrZWRcblxuVGhlIGRvd25sb2FkZWQgYmluYXJ5IHBhY2thZ2VzIGFyZSBpblxuXHRDOlxcVXNlcnNcXHNreWxhXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxcUnRtcEc0czdHMFxcZG93bmxvYWRlZF9wYWNrYWdlc1xuIn0= -->
-<pre><code>package ‘broom’ successfully unpacked and MD5 sums checked
-
-The downloaded binary packages are in
-    C:\Users\skyla\AppData\Local\Temp\RtmpG4s7G0\downloaded_packages</code></pre>
-<!-- rnb-output-end -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVhVzV6ZEdGc2JDNXdZV05yWVdkbGN5aGNJbXR1YVhSeVhDSXBYRzVnWUdBaWZRPT0gLS0+XG5cbmBgYHJcbmluc3RhbGwucGFja2FnZXMoXCJrbml0clwiKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuaW5zdGFsbC5wYWNrYWdlcyhcImtuaXRyXCIpXG5gYGAifQ== -->
-<pre class="r"><code>install.packages(&quot;knitr&quot;)</code></pre>
+library(knitr)
+library(broom)</code></pre>
 <!-- rnb-source-end -->
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
 <!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMnhwYldGMFpWOWtZWFJoSUR3dElISmxZV1F1WTNOMktGd2liV0Z5ZVd4aGJtUnpkVzF0WlhKekxtTnpkbHdpTENCemEybHdJRDBnTWlsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5jbGltYXRlX2RhdGEgPC0gcmVhZC5jc3YoXCJtYXJ5bGFuZHN1bW1lcnMuY3N2XCIsIHNraXAgPSAyKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
 <!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY2xpbWF0ZV9kYXRhIDwtIHJlYWQuY3N2KFwibWFyeWxhbmRzdW1tZXJzLmNzdlwiLCBza2lwID0gMilcbmBgYCJ9 -->
@@ -2156,6 +2140,30 @@ model &lt;- lm(Value ~ decade * period, data = climate_periods)</code></pre>
 <pre class="r"><code>summary(model)</code></pre>
 <!-- rnb-source-end -->
 <!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gZGVjYWRlICogcGVyaW9kLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKVxuXG5SZXNpZHVhbHM6XG4gICAgTWluICAgICAgMVEgIE1lZGlhbiAgICAgIDNRICAgICBNYXggXG4tMy40Mzc5IC0wLjgzODUgIDAuMDA5NSAgMC44MjQzICAyLjk4MDkgXG5cbkNvZWZmaWNpZW50czpcbiAgICAgICAgICAgICAgICAgICAgRXN0aW1hdGUgU3RkLiBFcnJvciB0IHZhbHVlIFByKD58dHwpICAgIFxuKEludGVyY2VwdCkgICAgICAgICAgNzIuNDQxNSAgICAgMC4zNTEyIDIwNi4yOTEgICA8MmUtMTYgKioqXG5kZWNhZGUgICAgICAgICAgICAgICAgMC4xNTUxICAgICAwLjE0MDYgICAxLjEwMyAgIDAuMjcyMiAgICBcbnBlcmlvZE1pZGRsZSAgICAgICAgICAxLjczNjYgICAgIDEuMDAxOSAgIDEuNzMzICAgMC4wODU1IC4gIFxucGVyaW9kTGF0ZSAgICAgICAgICAgLTIuOTYzMyAgICAgMS41ODk1ICAtMS44NjQgICAwLjA2NDYgLiAgXG5kZWNhZGU6cGVyaW9kTWlkZGxlICAtMC4zMzY3ICAgICAwLjE5ODkgIC0xLjY5MyAgIDAuMDkyOSAuICBcbmRlY2FkZTpwZXJpb2RMYXRlICAgICAwLjMwOTkgICAgIDAuMTk4OSAgIDEuNTU4ICAgMC4xMjE3ICAgIFxuLS0tXG5TaWduaWYuIGNvZGVzOiAgMCDigJgqKirigJkgMC4wMDEg4oCYKirigJkgMC4wMSDigJgq4oCZIDAuMDUg4oCYLuKAmSAwLjEg4oCYIOKAmSAxXG5cblJlc2lkdWFsIHN0YW5kYXJkIGVycm9yOiAxLjE4NSBvbiAxMjYgZGVncmVlcyBvZiBmcmVlZG9tXG5NdWx0aXBsZSBSLXNxdWFyZWQ6ICAwLjM3MDQsXHRBZGp1c3RlZCBSLXNxdWFyZWQ6ICAwLjM0NTUgXG5GLXN0YXRpc3RpYzogMTQuODMgb24gNSBhbmQgMTI2IERGLCAgcC12YWx1ZTogMS45ODNlLTExXG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ decade * period, data = climate_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.4379 -0.8385  0.0095  0.8243  2.9809 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)          72.4415     0.3512 206.291   &lt;2e-16 ***
+decade                0.1551     0.1406   1.103   0.2722    
+periodMiddle          1.7366     1.0019   1.733   0.0855 .  
+periodLate           -2.9633     1.5895  -1.864   0.0646 .  
+decade:periodMiddle  -0.3367     0.1989  -1.693   0.0929 .  
+decade:periodLate     0.3099     0.1989   1.558   0.1217    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.185 on 126 degrees of freedom
+Multiple R-squared:  0.3704,    Adjusted R-squared:  0.3455 
+F-statistic: 14.83 on 5 and 126 DF,  p-value: 1.983e-11</code></pre>
+<!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p>In this model, there are a few important details. It shows that the
@@ -2175,15 +2183,51 @@ to errors, so my professor pointed out a better way to calculate
 individual rates:</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjbUYwWlhNZ1BDMGdiRzBvVm1Gc2RXVWdmaUJ3WlhKcGIyUWdLeUJ3WlhKcGIyUTZaR1ZqWVdSbElDMGdNU3hjYmlBZ0lDQWdJQ0FnSUNBZ0lHUmhkR0VnUFNCamJHbHRZWFJsWDNCbGNtbHZaSE1wWEc1Y2JuTjFiVzFoY25rb2NtRjBaWE1wWEc1Y2JtTnZibVpwYm5Rb2NtRjBaWE1wWEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5yYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgZGF0YSA9IGNsaW1hdGVfcGVyaW9kcylcblxuc3VtbWFyeShyYXRlcylcblxuY29uZmludChyYXRlcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgIGRhdGEgPSBjbGltYXRlX3BlcmlvZHMpXG5cbnN1bW1hcnkocmF0ZXMpXG5cbmNvbmZpbnQocmF0ZXMpXG5gYGAifQ== -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjbUYwWlhNZ1BDMGdiRzBvVm1Gc2RXVWdmaUJ3WlhKcGIyUWdLeUJ3WlhKcGIyUTZaR1ZqWVdSbElDMGdNU3hjYmlBZ0lDQWdJQ0FnSUNBZ0lHUmhkR0VnUFNCamJHbHRZWFJsWDNCbGNtbHZaSE1wWEc1Y2JuTjFiVzFoY25rb2NtRjBaWE1wWEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5yYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgZGF0YSA9IGNsaW1hdGVfcGVyaW9kcylcblxuc3VtbWFyeShyYXRlcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgIGRhdGEgPSBjbGltYXRlX3BlcmlvZHMpXG5cbnN1bW1hcnkocmF0ZXMpXG5gYGAifQ== -->
 <pre class="r"><code>rates &lt;- lm(Value ~ period + period:decade - 1,
             data = climate_periods)
 
-summary(rates)
-
-confint(rates)</code></pre>
+summary(rates)</code></pre>
 <!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gcGVyaW9kICsgcGVyaW9kOmRlY2FkZSAtIDEsIGRhdGEgPSBjbGltYXRlX3BlcmlvZHMpXG5cblJlc2lkdWFsczpcbiAgICBNaW4gICAgICAxUSAgTWVkaWFuICAgICAgM1EgICAgIE1heCBcbi0zLjQzNzkgLTAuODM4NSAgMC4wMDk1ICAwLjgyNDMgIDIuOTgwOSBcblxuQ29lZmZpY2llbnRzOlxuICAgICAgICAgICAgICAgICAgICBFc3RpbWF0ZSBTdGQuIEVycm9yIHQgdmFsdWUgUHIoPnx0fCkgICAgXG5wZXJpb2RFYXJseSAgICAgICAgICA3Mi40NDE1ICAgICAwLjM1MTIgMjA2LjI5MSAgPCAyZS0xNiAqKipcbnBlcmlvZE1pZGRsZSAgICAgICAgIDc0LjE3ODIgICAgIDAuOTM4MyAgNzkuMDU2ICA8IDJlLTE2ICoqKlxucGVyaW9kTGF0ZSAgICAgICAgICAgNjkuNDc4MiAgICAgMS41NTAzICA0NC44MTcgIDwgMmUtMTYgKioqXG5wZXJpb2RFYXJseTpkZWNhZGUgICAgMC4xNTUxICAgICAwLjE0MDYgICAxLjEwMyAgMC4yNzIxNiAgICBcbnBlcmlvZE1pZGRsZTpkZWNhZGUgIC0wLjE4MTYgICAgIDAuMTQwNiAgLTEuMjkxICAwLjE5ODk1ICAgIFxucGVyaW9kTGF0ZTpkZWNhZGUgICAgIDAuNDY1MCAgICAgMC4xNDA2ICAgMy4zMDcgIDAuMDAxMjMgKiogXG4tLS1cblNpZ25pZi4gY29kZXM6ICAwIOKAmCoqKuKAmSAwLjAwMSDigJgqKuKAmSAwLjAxIOKAmCrigJkgMC4wNSDigJgu4oCZIDAuMSDigJgg4oCZIDFcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDEuMTg1IG9uIDEyNiBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuOTk5OCxcdEFkanVzdGVkIFItc3F1YXJlZDogIDAuOTk5NyBcbkYtc3RhdGlzdGljOiA4LjQ1OGUrMDQgb24gNiBhbmQgMTI2IERGLCAgcC12YWx1ZTogPCAyLjJlLTE2XG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ period + period:decade - 1, data = climate_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.4379 -0.8385  0.0095  0.8243  2.9809 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+periodEarly          72.4415     0.3512 206.291  &lt; 2e-16 ***
+periodMiddle         74.1782     0.9383  79.056  &lt; 2e-16 ***
+periodLate           69.4782     1.5503  44.817  &lt; 2e-16 ***
+periodEarly:decade    0.1551     0.1406   1.103  0.27216    
+periodMiddle:decade  -0.1816     0.1406  -1.291  0.19895    
+periodLate:decade     0.4650     0.1406   3.307  0.00123 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.185 on 126 degrees of freedom
+Multiple R-squared:  0.9998,    Adjusted R-squared:  0.9997 
+F-statistic: 8.458e+04 on 6 and 126 DF,  p-value: &lt; 2.2e-16</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl1Wm1sdWRDaHlZWFJsY3lsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5jb25maW50KHJhdGVzKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChyYXRlcylcbmBgYCJ9 -->
+<pre class="r"><code>confint(rates)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgICAgICAgICAgICAgICAgIDIuNSAlICAgICAgOTcuNSAlXG5wZXJpb2RFYXJseSAgICAgICAgIDcxLjc0NjU3NzAgNzMuMTM2NDUzMjVcbnBlcmlvZE1pZGRsZSAgICAgICAgNzIuMzIxMjkyNSA3Ni4wMzUwMjg5MFxucGVyaW9kTGF0ZSAgICAgICAgICA2Ni40MTAyOTE0IDcyLjU0NjExNDU2XG5wZXJpb2RFYXJseTpkZWNhZGUgIC0wLjEyMzIwMDIgIDAuNDMzNDE4NjVcbnBlcmlvZE1pZGRsZTpkZWNhZGUgLTAuNDU5OTE2MiAgMC4wOTY3MDI2NVxucGVyaW9kTGF0ZTpkZWNhZGUgICAgMC4xODY3MzY0ICAwLjc0MzM1NTIyXG4ifQ== -->
+<pre><code>                         2.5 %      97.5 %
+periodEarly         71.7465770 73.13645325
+periodMiddle        72.3212925 76.03502890
+periodLate          66.4102914 72.54611456
+periodEarly:decade  -0.1232002  0.43341865
+periodMiddle:decade -0.4599162  0.09670265
+periodLate:decade    0.1867364  0.74335522</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
@@ -2214,6 +2258,30 @@ daymodel &lt;- lm(Value ~ decade * period, data = daytime_periods)
 summary(daymodel)</code></pre>
 <!-- rnb-source-end -->
 <!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gZGVjYWRlICogcGVyaW9kLCBkYXRhID0gZGF5dGltZV9wZXJpb2RzKVxuXG5SZXNpZHVhbHM6XG4gICAgTWluICAgICAgMVEgIE1lZGlhbiAgICAgIDNRICAgICBNYXggXG4tMy43NTMxIC0xLjAxNjkgIDAuMDc4MiAgMS4wOTg0ICAzLjkxOTkgXG5cbkNvZWZmaWNpZW50czpcbiAgICAgICAgICAgICAgICAgICAgRXN0aW1hdGUgU3RkLiBFcnJvciB0IHZhbHVlIFByKD58dHwpICAgIFxuKEludGVyY2VwdCkgICAgICAgICA4Mi41MTg0OCAgICAwLjQzOTk3IDE4Ny41NTUgICA8MmUtMTYgKioqXG5kZWNhZGUgICAgICAgICAgICAgICAwLjMyMzMzICAgIDAuMTc2MjAgICAxLjgzNSAgIDAuMDY4OSAuICBcbnBlcmlvZE1pZGRsZSAgICAgICAgIDIuOTgxMjYgICAgMS4yNTUyMyAgIDIuMzc1ICAgMC4wMTkxICogIFxucGVyaW9kTGF0ZSAgICAgICAgICAtMC45MzcxNSAgICAxLjk5MTUyICAtMC40NzEgICAwLjYzODggICAgXG5kZWNhZGU6cGVyaW9kTWlkZGxlIC0wLjYwMjYxICAgIDAuMjQ5MTggIC0yLjQxOCAgIDAuMDE3MCAqICBcbmRlY2FkZTpwZXJpb2RMYXRlICAgLTAuMDI1NDQgICAgMC4yNDkxOCAgLTAuMTAyICAgMC45MTg4ICAgIFxuLS0tXG5TaWduaWYuIGNvZGVzOiAgMCDigJgqKirigJkgMC4wMDEg4oCYKirigJkgMC4wMSDigJgq4oCZIDAuMDUg4oCYLuKAmSAwLjEg4oCYIOKAmSAxXG5cblJlc2lkdWFsIHN0YW5kYXJkIGVycm9yOiAxLjQ4NCBvbiAxMjYgZGVncmVlcyBvZiBmcmVlZG9tXG5NdWx0aXBsZSBSLXNxdWFyZWQ6ICAwLjIyNjgsXHRBZGp1c3RlZCBSLXNxdWFyZWQ6ICAwLjE5NjEgXG5GLXN0YXRpc3RpYzogNy4zOTMgb24gNSBhbmQgMTI2IERGLCAgcC12YWx1ZTogNC4xNDNlLTA2XG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ decade * period, data = daytime_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7531 -1.0169  0.0782  1.0984  3.9199 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)         82.51848    0.43997 187.555   &lt;2e-16 ***
+decade               0.32333    0.17620   1.835   0.0689 .  
+periodMiddle         2.98126    1.25523   2.375   0.0191 *  
+periodLate          -0.93715    1.99152  -0.471   0.6388    
+decade:periodMiddle -0.60261    0.24918  -2.418   0.0170 *  
+decade:periodLate   -0.02544    0.24918  -0.102   0.9188    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.484 on 126 degrees of freedom
+Multiple R-squared:  0.2268,    Adjusted R-squared:  0.1961 
+F-statistic: 7.393 on 5 and 126 DF,  p-value: 4.143e-06</code></pre>
+<!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p>From this model, we can see that the Middle period in relation to the
@@ -2229,15 +2297,51 @@ different than that of the Early period’s.</p>
 <p>Now let’s break it down and look at confidence levels.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVaR0Y1Y21GMFpYTWdQQzBnYkcwb1ZtRnNkV1VnZmlCd1pYSnBiMlFnS3lCd1pYSnBiMlE2WkdWallXUmxJQzBnTVN4Y2JpQWdJQ0FnSUNBZ0lDQWdJQ0FnSUdSaGRHRWdQU0JrWVhsMGFXMWxYM0JsY21sdlpITXBYRzVjYm5OMWJXMWhjbmtvWkdGNWNtRjBaWE1wWEc1Y2JtTnZibVpwYm5Rb1pHRjVjbUYwWlhNcFhHNWdZR0FpZlE9PSAtLT5cblxuYGBgclxuZGF5cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgICAgIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkoZGF5cmF0ZXMpXG5cbmNvbmZpbnQoZGF5cmF0ZXMpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZGF5cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgICAgIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkoZGF5cmF0ZXMpXG5cbmNvbmZpbnQoZGF5cmF0ZXMpXG5gYGAifQ== -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVaR0Y1Y21GMFpYTWdQQzBnYkcwb1ZtRnNkV1VnZmlCd1pYSnBiMlFnS3lCd1pYSnBiMlE2WkdWallXUmxJQzBnTVN4Y2JpQWdJQ0FnSUNBZ0lDQWdJQ0FnSUdSaGRHRWdQU0JrWVhsMGFXMWxYM0JsY21sdlpITXBYRzVjYm5OMWJXMWhjbmtvWkdGNWNtRjBaWE1wWEc1Z1lHQWlmUT09IC0tPlxuXG5gYGByXG5kYXlyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgICAgZGF0YSA9IGRheXRpbWVfcGVyaW9kcylcblxuc3VtbWFyeShkYXlyYXRlcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuZGF5cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgICAgIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkoZGF5cmF0ZXMpXG5gYGAifQ== -->
 <pre class="r"><code>dayrates &lt;- lm(Value ~ period + period:decade - 1,
                data = daytime_periods)
 
-summary(dayrates)
-
-confint(dayrates)</code></pre>
+summary(dayrates)</code></pre>
 <!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gcGVyaW9kICsgcGVyaW9kOmRlY2FkZSAtIDEsIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpXG5cblJlc2lkdWFsczpcbiAgICBNaW4gICAgICAxUSAgTWVkaWFuICAgICAgM1EgICAgIE1heCBcbi0zLjc1MzEgLTEuMDE2OSAgMC4wNzgyICAxLjA5ODQgIDMuOTE5OSBcblxuQ29lZmZpY2llbnRzOlxuICAgICAgICAgICAgICAgICAgICBFc3RpbWF0ZSBTdGQuIEVycm9yIHQgdmFsdWUgUHIoPnx0fCkgICAgXG5wZXJpb2RFYXJseSAgICAgICAgICA4Mi41MTg1ICAgICAwLjQ0MDAgMTg3LjU1NSAgIDwyZS0xNiAqKipcbnBlcmlvZE1pZGRsZSAgICAgICAgIDg1LjQ5OTcgICAgIDEuMTc1NiAgNzIuNzI5ICAgPDJlLTE2ICoqKlxucGVyaW9kTGF0ZSAgICAgICAgICAgODEuNTgxMyAgICAgMS45NDIzICA0Mi4wMDIgICA8MmUtMTYgKioqXG5wZXJpb2RFYXJseTpkZWNhZGUgICAgMC4zMjMzICAgICAwLjE3NjIgICAxLjgzNSAgIDAuMDY4OSAuICBcbnBlcmlvZE1pZGRsZTpkZWNhZGUgIC0wLjI3OTMgICAgIDAuMTc2MiAgLTEuNTg1ICAgMC4xMTU1ICAgIFxucGVyaW9kTGF0ZTpkZWNhZGUgICAgIDAuMjk3OSAgICAgMC4xNzYyICAgMS42OTEgICAwLjA5MzQgLiAgXG4tLS1cblNpZ25pZi4gY29kZXM6ICAwIOKAmCoqKuKAmSAwLjAwMSDigJgqKuKAmSAwLjAxIOKAmCrigJkgMC4wNSDigJgu4oCZIDAuMSDigJgg4oCZIDFcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDEuNDg0IG9uIDEyNiBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuOTk5NyxcdEFkanVzdGVkIFItc3F1YXJlZDogIDAuOTk5NyBcbkYtc3RhdGlzdGljOiA3LjAzM2UrMDQgb24gNiBhbmQgMTI2IERGLCAgcC12YWx1ZTogPCAyLjJlLTE2XG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ period + period:decade - 1, data = daytime_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.7531 -1.0169  0.0782  1.0984  3.9199 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+periodEarly          82.5185     0.4400 187.555   &lt;2e-16 ***
+periodMiddle         85.4997     1.1756  72.729   &lt;2e-16 ***
+periodLate           81.5813     1.9423  42.002   &lt;2e-16 ***
+periodEarly:decade    0.3233     0.1762   1.835   0.0689 .  
+periodMiddle:decade  -0.2793     0.1762  -1.585   0.1155    
+periodLate:decade     0.2979     0.1762   1.691   0.0934 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.484 on 126 degrees of freedom
+Multiple R-squared:  0.9997,    Adjusted R-squared:  0.9997 
+F-statistic: 7.033e+04 on 6 and 126 DF,  p-value: &lt; 2.2e-16</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl1Wm1sdWRDaGtZWGx5WVhSbGN5bGNibUJnWUNKOSAtLT5cblxuYGBgclxuY29uZmludChkYXlyYXRlcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChkYXlyYXRlcylcbmBgYCJ9 -->
+<pre class="r"><code>confint(dayrates)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgICAgICAgICAgICAgICAgICAyLjUgJSAgICAgIDk3LjUgJVxucGVyaW9kRWFybHkgICAgICAgICA4MS42NDc3OTcxNyA4My4zODkxNzI1M1xucGVyaW9kTWlkZGxlICAgICAgICA4My4xNzMyNzY4MiA4Ny44MjYyMTU3OFxucGVyaW9kTGF0ZSAgICAgICAgICA3Ny43Mzc1NDY2NyA4NS40MjUxMTcxOFxucGVyaW9kRWFybHk6ZGVjYWRlICAtMC4wMjUzNjc0NyAgMC42NzIwMjAwNFxucGVyaW9kTWlkZGxlOmRlY2FkZSAtMC42Mjc5NzQ5NCAgMC4wNjk0MTI1N1xucGVyaW9kTGF0ZTpkZWNhZGUgICAtMC4wNTA4MDc5MiAgMC42NDY1Nzk1OVxuIn0= -->
+<pre><code>                          2.5 %      97.5 %
+periodEarly         81.64779717 83.38917253
+periodMiddle        83.17327682 87.82621578
+periodLate          77.73754667 85.42511718
+periodEarly:decade  -0.02536747  0.67202004
+periodMiddle:decade -0.62797494  0.06941257
+periodLate:decade   -0.05080792  0.64657959</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
@@ -2261,6 +2365,30 @@ nightmodel &lt;- lm(Value ~ decade * period, data = nighttime_periods)
 summary(nightmodel)</code></pre>
 <!-- rnb-source-end -->
 <!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gZGVjYWRlICogcGVyaW9kLCBkYXRhID0gbmlnaHR0aW1lX3BlcmlvZHMpXG5cblJlc2lkdWFsczpcbiAgICBNaW4gICAgICAxUSAgTWVkaWFuICAgICAgM1EgICAgIE1heCBcbi0zLjExNjggLTAuNjYwMyAtMC4xNDM3ICAwLjc5ODQgIDIuNDEzMCBcblxuQ29lZmZpY2llbnRzOlxuICAgICAgICAgICAgICAgICAgICAgRXN0aW1hdGUgU3RkLiBFcnJvciB0IHZhbHVlIFByKD58dHwpICAgIFxuKEludGVyY2VwdCkgICAgICAgICA2Mi4zNDE4MTggICAwLjMzNjk5NSAxODQuOTkzICA8IDJlLTE2ICoqKlxuZGVjYWRlICAgICAgICAgICAgICAtMC4wMDc4MjIgICAwLjEzNDk2MCAgLTAuMDU4ICAwLjk1Mzg3ICAgIFxucGVyaW9kTWlkZGxlICAgICAgICAgMC40OTM3NzAgICAwLjk2MTQ0MyAgIDAuNTE0ICAwLjYwODQ1ICAgIFxucGVyaW9kTGF0ZSAgICAgICAgICAtNC45MjMxMDggICAxLjUyNTQwOCAgLTMuMjI3ICAwLjAwMTU5ICoqIFxuZGVjYWRlOnBlcmlvZE1pZGRsZSAtMC4wNzUzMzUgICAwLjE5MDg2MiAgLTAuMzk1ICAwLjY5MzczICAgIFxuZGVjYWRlOnBlcmlvZExhdGUgICAgMC42MzM5NjggICAwLjE5MDg2MiAgIDMuMzIyICAwLjAwMTE3ICoqIFxuLS0tXG5TaWduaWYuIGNvZGVzOiAgMCDigJgqKirigJkgMC4wMDEg4oCYKirigJkgMC4wMSDigJgq4oCZIDAuMDUg4oCYLuKAmSAwLjEg4oCYIOKAmSAxXG5cblJlc2lkdWFsIHN0YW5kYXJkIGVycm9yOiAxLjEzNyBvbiAxMjYgZGVncmVlcyBvZiBmcmVlZG9tXG5NdWx0aXBsZSBSLXNxdWFyZWQ6ICAwLjQ2NTUsXHRBZGp1c3RlZCBSLXNxdWFyZWQ6ICAwLjQ0NDMgXG5GLXN0YXRpc3RpYzogMjEuOTUgb24gNSBhbmQgMTI2IERGLCAgcC12YWx1ZTogOS4xMjNlLTE2XG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ decade * period, data = nighttime_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.1168 -0.6603 -0.1437  0.7984  2.4130 
+
+Coefficients:
+                     Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)         62.341818   0.336995 184.993  &lt; 2e-16 ***
+decade              -0.007822   0.134960  -0.058  0.95387    
+periodMiddle         0.493770   0.961443   0.514  0.60845    
+periodLate          -4.923108   1.525408  -3.227  0.00159 ** 
+decade:periodMiddle -0.075335   0.190862  -0.395  0.69373    
+decade:periodLate    0.633968   0.190862   3.322  0.00117 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.137 on 126 degrees of freedom
+Multiple R-squared:  0.4655,    Adjusted R-squared:  0.4443 
+F-statistic: 21.95 on 5 and 126 DF,  p-value: 9.123e-16</code></pre>
+<!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
 <p>This is interesting to me, as the nighttime regression model shows
@@ -2270,15 +2398,51 @@ period’s has a p-value of 0.00117, which means it is statistically
 significant, similar to the overall summer averages.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVibWxuYUhSeVlYUmxjeUE4TFNCc2JTaFdZV3gxWlNCK0lIQmxjbWx2WkNBcklIQmxjbWx2WkRwa1pXTmhaR1VnTFNBeExGeHVJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQmtZWFJoSUQwZ2JtbG5hSFIwYVcxbFgzQmxjbWx2WkhNcFhHNWNibk4xYlcxaGNua29ibWxuYUhSeVlYUmxjeWxjYmx4dVkyOXVabWx1ZENodWFXZG9kSEpoZEdWektWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxubmlnaHRyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgICAgICBkYXRhID0gbmlnaHR0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkobmlnaHRyYXRlcylcblxuY29uZmludChuaWdodHJhdGVzKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubmlnaHRyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgICAgICBkYXRhID0gbmlnaHR0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkobmlnaHRyYXRlcylcblxuY29uZmludChuaWdodHJhdGVzKVxuYGBgIn0= -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVibWxuYUhSeVlYUmxjeUE4TFNCc2JTaFdZV3gxWlNCK0lIQmxjbWx2WkNBcklIQmxjbWx2WkRwa1pXTmhaR1VnTFNBeExGeHVJQ0FnSUNBZ0lDQWdJQ0FnSUNBZ0lDQmtZWFJoSUQwZ2JtbG5hSFIwYVcxbFgzQmxjbWx2WkhNcFhHNWNibk4xYlcxaGNua29ibWxuYUhSeVlYUmxjeWxjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbm5pZ2h0cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSxcbiAgICAgICAgICAgICAgICAgZGF0YSA9IG5pZ2h0dGltZV9wZXJpb2RzKVxuXG5zdW1tYXJ5KG5pZ2h0cmF0ZXMpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxubmlnaHRyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLFxuICAgICAgICAgICAgICAgICBkYXRhID0gbmlnaHR0aW1lX3BlcmlvZHMpXG5cbnN1bW1hcnkobmlnaHRyYXRlcylcbmBgYCJ9 -->
 <pre class="r"><code>nightrates &lt;- lm(Value ~ period + period:decade - 1,
                  data = nighttime_periods)
 
-summary(nightrates)
-
-confint(nightrates)</code></pre>
+summary(nightrates)</code></pre>
 <!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4gcGVyaW9kICsgcGVyaW9kOmRlY2FkZSAtIDEsIGRhdGEgPSBuaWdodHRpbWVfcGVyaW9kcylcblxuUmVzaWR1YWxzOlxuICAgIE1pbiAgICAgIDFRICBNZWRpYW4gICAgICAzUSAgICAgTWF4IFxuLTMuMTE2OCAtMC42NjAzIC0wLjE0MzcgIDAuNzk4NCAgMi40MTMwIFxuXG5Db2VmZmljaWVudHM6XG4gICAgICAgICAgICAgICAgICAgICBFc3RpbWF0ZSBTdGQuIEVycm9yIHQgdmFsdWUgUHIoPnx0fCkgICAgXG5wZXJpb2RFYXJseSAgICAgICAgIDYyLjM0MTgxOCAgIDAuMzM2OTk1IDE4NC45OTMgIDwgMmUtMTYgKioqXG5wZXJpb2RNaWRkbGUgICAgICAgIDYyLjgzNTU4OCAgIDAuOTAwNDQ4ICA2OS43ODMgIDwgMmUtMTYgKioqXG5wZXJpb2RMYXRlICAgICAgICAgIDU3LjQxODcxMCAgIDEuNDg3NzE4ICAzOC41OTUgIDwgMmUtMTYgKioqXG5wZXJpb2RFYXJseTpkZWNhZGUgIC0wLjAwNzgyMiAgIDAuMTM0OTYwICAtMC4wNTggICAgMC45NTQgICAgXG5wZXJpb2RNaWRkbGU6ZGVjYWRlIC0wLjA4MzE1NyAgIDAuMTM0OTYwICAtMC42MTYgICAgMC41MzkgICAgXG5wZXJpb2RMYXRlOmRlY2FkZSAgICAwLjYyNjE0NSAgIDAuMTM0OTYwICAgNC42MzkgOC42MmUtMDYgKioqXG4tLS1cblNpZ25pZi4gY29kZXM6ICAwIOKAmCoqKuKAmSAwLjAwMSDigJgqKuKAmSAwLjAxIOKAmCrigJkgMC4wNSDigJgu4oCZIDAuMSDigJgg4oCZIDFcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDEuMTM3IG9uIDEyNiBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuOTk5NyxcdEFkanVzdGVkIFItc3F1YXJlZDogIDAuOTk5NyBcbkYtc3RhdGlzdGljOiA2Ljc1MWUrMDQgb24gNiBhbmQgMTI2IERGLCAgcC12YWx1ZTogPCAyLjJlLTE2XG4ifQ== -->
+<pre><code>
+Call:
+lm(formula = Value ~ period + period:decade - 1, data = nighttime_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.1168 -0.6603 -0.1437  0.7984  2.4130 
+
+Coefficients:
+                     Estimate Std. Error t value Pr(&gt;|t|)    
+periodEarly         62.341818   0.336995 184.993  &lt; 2e-16 ***
+periodMiddle        62.835588   0.900448  69.783  &lt; 2e-16 ***
+periodLate          57.418710   1.487718  38.595  &lt; 2e-16 ***
+periodEarly:decade  -0.007822   0.134960  -0.058    0.954    
+periodMiddle:decade -0.083157   0.134960  -0.616    0.539    
+periodLate:decade    0.626145   0.134960   4.639 8.62e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.137 on 126 degrees of freedom
+Multiple R-squared:  0.9997,    Adjusted R-squared:  0.9997 
+F-statistic: 6.751e+04 on 6 and 126 DF,  p-value: &lt; 2.2e-16</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl1Wm1sdWRDaHVhV2RvZEhKaGRHVnpLVnh1WUdCZ0luMD0gLS0+XG5cbmBgYHJcbmNvbmZpbnQobmlnaHRyYXRlcylcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChuaWdodHJhdGVzKVxuYGBgIn0= -->
+<pre class="r"><code>confint(nightrates)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgICAgICAgICAgICAgICAgIDIuNSAlICAgICA5Ny41ICVcbnBlcmlvZEVhcmx5ICAgICAgICAgNjEuNjc0OTE0NCA2My4wMDg3MjIwXG5wZXJpb2RNaWRkbGUgICAgICAgIDYxLjA1MzYyNzcgNjQuNjE3NTQ5MlxucGVyaW9kTGF0ZSAgICAgICAgICA1NC40NzQ1NjA3IDYwLjM2Mjg2MDFcbnBlcmlvZEVhcmx5OmRlY2FkZSAgLTAuMjc0OTA0NiAgMC4yNTkyNTk4XG5wZXJpb2RNaWRkbGU6ZGVjYWRlIC0wLjM1MDIzOTQgIDAuMTgzOTI1MFxucGVyaW9kTGF0ZTpkZWNhZGUgICAgMC4zNTkwNjMwICAwLjg5MzIyNzRcbiJ9 -->
+<pre><code>                         2.5 %     97.5 %
+periodEarly         61.6749144 63.0087220
+periodMiddle        61.0536277 64.6175492
+periodLate          54.4745607 60.3628601
+periodEarly:decade  -0.2749046  0.2592598
+periodMiddle:decade -0.3502394  0.1839250
+periodLate:decade    0.3590630  0.8932274</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
@@ -2289,25 +2453,165 @@ increasing even as daytime temps do not.</p>
 <p>The other two period’s confidence intervals contain zero.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVjR3h2ZEY5a1lYUmhJRHd0SUdKcGJtUmZjbTkzY3loY2JpQWdYQ0pUZFcxdFpYSWdZWFpsY21GblpWd2lJRDBnWTJ4cGJXRjBaVjl3WlhKcGIyUnpMRnh1SUNCY0lrUmhlWFJwYldVZ2FHbG5hSE5jSWlBOUlHUmhlWFJwYldWZmNHVnlhVzlrY3l4Y2JpQWdYQ0pPYVdkb2RIUnBiV1VnYkc5M2Mxd2lJRDBnYm1sbmFIUjBhVzFsWDNCbGNtbHZaSE1zWEc0Z0lDNXBaQ0E5SUZ3aWJXVmhjM1Z5WlZ3aVhHNHBJSHcrWEc0Z0lHMTFkR0YwWlNoY2JpQWdJQ0J0WldGemRYSmxJRDBnWm1GamRHOXlLRnh1SUNBZ0lDQWdiV1ZoYzNWeVpTeGNiaUFnSUNBZ0lHeGxkbVZzY3lBOUlHTW9YQ0pUZFcxdFpYSWdZWFpsY21GblpWd2lMQ0JjSWtSaGVYUnBiV1VnYUdsbmFITmNJaXdnWENKT2FXZG9kSFJwYldVZ2JHOTNjMXdpS1Z4dUlDQWdJQ2xjYmlBZ0tWeHVZR0JnSW4wPSAtLT5cblxuYGBgclxucGxvdF9kYXRhIDwtIGJpbmRfcm93cyhcbiAgXCJTdW1tZXIgYXZlcmFnZVwiID0gY2xpbWF0ZV9wZXJpb2RzLFxuICBcIkRheXRpbWUgaGlnaHNcIiA9IGRheXRpbWVfcGVyaW9kcyxcbiAgXCJOaWdodHRpbWUgbG93c1wiID0gbmlnaHR0aW1lX3BlcmlvZHMsXG4gIC5pZCA9IFwibWVhc3VyZVwiXG4pIHw+XG4gIG11dGF0ZShcbiAgICBtZWFzdXJlID0gZmFjdG9yKFxuICAgICAgbWVhc3VyZSxcbiAgICAgIGxldmVscyA9IGMoXCJTdW1tZXIgYXZlcmFnZVwiLCBcIkRheXRpbWUgaGlnaHNcIiwgXCJOaWdodHRpbWUgbG93c1wiKVxuICAgIClcbiAgKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxucGxvdF9kYXRhIDwtIGJpbmRfcm93cyhcbiAgXCJTdW1tZXIgYXZlcmFnZVwiID0gY2xpbWF0ZV9wZXJpb2RzLFxuICBcIkRheXRpbWUgaGlnaHNcIiA9IGRheXRpbWVfcGVyaW9kcyxcbiAgXCJOaWdodHRpbWUgbG93c1wiID0gbmlnaHR0aW1lX3BlcmlvZHMsXG4gIC5pZCA9IFwibWVhc3VyZVwiXG4pIHw+XG4gIG11dGF0ZShcbiAgICBtZWFzdXJlID0gZmFjdG9yKFxuICAgICAgbWVhc3VyZSxcbiAgICAgIGxldmVscyA9IGMoXCJTdW1tZXIgYXZlcmFnZVwiLCBcIkRheXRpbWUgaGlnaHNcIiwgXCJOaWdodHRpbWUgbG93c1wiKVxuICAgIClcbiAgKVxuYGBgIn0= -->
-<pre class="r"><code>plot_data &lt;- bind_rows(
-  &quot;Summer average&quot; = climate_periods,
-  &quot;Daytime highs&quot; = daytime_periods,
-  &quot;Nighttime lows&quot; = nighttime_periods,
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZbWx1WkY5eWIzZHpLRnh1SUNCY0lsTjFiVzFsY2lCaGRtVnlZV2RsWENJZ1BTQmljbTl2YlRvNmRHbGtlU2h5WVhSbGN5d2dZMjl1Wmk1cGJuUWdQU0JVVWxWRktTeGNiaUFnWENKRVlYbDBhVzFsSUdocFoyaHpYQ0lnUFNCaWNtOXZiVG82ZEdsa2VTaGtZWGx5WVhSbGN5d2dZMjl1Wmk1cGJuUWdQU0JVVWxWRktTeGNiaUFnWENKT2FXZG9kSFJwYldVZ2JHOTNjMXdpSUQwZ1luSnZiMjA2T25ScFpIa29ibWxuYUhSeVlYUmxjeXdnWTI5dVppNXBiblFnUFNCVVVsVkZLU3hjYmlBZ0xtbGtJRDBnWENKdFpXRnpkWEpsWENKY2Jpa2dmRDVjYmlBZ1ptbHNkR1Z5S0hOMGNsOWtaWFJsWTNRb2RHVnliU3dnWENJNlpHVmpZV1JsWENJcEtTQjhQbHh1SUNCMGNtRnVjMjExZEdVb1hHNGdJQ0FnVFdWaGMzVnlaU0E5SUcxbFlYTjFjbVVzWEc0Z0lDQWdVR1Z5YVc5a0lEMGdjM1J5WDNKbGJXOTJaVjloYkd3b2RHVnliU3dnWENKd1pYSnBiMlI4T21SbFkyRmtaVndpS1N4Y2JpQWdJQ0JnVjJGeWJXbHVaeUJ3WlhJZ1pHVmpZV1JsSUNqQ3NFWXBZQ0E5SUdWemRHbHRZWFJsTEZ4dUlDQWdJR0E1TlNVZ1Ewa2diRzkzWlhKZ0lEMGdZMjl1Wmk1c2IzY3NYRzRnSUNBZ1lEazFKU0JEU1NCMWNIQmxjbUFnUFNCamIyNW1MbWhwWjJoY2JpQWdLU0I4UGx4dUlDQnJibWwwY2pvNmEyRmliR1VvWkdsbmFYUnpJRDBnTWlsY2JtQmdZQ0o5IC0tPlxuXG5gYGByXG5iaW5kX3Jvd3MoXG4gIFwiU3VtbWVyIGF2ZXJhZ2VcIiA9IGJyb29tOjp0aWR5KHJhdGVzLCBjb25mLmludCA9IFRSVUUpLFxuICBcIkRheXRpbWUgaGlnaHNcIiA9IGJyb29tOjp0aWR5KGRheXJhdGVzLCBjb25mLmludCA9IFRSVUUpLFxuICBcIk5pZ2h0dGltZSBsb3dzXCIgPSBicm9vbTo6dGlkeShuaWdodHJhdGVzLCBjb25mLmludCA9IFRSVUUpLFxuICAuaWQgPSBcIm1lYXN1cmVcIlxuKSB8PlxuICBmaWx0ZXIoc3RyX2RldGVjdCh0ZXJtLCBcIjpkZWNhZGVcIikpIHw+XG4gIHRyYW5zbXV0ZShcbiAgICBNZWFzdXJlID0gbWVhc3VyZSxcbiAgICBQZXJpb2QgPSBzdHJfcmVtb3ZlX2FsbCh0ZXJtLCBcInBlcmlvZHw6ZGVjYWRlXCIpLFxuICAgIGBXYXJtaW5nIHBlciBkZWNhZGUgKMKwRilgID0gZXN0aW1hdGUsXG4gICAgYDk1JSBDSSBsb3dlcmAgPSBjb25mLmxvdyxcbiAgICBgOTUlIENJIHVwcGVyYCA9IGNvbmYuaGlnaFxuICApIHw+XG4gIGtuaXRyOjprYWJsZShkaWdpdHMgPSAyKVxuYGBgXG5cbjwhLS0gcm5iLXNvdXJjZS1lbmQgLS0+XG4ifQ== -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuYmluZF9yb3dzKFxuICBcIlN1bW1lciBhdmVyYWdlXCIgPSBicm9vbTo6dGlkeShyYXRlcywgY29uZi5pbnQgPSBUUlVFKSxcbiAgXCJEYXl0aW1lIGhpZ2hzXCIgPSBicm9vbTo6dGlkeShkYXlyYXRlcywgY29uZi5pbnQgPSBUUlVFKSxcbiAgXCJOaWdodHRpbWUgbG93c1wiID0gYnJvb206OnRpZHkobmlnaHRyYXRlcywgY29uZi5pbnQgPSBUUlVFKSxcbiAgLmlkID0gXCJtZWFzdXJlXCJcbikgfD5cbiAgZmlsdGVyKHN0cl9kZXRlY3QodGVybSwgXCI6ZGVjYWRlXCIpKSB8PlxuICB0cmFuc211dGUoXG4gICAgTWVhc3VyZSA9IG1lYXN1cmUsXG4gICAgUGVyaW9kID0gc3RyX3JlbW92ZV9hbGwodGVybSwgXCJwZXJpb2R8OmRlY2FkZVwiKSxcbiAgICBgV2FybWluZyBwZXIgZGVjYWRlICjCsEYpYCA9IGVzdGltYXRlLFxuICAgIGA5NSUgQ0kgbG93ZXJgID0gY29uZi5sb3csXG4gICAgYDk1JSBDSSB1cHBlcmAgPSBjb25mLmhpZ2hcbiAgKSB8PlxuICBrbml0cjo6a2FibGUoZGlnaXRzID0gMilcbmBgYCJ9 -->
+<pre class="r"><code>bind_rows(
+  &quot;Summer average&quot; = broom::tidy(rates, conf.int = TRUE),
+  &quot;Daytime highs&quot; = broom::tidy(dayrates, conf.int = TRUE),
+  &quot;Nighttime lows&quot; = broom::tidy(nightrates, conf.int = TRUE),
   .id = &quot;measure&quot;
 ) |&gt;
-  mutate(
-    measure = factor(
-      measure,
-      levels = c(&quot;Summer average&quot;, &quot;Daytime highs&quot;, &quot;Nighttime lows&quot;)
-    )
-  )</code></pre>
+  filter(str_detect(term, &quot;:decade&quot;)) |&gt;
+  transmute(
+    Measure = measure,
+    Period = str_remove_all(term, &quot;period|:decade&quot;),
+    `Warming per decade (°F)` = estimate,
+    `95% CI lower` = conf.low,
+    `95% CI upper` = conf.high
+  ) |&gt;
+  knitr::kable(digits = 2)</code></pre>
 <!-- rnb-source-end -->
 <!-- rnb-output-end -->
-<!-- rnb-output-begin eyJkYXRhIjoiRXJyb3IgaW4gbXV0YXRlKGJpbmRfcm93cyhgU3VtbWVyIGF2ZXJhZ2VgID0gY2xpbWF0ZV9wZXJpb2RzLCBgRGF5dGltZSBoaWdoc2AgPSBkYXl0aW1lX3BlcmlvZHMsICA6IFxuICBjb3VsZCBub3QgZmluZCBmdW5jdGlvbiBcIm11dGF0ZVwiXG4ifQ== -->
-<pre><code>Error in mutate(bind_rows(`Summer average` = climate_periods, `Daytime highs` = daytime_periods,  : 
-  could not find function &quot;mutate&quot;</code></pre>
+<!-- rnb-output-begin eyJkYXRhIjoiXG5gYGB7PWh0bWx9XG5cbjwhLS0gcm5iLWh0bWwtYmVnaW4gZXlKdFpYUmhaR0YwWVNJNmV5SmpiR0Z6YzJWeklqcGJJbXR1YVhSZllYTnBjeUpkTENKcGMwdGhZbXhsSWpwMGNuVmxMQ0p6YVhwcGJtZFFiMnhwWTNraU9sdGRmWDA9IC0tPlxuXG48dGFibGU+XHJcbjxjb2xncm91cD5cclxuPGNvbCB3aWR0aD1cIjIwJVwiIC8+XHJcbjxjb2wgd2lkdGg9XCI5JVwiIC8+XHJcbjxjb2wgd2lkdGg9XCIzMyVcIiAvPlxyXG48Y29sIHdpZHRoPVwiMTglXCIgLz5cclxuPGNvbCB3aWR0aD1cIjE4JVwiIC8+XHJcbjxcL2NvbGdyb3VwPlxyXG48dGhlYWQ+XHJcbjx0cj5cclxuPHRoIGFsaWduPVwibGVmdFwiPk1lYXN1cmU8XC90aD5cclxuPHRoIGFsaWduPVwibGVmdFwiPlBlcmlvZDxcL3RoPlxyXG48dGggYWxpZ249XCJyaWdodFwiPldhcm1pbmcgcGVyIGRlY2FkZSAowrBGKTxcL3RoPlxyXG48dGggYWxpZ249XCJyaWdodFwiPjk1JSBDSSBsb3dlcjxcL3RoPlxyXG48dGggYWxpZ249XCJyaWdodFwiPjk1JSBDSSB1cHBlcjxcL3RoPlxyXG48XC90cj5cclxuPFwvdGhlYWQ+XHJcbjx0Ym9keT5cclxuPHRyPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+U3VtbWVyIGF2ZXJhZ2U8XC90ZD5cclxuPHRkIGFsaWduPVwibGVmdFwiPkVhcmx5PFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+MC4xNjxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPi0wLjEyPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+MC40MzxcL3RkPlxyXG48XC90cj5cclxuPHRyPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+U3VtbWVyIGF2ZXJhZ2U8XC90ZD5cclxuPHRkIGFsaWduPVwibGVmdFwiPk1pZGRsZTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPi0wLjE4PFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+LTAuNDY8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjEwPFwvdGQ+XHJcbjxcL3RyPlxyXG48dHI+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5TdW1tZXIgYXZlcmFnZTxcL3RkPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+TGF0ZTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPjAuNDc8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjE5PFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+MC43NDxcL3RkPlxyXG48XC90cj5cclxuPHRyPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+RGF5dGltZSBoaWdoczxcL3RkPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+RWFybHk8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjMyPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+LTAuMDM8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjY3PFwvdGQ+XHJcbjxcL3RyPlxyXG48dHI+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5EYXl0aW1lIGhpZ2hzPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5NaWRkbGU8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4tMC4yODxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPi0wLjYzPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+MC4wNzxcL3RkPlxyXG48XC90cj5cclxuPHRyPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+RGF5dGltZSBoaWdoczxcL3RkPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+TGF0ZTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPjAuMzA8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4tMC4wNTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPjAuNjU8XC90ZD5cclxuPFwvdHI+XHJcbjx0cj5cclxuPHRkIGFsaWduPVwibGVmdFwiPk5pZ2h0dGltZSBsb3dzPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5FYXJseTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPi0wLjAxPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+LTAuMjc8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjI2PFwvdGQ+XHJcbjxcL3RyPlxyXG48dHI+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5OaWdodHRpbWUgbG93czxcL3RkPlxyXG48dGQgYWxpZ249XCJsZWZ0XCI+TWlkZGxlPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+LTAuMDg8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4tMC4zNTxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPjAuMTg8XC90ZD5cclxuPFwvdHI+XHJcbjx0cj5cclxuPHRkIGFsaWduPVwibGVmdFwiPk5pZ2h0dGltZSBsb3dzPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cImxlZnRcIj5MYXRlPFwvdGQ+XHJcbjx0ZCBhbGlnbj1cInJpZ2h0XCI+MC42MzxcL3RkPlxyXG48dGQgYWxpZ249XCJyaWdodFwiPjAuMzY8XC90ZD5cclxuPHRkIGFsaWduPVwicmlnaHRcIj4wLjg5PFwvdGQ+XHJcbjxcL3RyPlxyXG48XC90Ym9keT5cclxuPFwvdGFibGU+XHJcblxuXG48IS0tIHJuYi1odG1sLWVuZCAtLT5cblxuYGBgXG4ifQ== -->
+
+<!-- rnb-html-begin eyJtZXRhZGF0YSI6eyJjbGFzc2VzIjpbImtuaXRfYXNpcyJdLCJpc0thYmxlIjp0cnVlLCJzaXppbmdQb2xpY3kiOltdfX0= -->
+
+<table>
+<colgroup>
+<col width="20%" />
+<col width="9%" />
+<col width="33%" />
+<col width="18%" />
+<col width="18%" />
+</colgroup>
+<thead>
+<tr>
+<th align="left">Measure</th>
+<th align="left">Period</th>
+<th align="right">Warming per decade (°F)</th>
+<th align="right">95% CI lower</th>
+<th align="right">95% CI upper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Summer average</td>
+<td align="left">Early</td>
+<td align="right">0.16</td>
+<td align="right">-0.12</td>
+<td align="right">0.43</td>
+</tr>
+<tr>
+<td align="left">Summer average</td>
+<td align="left">Middle</td>
+<td align="right">-0.18</td>
+<td align="right">-0.46</td>
+<td align="right">0.10</td>
+</tr>
+<tr>
+<td align="left">Summer average</td>
+<td align="left">Late</td>
+<td align="right">0.47</td>
+<td align="right">0.19</td>
+<td align="right">0.74</td>
+</tr>
+<tr>
+<td align="left">Daytime highs</td>
+<td align="left">Early</td>
+<td align="right">0.32</td>
+<td align="right">-0.03</td>
+<td align="right">0.67</td>
+</tr>
+<tr>
+<td align="left">Daytime highs</td>
+<td align="left">Middle</td>
+<td align="right">-0.28</td>
+<td align="right">-0.63</td>
+<td align="right">0.07</td>
+</tr>
+<tr>
+<td align="left">Daytime highs</td>
+<td align="left">Late</td>
+<td align="right">0.30</td>
+<td align="right">-0.05</td>
+<td align="right">0.65</td>
+</tr>
+<tr>
+<td align="left">Nighttime lows</td>
+<td align="left">Early</td>
+<td align="right">-0.01</td>
+<td align="right">-0.27</td>
+<td align="right">0.26</td>
+</tr>
+<tr>
+<td align="left">Nighttime lows</td>
+<td align="left">Middle</td>
+<td align="right">-0.08</td>
+<td align="right">-0.35</td>
+<td align="right">0.18</td>
+</tr>
+<tr>
+<td align="left">Nighttime lows</td>
+<td align="left">Late</td>
+<td align="right">0.63</td>
+<td align="right">0.36</td>
+<td align="right">0.89</td>
+</tr>
+</tbody>
+</table>
+
+
+<!-- rnb-html-end -->
+
+<!-- rnb-output-end -->
+<!-- rnb-chunk-end -->
+<!-- rnb-text-begin -->
+<p>ANALYSIS - what does it say overall? what does that mean? how do they
+compare?</p>
+<p>#Comparing Day to Night</p>
+<p>One question that arose during this process was why nighttime
+temperatures are rising faster than daytime temperatures. To answer
+this, first I will look at the comparison between the two. To do this,
+we combine the two datasets so we can look at them together, then
+isolate the Late period, then look at the gap between the two
+temperatures.</p>
+<!-- rnb-text-end -->
+<!-- rnb-chunk-begin -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVkR1Z0Y0dWeVlYUjFjbVZmWjJGd0lEd3RJR1JoZVhScGJXVmZjR1Z5YVc5a2N5QjhQbHh1SUNCelpXeGxZM1FvZVdWaGNpd2daR1ZqWVdSbExDQndaWEpwYjJRc0lHaHBaMmdnUFNCV1lXeDFaU2tnZkQ1Y2JpQWdhVzV1WlhKZmFtOXBiaWhjYmlBZ0lDQnVhV2RvZEhScGJXVmZjR1Z5YVc5a2N5QjhQaUJ6Wld4bFkzUW9lV1ZoY2l3Z2JHOTNJRDBnVm1Gc2RXVXBMRnh1SUNBZ0lHSjVJRDBnWENKNVpXRnlYQ0pjYmlBZ0tTQjhQbHh1SUNCbWFXeDBaWElvY0dWeWFXOWtJRDA5SUZ3aVRHRjBaVndpS1NCOFBseHVJQ0J0ZFhSaGRHVW9aMkZ3SUQwZ2FHbG5hQ0F0SUd4dmR5bGNibHh1WjJGd1gyMXZaR1ZzSUR3dElHeHRLR2RoY0NCK0lHUmxZMkZrWlN3Z1pHRjBZU0E5SUhSbGJYQmxjbUYwZFhKbFgyZGhjQ2xjYmx4dWMzVnRiV0Z5ZVNobllYQmZiVzlrWld3cFhHNWdZR0FpZlE9PSAtLT5cblxuYGBgclxudGVtcGVyYXR1cmVfZ2FwIDwtIGRheXRpbWVfcGVyaW9kcyB8PlxuICBzZWxlY3QoeWVhciwgZGVjYWRlLCBwZXJpb2QsIGhpZ2ggPSBWYWx1ZSkgfD5cbiAgaW5uZXJfam9pbihcbiAgICBuaWdodHRpbWVfcGVyaW9kcyB8PiBzZWxlY3QoeWVhciwgbG93ID0gVmFsdWUpLFxuICAgIGJ5ID0gXCJ5ZWFyXCJcbiAgKSB8PlxuICBmaWx0ZXIocGVyaW9kID09IFwiTGF0ZVwiKSB8PlxuICBtdXRhdGUoZ2FwID0gaGlnaCAtIGxvdylcblxuZ2FwX21vZGVsIDwtIGxtKGdhcCB+IGRlY2FkZSwgZGF0YSA9IHRlbXBlcmF0dXJlX2dhcClcblxuc3VtbWFyeShnYXBfbW9kZWwpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxudGVtcGVyYXR1cmVfZ2FwIDwtIGRheXRpbWVfcGVyaW9kcyB8PlxuICBzZWxlY3QoeWVhciwgZGVjYWRlLCBwZXJpb2QsIGhpZ2ggPSBWYWx1ZSkgfD5cbiAgaW5uZXJfam9pbihcbiAgICBuaWdodHRpbWVfcGVyaW9kcyB8PiBzZWxlY3QoeWVhciwgbG93ID0gVmFsdWUpLFxuICAgIGJ5ID0gXCJ5ZWFyXCJcbiAgKSB8PlxuICBmaWx0ZXIocGVyaW9kID09IFwiTGF0ZVwiKSB8PlxuICBtdXRhdGUoZ2FwID0gaGlnaCAtIGxvdylcblxuZ2FwX21vZGVsIDwtIGxtKGdhcCB+IGRlY2FkZSwgZGF0YSA9IHRlbXBlcmF0dXJlX2dhcClcblxuc3VtbWFyeShnYXBfbW9kZWwpXG5gYGAifQ== -->
+<pre class="r"><code>temperature_gap &lt;- daytime_periods |&gt;
+  select(year, decade, period, high = Value) |&gt;
+  inner_join(
+    nighttime_periods |&gt; select(year, low = Value),
+    by = &quot;year&quot;
+  ) |&gt;
+  filter(period == &quot;Late&quot;) |&gt;
+  mutate(gap = high - low)
+
+gap_model &lt;- lm(gap ~ decade, data = temperature_gap)
+
+summary(gap_model)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IGdhcCB+IGRlY2FkZSwgZGF0YSA9IHRlbXBlcmF0dXJlX2dhcClcblxuUmVzaWR1YWxzOlxuICAgICBNaW4gICAgICAgMVEgICBNZWRpYW4gICAgICAgM1EgICAgICBNYXggXG4tMi44NzY5OCAtMC43MjEyMyAtMC4wMzY4OCAgMC44NDY0OSAgMS44MjYwNiBcblxuQ29lZmZpY2llbnRzOlxuICAgICAgICAgICAgRXN0aW1hdGUgU3RkLiBFcnJvciB0IHZhbHVlIFByKD58dHwpICAgIFxuKEludGVyY2VwdCkgIDI0LjE2MjYgICAgIDEuNDc4MCAgMTYuMzQ4ICAgPDJlLTE2ICoqKlxuZGVjYWRlICAgICAgIC0wLjMyODMgICAgIDAuMTM0MSAgLTIuNDQ4ICAgMC4wMTg2ICogIFxuLS0tXG5TaWduaWYuIGNvZGVzOiAgMCDigJgqKirigJkgMC4wMDEg4oCYKirigJkgMC4wMSDigJgq4oCZIDAuMDUg4oCYLuKAmSAwLjEg4oCYIOKAmSAxXG5cblJlc2lkdWFsIHN0YW5kYXJkIGVycm9yOiAxLjEyOSBvbiA0MiBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuMTI0OSxcdEFkanVzdGVkIFItc3F1YXJlZDogIDAuMTA0MSBcbkYtc3RhdGlzdGljOiA1Ljk5NCBvbiAxIGFuZCA0MiBERiwgIHAtdmFsdWU6IDAuMDE4NjFcbiJ9 -->
+<pre><code>
+Call:
+lm(formula = gap ~ decade, data = temperature_gap)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-2.87698 -0.72123 -0.03688  0.84649  1.82606 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  24.1626     1.4780  16.348   &lt;2e-16 ***
+decade       -0.3283     0.1341  -2.448   0.0186 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.129 on 42 degrees of freedom
+Multiple R-squared:  0.1249,    Adjusted R-squared:  0.1041 
+F-statistic: 5.994 on 1 and 42 DF,  p-value: 0.01861</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
@@ -2320,14 +2624,42 @@ increased across the entire time period.</p>
 with all the years in my dataset.</p>
 <!-- rnb-text-end -->
 <!-- rnb-chunk-begin -->
-<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViM1psY21Gc2JGOXRiMlJsYkNBOExTQnNiU2hXWVd4MVpTQitJSGxsWVhJc0lHUmhkR0VnUFNCamJHbHRZWFJsWDNCbGNtbHZaSE1wWEc1Y2JuTjFiVzFoY25rb2IzWmxjbUZzYkY5dGIyUmxiQ2xjYmx4dVkyOXVabWx1ZENodmRtVnlZV3hzWDIxdlpHVnNLVnh1WUdCZ0luMD0gLS0+XG5cbmBgYHJcbm92ZXJhbGxfbW9kZWwgPC0gbG0oVmFsdWUgfiB5ZWFyLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKVxuXG5zdW1tYXJ5KG92ZXJhbGxfbW9kZWwpXG5cbmNvbmZpbnQob3ZlcmFsbF9tb2RlbClcbmBgYFxuXG48IS0tIHJuYi1zb3VyY2UtZW5kIC0tPlxuIn0= -->
-<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxub3ZlcmFsbF9tb2RlbCA8LSBsbShWYWx1ZSB+IHllYXIsIGRhdGEgPSBjbGltYXRlX3BlcmlvZHMpXG5cbnN1bW1hcnkob3ZlcmFsbF9tb2RlbClcblxuY29uZmludChvdmVyYWxsX21vZGVsKVxuYGBgIn0= -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHViM1psY21Gc2JGOXRiMlJsYkNBOExTQnNiU2hXWVd4MVpTQitJSGxsWVhJc0lHUmhkR0VnUFNCamJHbHRZWFJsWDNCbGNtbHZaSE1wWEc1Y2JuTjFiVzFoY25rb2IzWmxjbUZzYkY5dGIyUmxiQ2xjYm1CZ1lDSjkgLS0+XG5cbmBgYHJcbm92ZXJhbGxfbW9kZWwgPC0gbG0oVmFsdWUgfiB5ZWFyLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKVxuXG5zdW1tYXJ5KG92ZXJhbGxfbW9kZWwpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxub3ZlcmFsbF9tb2RlbCA8LSBsbShWYWx1ZSB+IHllYXIsIGRhdGEgPSBjbGltYXRlX3BlcmlvZHMpXG5cbnN1bW1hcnkob3ZlcmFsbF9tb2RlbClcbmBgYCJ9 -->
 <pre class="r"><code>overall_model &lt;- lm(Value ~ year, data = climate_periods)
 
-summary(overall_model)
-
-confint(overall_model)</code></pre>
+summary(overall_model)</code></pre>
 <!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG5DYWxsOlxubG0oZm9ybXVsYSA9IFZhbHVlIH4geWVhciwgZGF0YSA9IGNsaW1hdGVfcGVyaW9kcylcblxuUmVzaWR1YWxzOlxuICAgIE1pbiAgICAgIDFRICBNZWRpYW4gICAgICAzUSAgICAgTWF4IFxuLTMuMjgyNyAtMC44MTM0IC0wLjAyNzMgIDAuOTQ4MCAgMy4yNTA4IFxuXG5Db2VmZmljaWVudHM6XG4gICAgICAgICAgICAgRXN0aW1hdGUgU3RkLiBFcnJvciB0IHZhbHVlIFByKD58dHwpICAgIFxuKEludGVyY2VwdCkgMzQuNzA0MzMwICAgNS42Mzg1MDYgICA2LjE1NSA4LjY2ZS0wOSAqKipcbnllYXIgICAgICAgICAwLjAxOTc2MCAgIDAuMDAyODc2ICAgNi44NzIgMi4zN2UtMTAgKioqXG4tLS1cblNpZ25pZi4gY29kZXM6ICAwIOKAmCoqKuKAmSAwLjAwMSDigJgqKuKAmSAwLjAxIOKAmCrigJkgMC4wNSDigJgu4oCZIDAuMSDigJgg4oCZIDFcblxuUmVzaWR1YWwgc3RhbmRhcmQgZXJyb3I6IDEuMjU5IG9uIDEzMCBkZWdyZWVzIG9mIGZyZWVkb21cbk11bHRpcGxlIFItc3F1YXJlZDogIDAuMjY2NSxcdEFkanVzdGVkIFItc3F1YXJlZDogIDAuMjYwOCBcbkYtc3RhdGlzdGljOiA0Ny4yMiBvbiAxIGFuZCAxMzAgREYsICBwLXZhbHVlOiAyLjM3MWUtMTBcbiJ9 -->
+<pre><code>
+Call:
+lm(formula = Value ~ year, data = climate_periods)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.2827 -0.8134 -0.0273  0.9480  3.2508 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) 34.704330   5.638506   6.155 8.66e-09 ***
+year         0.019760   0.002876   6.872 2.37e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.259 on 130 degrees of freedom
+Multiple R-squared:  0.2665,    Adjusted R-squared:  0.2608 
+F-statistic: 47.22 on 1 and 130 DF,  p-value: 2.371e-10</code></pre>
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiXG48IS0tIHJuYi1zb3VyY2UtYmVnaW4gZXlKa1lYUmhJam9pWUdCZ2NseHVZMjl1Wm1sdWRDaHZkbVZ5WVd4c1gyMXZaR1ZzS1Z4dVlHQmdJbjA9IC0tPlxuXG5gYGByXG5jb25maW50KG92ZXJhbGxfbW9kZWwpXG5gYGBcblxuPCEtLSBybmItc291cmNlLWVuZCAtLT5cbiJ9 -->
+<!-- rnb-source-begin eyJkYXRhIjoiYGBgclxuY29uZmludChvdmVyYWxsX21vZGVsKVxuYGBgIn0= -->
+<pre class="r"><code>confint(overall_model)</code></pre>
+<!-- rnb-source-end -->
+<!-- rnb-output-end -->
+<!-- rnb-output-begin eyJkYXRhIjoiICAgICAgICAgICAgICAgICAyLjUgJSAgICAgIDk3LjUgJVxuKEludGVyY2VwdCkgMjMuNTQ5MjIwMyA0NS44NTk0Mzk0OFxueWVhciAgICAgICAgIDAuMDE0MDcxNiAgMC4wMjU0NDkzMVxuIn0= -->
+<pre><code>                 2.5 %      97.5 %
+(Intercept) 23.5492203 45.85943948
+year         0.0140716  0.02544931</code></pre>
 <!-- rnb-output-end -->
 <!-- rnb-chunk-end -->
 <!-- rnb-text-begin -->
@@ -2370,16 +2702,11 @@ it’s response to these conditions. I would also policymakers to see how
 they are responding to climate change, and specifically how they are
 responding to the resulting energy consumption and high electricity
 bills the warm summer nights have caused.</p>
-<p>#Subtraction thing</p>
-<p>At the end of my trials and errors section, I asked the question ”
-Why are nighttime temperatures increasing in warming rate the way they
-are, but not daytime? What other factors is my analysis missing?” And
-you suggested subtracting each summer’s average low from its average
-high. I’m not sure if that is pertinent to my hypothesis though and
-whether I should include it.</p>
+<p>LIMITATIONS AND EVIDENCE FROM RESEARCH OF WHY THIS MIGHT BE
+HAPPENING. MORE SPECIFIED PLAN</p>
 <!-- rnb-text-end -->
 
-<div id="rmd-source-code">LS0tDQp0aXRsZTogIkFyZSBNYXJ5bGFuZCBTdW1tZXJzIEdldHRpbmcgSG90dGVyIEZhc3RlciB0aGFuIHRoZXkgd2VyZSBpbiB0aGUgUGFzdCINCmF1dGhvcjogIlNreWxhciBNdWxsaW4iDQpvdXRwdXQ6IGh0bWxfbm90ZWJvb2sNCi0tLQ0KDQojSW50cm9kdWN0aW9uIGFuZCBIeXBvdGhlc2lzDQoNCkZvciBteSBmaW5hbCBwcm9qZWN0LCBJIHdhbnRlZCB0byBhbmFseXplIGRhdGEgdG8gc2VlIHdoZXRoZXIgTWFyeWxhbmQgc3VtbWVycyBhcmUgd2FybWluZyBhdCBhIGZhc3RlciByYXRlIHRoYW4gdGhleSB3ZXJlIGluIHRoZSBwYXN0LiBDbGltYXRlIGNoYW5nZSBpcyBhbiBpbXBvcnRhbnQgdG9waWMsIGFuZCBJIHdhbnQgdG8gdXNlIGRhdGEgdG8gc2VlIGhvdyBpdCBpcyBhZmZlY3Rpbmcgc3VtbWVycyBpbiBNYXJ5bGFuZC4gSSBnb3QgdGhlIGlkZWEgYWZ0ZXIgcGVyc29uYWxseSBmZWVsaW5nIGxpa2UgZWFjaCBzdW1tZXIgaW4gTWFyeWxhbmQgaGFzIGJlZW4gd2FybWVyIHRoYW4gdGhlIGxhc3QuDQoNCk15IG1haW4gaHlwb3RoZXNpcyBpcyB0aGF0IHRoZSBhdmVyYWdlIHN1bW1lciB0ZW1wZXJhdHVyZXMgaW4gTWFyeWxhbmQgaGF2ZSBpbmNyZWFzZWQgc2luY2UgMTg5NS4gSSB3YW50IHRvIGZ1cnRoZXIgaW52ZXN0aWdhdGUgd2hldGhlciB0aGUgcmF0ZSBhdCB3aGljaCB0aGVzZSB0ZW1wZXJhdHVyZXMgYXJlIGluY3JlYXNpbmcgaGFzIGNoYW5nZWQgb3ZlciB0aW1lLiBUaGUgZGF0YSBJIHdpbGwgYmUgdXNpbmcgZm9yIHRoaXMgYW5hbHlzaXMgaXMgZnJvbSB0aGUgTmF0aW9uYWwgT2NlYW5pYyBhbmQgQXRtb3NwaGVyaWMgQWRtaW5pc3RyYXRpb24gKE5PQUEpLiBJIHdpbGwgYW5hbHl6ZSB0aGUgYXZlcmFnZSBzdW1tZXIgdGVtcGVyYXR1cmVzIGZyb20gYWNyb3NzIHRoZSBzdGF0ZSB0byBpZGVudGlmeSBwb3RlbnRpYWwgd2FybWluZyB0cmVuZHMuDQoNCiNEYXRhIFByZXBhcmF0aW9uDQoNClRoZSBkYXRhIGZyb20gTk9BQSBjYW4gYmUgYWNjZXNzZWQgaGVyZTogaHR0cHM6Ly93d3cubmNlaS5ub2FhLmdvdi9hY2Nlc3MvbW9uaXRvcmluZy9jbGltYXRlLWF0LWEtZ2xhbmNlL3N0YXRld2lkZS90aW1lLXNlcmllcw0KDQpGb3IgdGhpcyBwcm9qZWN0LCBJIHNlbGVjdGVkIHRoZSBzdGF0ZSBNYXJ5bGFuZCwgYSB0aHJlZS1tb250aCB0aW1lIHBlcmlvZCBzcGFubmluZyBmcm9tIEp1bmUgdG8gQXVndXN0LCBhbmQgYSB5ZWFyIHJhbmdlIG9mIDE4OTUgdG8gMjAyNiB3aGljaCBpcyBhbGwgdGhlIGRhdGEgdGhlIE5PQUEgaGFzLiBUaGUgZGF0YSBpcyBhZ2dyZWdhdGVkIHN0YXRld2lkZSwgbm90IGp1c3QgaW5kaXZpZHVhbCB3ZWF0aGVyIHN0YXRpb25zLg0KDQpJIGRvd25sb2FkZWQgdGhyZWUgQ1NWIGZpbGVzIGZvcm0gTk9BQToNCi0gVGhlIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcw0KLSBUaGUgYXZlcmFnZSBkYWlseSBzdW1tZXIgaGlnaCB0ZW1wZXJhdHVyZXMgKGF2ZXJhZ2UgZGF5dGltZSBoaWdoKQ0KLSBUaGUgYXZlcmFnZSBkYWlseSBzdW1tZXIgbG93IHRlbXBlcmF0dXJlcyAoYXZlcmFnZSBuaWdodHRpbWUgbG93KQ0KDQpFYWNoIENTViBoYXMgb25lIGF2ZXJhZ2UgdGVtcGVyYXR1cmUgZnJvbSBlYWNoIHllYXIgZHVyaW5nIHRoZSBKdW5lLUF1Z3VzdCBwZXJpb2QsIG5vdCBlYWNoIG1vbnRoLg0KDQpUaGUgQ1NWIGZpbGVzIGNvbnRhaW5lZCBleHRyYSBoZWFkaW5ncywgd2hpY2ggSSBpbml0aWFsbHkgdHJpZWQgdG8gdXNlIHRoZSBqYW5pdG9yIHBhY2thZ2UgdG8gY2xlYW4gdXAsIGJ1dCBldmVudHVhbGx5IGRpc2NvdmVyZWQgSSBjb3VsZCBoYXZlIFIgc2tpcCB0aGUgZmlyc3QgdHdvIHJvd3MuIFNvIGhlcmUsIHRoZSBvbmx5IHBhY2thZ2UgSSBhbSB1c2luZyBpcyB0aGUgdGlkeXZlcnNlLCBhbmQgSSBhbSBpbXBvcnRpbmcgdGhlIE5PQUEgQ1NWIGZpbGVzIHVzaW5nIHJlYWRfY3N2KCkuDQoNCmBgYHtyfQ0KbGlicmFyeSh0aWR5dmVyc2UpDQppbnN0YWxsLnBhY2thZ2VzKCJicm9vbSIpDQppbnN0YWxsLnBhY2thZ2VzKCJrbml0ciIpDQpgYGANCmBgYHtyfQ0KY2xpbWF0ZV9kYXRhIDwtIHJlYWQuY3N2KCJtYXJ5bGFuZHN1bW1lcnMuY3N2Iiwgc2tpcCA9IDIpDQpgYGANCmBgYHtyfQ0KZGF5dGltZV9oaWdoIDwtIHJlYWQuY3N2KCJzdW1tZXJtYXguY3N2Iiwgc2tpcCA9IDIpDQpgYGANCmBgYHtyfQ0KbmlnaHR0aW1lX2xvdyA8LSByZWFkLmNzdigic3VtbWVybWluLmNzdiIsIHNraXAgPSAyKQ0KYGBgDQoNCkxvb2tpbmcgYXQgdGhlIGRhdGEsIHRoZXJlIGFyZSB0d28gY29sdW1uczogRGF0ZSBhbmQgVmFsdWUgKHdoaWNoIGlzIHJlcG9ydGluZyB0aGUgdGVtcGVyYXR1cmUgYXZlcmFnZXMpLg0KDQpGb3IgdGhpcyBwcm9qZWN0LCB0byBhc3Nlc3MgYWNjZWxlcmF0aW9uLCBJIGFtIGdvaW5nIHRvIGJyZWFrIHRoZSBkYXRhIGludG8gdGhyZWUgc2VwYXJhdGUgdGltZSBwZXJpb2RzIHNvIEkgY2FuIGNvbXBhcmUgdGhlIHRlbXBlcmF0dXJlIHJhdGVzIG92ZXIgdGltZS4gQWZ0ZXIgZmVlZGJhY2ssIHRoZSB0aW1lIHBlcmlvZHMgd2VyZSBjcmVhdGVkIGFyZToNCg0KLSBFYXJseSAoMTg5NS0xOTM4KQ0KLSBNaWRkbGUgKDE5MzktMTk4MikNCi0gTGF0ZSAoMTk4My0yMDI2KQ0KDQpFYWNoIG9mIHRoZXNlIHBlcmlvZHMgYXJlIGVxdWFsbHkgZGl2aWRlZCB0byBjb250YWluIDQ0IHN1bW1lcnMuIA0KDQpIZXJlIGlzIHRoZSBjb2RlIHRvIGdyb3VwIHRoZSBkYXRhIGFuZCB0byBnZXQgcmlkIG9mIGFueSBtaXNzaW5nIGVudHJpZXMuDQoNCg0KYGBge3J9DQpjbGltYXRlX3BlcmlvZHMgPC0gY2xpbWF0ZV9kYXRhIHw+DQogIG11dGF0ZSh5ZWFyID0gYXMuaW50ZWdlcihEYXRlICUvJSAxMDApKSB8Pg0KICBmaWx0ZXIoDQogICAgYmV0d2Vlbih5ZWFyLCAxODk1LCAyMDI2KSwNCiAgICAhaXMubmEoVmFsdWUpDQogICkgfD4NCiAgbXV0YXRlKA0KICAgIHBlcmlvZCA9IGNhc2Vfd2hlbigNCiAgICAgIHllYXIgPD0gMTkzOCB+ICJFYXJseSIsDQogICAgICB5ZWFyIDw9IDE5ODIgfiAiTWlkZGxlIiwNCiAgICAgIFRSVUUgfiAiTGF0ZSINCiAgICApLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpLA0KICAgIHllYXJfY2VudGVyZWQgPSB5ZWFyIC0gMTg5NQ0KICApDQpgYGANCg0KVG8gdmVyaWZ5IHRoYXQgdGhlIHBlcmlvZHMgYXJlIGdyb3VwZWQgY29ycmVjdGx5LCBsZXQncyBydW4gdGhpcyBjb2RlIHRvIGNoZWNrLg0KDQpgYGB7cn0NCiMgQ2hlY2sgdGhlIGJvdW5kYXJpZXMgYW5kIG51bWJlciBvZiBzdW1tZXJzLg0KY2xpbWF0ZV9wZXJpb2RzIHw+DQogIGdyb3VwX2J5KHBlcmlvZCkgfD4NCiAgc3VtbWFyaXplKA0KICAgIGZpcnN0X3llYXIgPSBtaW4oeWVhciksDQogICAgbGFzdF95ZWFyID0gbWF4KHllYXIpLA0KICAgIHN1bW1lcnMgPSBuKCksDQogICAgLmdyb3VwcyA9ICJkcm9wIg0KICApDQpgYGANCg0KVGhlIHRhYmxlIGNvbmZpcm1zIHRoYXQgdGhlIHBlcmlvZHMgd2VyZSBncm91cGVkIHByb3Blcmx5LCBhcyB0aGVyZSBhcmUgNDQgc3VtbWVycyBpbiBlYWNoLiANCg0KVGhpcyBwcm9jZXNzIHdhcyB0aHJvdWdoIGNvZGUgcHJvdmlkZWQgYnkgUHJvZmVzc29yIFdpbGxpcy4gTXkgb3JpZ2luYWwgY29kZSBzZXBhcmF0ZWQgdGhlIGRhdGEgaW50byB0aHJlZSB0aW1lIHBlcmlvZHMgdXNpbmcgdGhlIGNhc2Vfd2hlbigpIGZ1bmN0aW9uLiBUaGUgdGltZSBwZXJpb2RzIHRoYXQgSSBoYWQgd2VyZSAxODk1LTE5MzgsIDE5MzktMTk4MiwgYW5kIDE5ODMtMjAyNi4gIEluIG15IHByb2Zlc3NvcidzIGNvZGUsIGl0IGNyZWF0ZWQgYSB3aG9sZSBuZXcgdGFibGUgd2l0aCB0aGUgcHJvcGVyIGRhdGVzLCBlbGltaW5hdGVkIGFueSBtaXNzZWQgZW50cmllcywgYW5kIHdpbGwgYWxsb3cgbWUgdG8gdXNlIGEgc2VwYXJhdGUgZGF0YXNldCBmb3IgbXkgbmV3IHJlZ3Jlc3Npb24gYW5hbHlzaXMuIEhlIGFsc28gc2V0IGEgdGltZSBlbGVtZW50IHRvIHRoZSBkYXRhIHZpYSB0aGUgZmFjdG9yKCkgZnVuY3Rpb24uIFRoaXMgc2V0cyBFYXJseSwgTWlkZGxlLCBhbmQgTGF0ZSB0aW1lIHBlcmlvZHMgaW50byBjaHJvbm9sb2dpY2FsIG9yZGVyLiBUaGUgcmVncmVzc2lvbiBtb2RlbCB3aWxsIG1ha2UgRWFybHkgdGhlICJyZWZlcmVuY2UiIHBlcmlvZCwgbWVhbmluZyB0aGUgb3RoZXIgdHdvIHdpbGwgYmUgY29tcGFyZWQgdG8gaXQuDQoNCkkgbG9va2VkIHVwIHRoZSBkZXNjcmlwdGlvbiBvZiB0aGUgZmFjdG9yKCkgZnVuY3Rpb24gaGVyZTogaHR0cHM6Ly93d3cuZGF0YWNhbXAuY29tL3R1dG9yaWFsL2ZhY3RvcnMtaW4tcg0KDQpJIHdpbGwgdGhlbiBkbyB0aGlzIGZvciBteSBkYXl0aW1lIGFuZCBuaWdodHRpbWUgdGVtcGVyYXR1cmVzLg0KDQpgYGB7cn0NCmRheXRpbWVfcGVyaW9kcyA8LSBkYXl0aW1lX2hpZ2ggfD4NCiAgbXV0YXRlKHllYXIgPSBhcy5pbnRlZ2VyKERhdGUgJS8lIDEwMCkpIHw+DQogIGZpbHRlcigNCiAgICBiZXR3ZWVuKHllYXIsIDE4OTUsIDIwMjYpLA0KICAgICFpcy5uYShWYWx1ZSkNCiAgKSB8Pg0KICBtdXRhdGUoDQogICAgcGVyaW9kID0gY2FzZV93aGVuKA0KICAgICAgeWVhciA8PSAxOTM4IH4gIkVhcmx5IiwNCiAgICAgIHllYXIgPD0gMTk4MiB+ICJNaWRkbGUiLA0KICAgICAgVFJVRSB+ICJMYXRlIg0KICAgICksDQogICAgcGVyaW9kID0gZmFjdG9yKHBlcmlvZCwgbGV2ZWxzID0gYygiRWFybHkiLCAiTWlkZGxlIiwgIkxhdGUiKSksDQogICAgeWVhcl9jZW50ZXJlZCA9IHllYXIgLSAxODk1DQogICkNCm5pZ2h0dGltZV9wZXJpb2RzIDwtIG5pZ2h0dGltZV9sb3cgfD4NCiAgbXV0YXRlKHllYXIgPSBhcy5pbnRlZ2VyKERhdGUgJS8lIDEwMCkpIHw+DQogIGZpbHRlcigNCiAgICBiZXR3ZWVuKHllYXIsIDE4OTUsIDIwMjYpLA0KICAgICFpcy5uYShWYWx1ZSkNCiAgKSB8Pg0KICBtdXRhdGUoDQogICAgcGVyaW9kID0gY2FzZV93aGVuKA0KICAgICAgeWVhciA8PSAxOTM4IH4gIkVhcmx5IiwNCiAgICAgIHllYXIgPD0gMTk4MiB+ICJNaWRkbGUiLA0KICAgICAgVFJVRSB+ICJMYXRlIg0KICAgICksDQogICAgcGVyaW9kID0gZmFjdG9yKHBlcmlvZCwgbGV2ZWxzID0gYygiRWFybHkiLCAiTWlkZGxlIiwgIkxhdGUiKSksDQogICAgeWVhcl9jZW50ZXJlZCA9IHllYXIgLSAxODk1DQogICkNCmBgYA0KDQoNCiNGaXJzdCB0ZXN0cw0KDQpCZWZvcmUgc3RhcnRpbmcgbXkgcmVncmVzc2lvbiBtb2RlbHMsIEkgd2FudGVkIHRvIGNhbGN1bGF0ZSB0aGUgbWVhbiwgbWVkaWFuLCBhbmQgc3RhbmRhcmQgZGV2aWF0aW9uIGZvciBlYWNoIHRpbWUgcGVyaW9kIHRvIGdldCBhIGJldHRlciB1bmRlcnN0YW5kIG9mIHRoZSBkYXRhIGFzIGEgd2hvbGUuIEkgaGFkIHRvIG1ha2UgYSBmZXcgY2hhbmdlcyB0byB0aGlzIGNvZGUgYWZ0ZXIgaW5zdGl0dXRpbmcgUHJvZmVzc29yIFdpbGxpcycgY29kZSwgYmVjYXVzZSBteSBkYXRhc2V0cyB3ZXJlIG5hbWVkIGRpZmZlcmVudGx5Lg0KDQpgYGB7cn0NCmNsaW1hdGVfcGVyaW9kcyB8Pg0KICBncm91cF9ieShwZXJpb2QpIHw+DQogIHN1bW1hcml6ZShtZWFuX3RlbXAgPSBtZWFuKFZhbHVlLCBuYS5ybSA9IFRSVUUpLCBtZWRpYW5fdGVtcCA9IG1lZGlhbihWYWx1ZSwgbmEucm0gPSBUUlVFKSwgc2RfdGVtcCA9IHNkKFZhbHVlLCBuYS5ybSA9IFRSVUUpKQ0KYGBgDQpIZXJlLCBmb3IgdGhlIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcywgdGhlc2UgcmVzdWx0cyBzaG93IHRoYXQgdGhleSB3ZXJlIGF0IHRoZWlyIGhpZ2hlc3QgZHVyaW5nIHRoZSBMYXRlIHBlcmlvZC4gVGhlIEVhcmx5IGFuZCBNaWRkbGUgcGVyaW9kcyBoYXZlIHNpbWlsYXIgYXZlcmFnZXMsIHdoaWxlIHRoZSBMYXRlIGhhcyBhbiBpbmNyZWFzZS4gVGhlIHN0YW5kYXJkIGRldmlhdGlvbiBhbHNvIGdhdmUgbWUgYW4gaWRlYSBvZiBob3cgbXVjaCB2YXJpYXRpb24gaW4gdGVtcGVyYXR1cmVzIG9jY3VycmVkIHdpdGhpbiBlYWNoIHBlcmlvZC4gSGVyZSwgdGhlIE1pZGRsZSBwZXJpb2QgaGFkIHRoZSBzbWFsbGVzdCwgd2hpbGUgdGhlIExhdGUgcGVyaW9kIGhhZCB0aGUgbGFyZ2VzdC4NCg0KSSB0aGVuIGRpZCB0aGUgc2FtZSBjYWxjdWxhdGlvbnMgZm9yIHRoZSBkYWlseSBoaWdoIGFuZCBkYWlseSBsb3cgdGVtcGVyYXR1cmVzLg0KDQpgYGB7cn0NCmRheXRpbWVfcGVyaW9kcyB8Pg0KICBncm91cF9ieShwZXJpb2QpIHw+DQogIHN1bW1hcml6ZSgNCiAgICBtZWFuX3RlbXAgPSBtZWFuKFZhbHVlLCBuYS5ybSA9IFRSVUUpLA0KICAgIG1lZGlhbl90ZW1wID0gbWVkaWFuKFZhbHVlLCBuYS5ybSA9IFRSVUUpLA0KICAgIHNkX3RlbXAgPSBzZChWYWx1ZSwgbmEucm0gPSBUUlVFKQ0KICApDQoNCm5pZ2h0dGltZV9wZXJpb2RzIHw+DQogIGdyb3VwX2J5KHBlcmlvZCkgfD4NCiAgc3VtbWFyaXplKA0KICAgIG1lYW5fdGVtcCA9IG1lYW4oVmFsdWUsIG5hLnJtID0gVFJVRSksDQogICAgbWVkaWFuX3RlbXAgPSBtZWRpYW4oVmFsdWUsIG5hLnJtID0gVFJVRSksDQogICAgc2RfdGVtcCA9IHNkKFZhbHVlLCBuYS5ybSA9IFRSVUUpDQogICkNCmBgYA0KVGhlIG91dHB1dCBzaG93cyB0aGF0IHRoZSBhdmVyYWdlIGRhaWx5IGhpZ2ggYW5kIGRhaWx5IGxvdyB0ZW1wZXJhdHVyZXMgaGF2ZSBhbHNvIHNlZW4gYSBzaW1pbGFyIGluY3JlYXNlIGluIHRoZSBMYXRlIHBlcmlvZCwgd2hpbGUgdGhlIEVhcmx5IGFuZCBNaWRkbGUgcGVyaW9kcyBhcmUgdmVyeSBzaW1pbGFyLiANCg0KV2hpbGUgdGhlc2UgcmVzdWx0cyBzdWdnZXN0IHRvIG1lIHRoYXQgTWFyeWxhbmQgYXZlcmFnZSB0ZW1wZXJhdHVyZXMgaGF2ZSBpbmNyZWFzZWQsIHNwZWNpZmljYWxseSBpbiB0aGUgTGF0ZSBwZXJpb2QsIHRoZXkgc3RpbGwgZG9uJ3QgdGVsbCBtZSB3aGV0aGVyIHRoZXJlIGhhcyBiZWVuIGFuIGFjY2VsZXJhdGlvbi4gRm9yIHRoYXQsIHdlIG5lZWQgYSByZWdyZXNzaW9uIG1vZGVsLg0KDQojV2FybWluZyBSYXRlcw0KDQpJIHN0YXJ0ZWQgdGhpcyBwcm9jZXNzIGJ5IGxvb2tpbmcgYXQgc2NhdHRlcnBsb3RzIG9mIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcyB3aXRoIHJlZ3Jlc3Npb24gbGluZXMuDQoNCmBgYHtyfQ0KY2xpbWF0ZV9wZXJpb2RzIHw+IA0KICBnZ3Bsb3QoKSArDQogIGdlb21fcG9pbnQoYWVzKHggPSB5ZWFyLCB5ID0gVmFsdWUpKSArDQogIGdlb21fc21vb3RoKGFlcyh4ID0geWVhciwgeSA9IFZhbHVlKSwgbWV0aG9kID0gImxtIikgKw0KICBsYWJzKA0KICAgIHRpdGxlID0gIk1hcnlsYW5kIHN1bW1lciB0ZW1wZXJhdHVyZSB0cmVuZDogMTg5NS0yMDI2IiwNCiAgICB4ID0gIlllYXIiLA0KICAgIHkgPSAiVGVtcGVyYXR1cmUgKMKwRikiLA0KICAgIGNhcHRpb24gPSAiU291cmNlOiBOT0FBLiBTaGFkZWQgYmFuZHMgc2hvdyA5NSUgY29uZmlkZW5jZSBpbnRlcnZhbHMuIg0KICApICsNCiAgdGhlbWVfbWluaW1hbChiYXNlX3NpemUgPSAxMikgKw0KICB0aGVtZShwYW5lbC5ncmlkLm1pbm9yID0gZWxlbWVudF9ibGFuaygpKQ0KYGBgDQoNClRoZSBncmFwaCBhcHBlYXJlZCB0byBoYXZlIGEgcG9zaXRpdmUgbGluZWFyIHJlbGF0aW9uc2hpcCBiZXR3ZWVuIHllYXIgYW5kIHRlbXBlcmF0dXJlLiBXZSB3aWxsIGNvbWUgYmFjayB0byB0aGUgYW5hbHlzaXMgb2YgdGhlIGVudGlyZSAxODk1LTIwMjYgc3BhbiBsYXRlciBvbi4gSSB0aGVuIG1hZGUgc2NhdHRlcnBsb3RzIGZvciBlYWNoIHBlcmlvZC4gQW5kIEkgZGlkIHRoZSBzYW1lIHdpdGggdGhlIGRhaWx5IGF2ZXJhZ2UgaGlnaHMsIGFuZCBkYWlseSBhdmVyYWdlIGxvd3MuDQoNCmBgYHtyfQ0KcGxvdF9kYXRhIDwtIGJpbmRfcm93cygNCiAgIlN1bW1lciBhdmVyYWdlIiA9IGNsaW1hdGVfcGVyaW9kcywNCiAgIkRheXRpbWUgaGlnaHMiID0gZGF5dGltZV9wZXJpb2RzLA0KICAiTmlnaHR0aW1lIGxvd3MiID0gbmlnaHR0aW1lX3BlcmlvZHMsDQogIC5pZCA9ICJtZWFzdXJlIg0KKSB8Pg0KICBtdXRhdGUoDQogICAgbWVhc3VyZSA9IGZhY3RvcigNCiAgICAgIG1lYXN1cmUsDQogICAgICBsZXZlbHMgPSBjKCJTdW1tZXIgYXZlcmFnZSIsICJEYXl0aW1lIGhpZ2hzIiwgIk5pZ2h0dGltZSBsb3dzIikNCiAgICApDQogICkNCg0KcGxvdF9kYXRhIHw+DQpnZ3Bsb3QoYWVzKHggPSB5ZWFyLCB5ID0gVmFsdWUpKSArDQogIGdlb21fcG9pbnQoYWxwaGEgPSAwLjUsIHNpemUgPSAxKSArDQogIGdlb21fc21vb3RoKA0KICAgIG1ldGhvZCA9ICJsbSIsDQogICAgZm9ybXVsYSA9IHkgfiB4LA0KICAgIGNvbG9yID0gInN0ZWVsYmx1ZSIsDQogICAgc2UgPSBUUlVFDQogICkgKw0KICBmYWNldF9ncmlkKG1lYXN1cmUgfiBwZXJpb2QsIHNjYWxlcyA9ICJmcmVlIikgKw0KICBsYWJzKA0KICAgIHRpdGxlID0gIk1hcnlsYW5kIHN1bW1lciB0ZW1wZXJhdHVyZSB0cmVuZHMiLA0KICAgIHN1YnRpdGxlID0gIkVhcmx5OiAxODk14oCTMTkzOCB8IE1pZGRsZTogMTkzOeKAkzE5ODIgfCBMYXRlOiAxOTgz4oCTMjAyNiIsDQogICAgeCA9ICJZZWFyIiwNCiAgICB5ID0gIlRlbXBlcmF0dXJlICjCsEYpIiwNCiAgICBjYXB0aW9uID0gIlNvdXJjZTogTk9BQS4gU2hhZGVkIGJhbmRzIHNob3cgOTUlIGNvbmZpZGVuY2UgaW50ZXJ2YWxzLiINCiAgKSArDQogIHRoZW1lX21pbmltYWwoYmFzZV9zaXplID0gMTIpICsNCiAgdGhlbWUocGFuZWwuZ3JpZC5taW5vciA9IGVsZW1lbnRfYmxhbmsoKSkNCmBgYA0KDQoNClRoZXNlIHNjYXR0ZXJwbG90cyBwcm92aWRlIGEgZ29vZCB2aXN1YWwgcmVwcmVzZW50YXRpb24gb2YgTWFyeWxhbmQncyBzdW1tZXIgdGVtcGVyYXR1cmVzIGFjcm9zcyBhbGwgdGhyZWUgcGVyaW9kcy4gQnkgYWRkaW5nIHRoZSByZWdyZXNzaW9uIGxpbmUsIEkgY2FuIGlkZW50aWZ5IHRoZSBnZW5lcmFsIGRpcmVjdGlvbiBvZiB0aGUgdHJlbmRzLiBUaGUgZ3JhcGhzIHNob3cgdGhhdCB0ZW1wZXJhdHVyZXMgaGF2ZSBjaGFuZ2VkIG92ZXIgdGltZSwgYWx0aG91Z2ggdGhlIHRyZW5kcyBkaWZmZXIgZnJvbSB0aW1lIHBlcmlvZCB0byB0aW1lIHBlcmlvZCwgYW5kIGZyb20gd2hpY2ggdGVtcGVyYXR1cmVzIHdlIGFyZSBsb29raW5nIGF0IChzdW1tZXIgYXZlcmFnZSwgZGF5dGltZSBoaWdocywgb3IgbmlnaHR0aW1lIGxvd3MpLiANCg0KSG93ZXZlciwgd2hpbGUgdGhlc2UgZ3JhcGhzIHdlcmUgYSBnb29kIHN0YXJ0aW5nIHBvaW50IGZvciBteSBhbmFseXNpcywgZG9uJ3QgcHJvdmlkZSBhbGwgdGhlIGluZm9ybWF0aW9uIG5lY2Vzc2FyeS4gSSBpbml0aWFsbHkgdHJpZWQgdG8gdXNlIHQtdGVzdHMgdG8gY29tcGFyZSB0aGUgcGVyaW9kcywgYWx0aG91Z2gsIGFmdGVyIGZlZWRiYWNrIGZyb20gbXkgcHJvZmVzc29yLCBJIHJlYWxpemVkIHRoZSBpbmZvcm1hdGlvbiBpbiB0aG9zZSB0ZXN0cyB3ZXJlbid0IGltcG9ydGFudCB0byBteSBhbmFseXNpcy4gSW5zdGVhZCwgSSBuZWVkIGEgdGVzdCB0aGF0IGNhbiBtZWFzdXJlIHRoZSByYXRlcyBvZiBjaGFuZ2UsIHdoaWNoIHdvdWxkIGJlIGxpbmVhciByZWdyZXNzaW9uIG1vZGVsLiBUaGlzIHdpbGwgYWxsb3cgbWUgdG8gY2FsY3VsYXRlIHRoZSB3YXJtaW5nIHJhdGUgZm9yIGVhY2ggcGVyaW9kIGFuZCB0aGVuIGRldGVybWluZSBob3cgdGhlIHJhdGVzIGRpZmZlciBpbiBzdGF0aXN0aWNhbCBzaWduaWZpY2FuY2UgZnJvbSBvbmUgYW5vdGhlci4NCg0KI1JlZ3Jlc3Npb24NCg0KTXkgcHJvZmVzc29yIGhlbHBlZCBtZSBjcmVhdGUgdGhlIGFwcHJvcHJpYXRlIGNvZGUgZm9yIHRoZSByZWdyZXNzaW9uIG1vZGVsLiBTbywgSSBpbnRyb2R1Y2VkIHRoZSBkZWNhZGUgdmFyaWFibGUsIHdoaWNoIGFsbG93cyB1cyB0byBsb29rIGF0IHdhcm1pbmcgcmF0ZXMgcGVyIGRlY2FkZSwgcmF0aGVyIHRoYW4gdGhlIGluZGl2aWR1YWwgeWVhciwgYXMgSSBoYWQgYmVmb3JlLiBBdCB0aGUgYm90dG9tIG9mIHRoaXMgY29kZSBibG9jayBpcyBhbHNvIHRoZSBtb2RlbCBpdHNlbGYuDQoNCmBgYHtyfQ0KY2xpbWF0ZV9wZXJpb2RzIDwtIGNsaW1hdGVfcGVyaW9kcyB8Pg0KICBtdXRhdGUoDQogICAgZGVjYWRlID0gKHllYXIgLSAxODk1KSAvIDEwLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpDQogICkNCm1vZGVsIDwtIGxtKFZhbHVlIH4gZGVjYWRlICogcGVyaW9kLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKQ0KYGBgDQoNClRoZW4gd2Ugd2FudCB0byBsb29rIGF0IGl0J3Mgc3VtbWFyeToNCg0KYGBge3J9DQpzdW1tYXJ5KG1vZGVsKQ0KYGBgDQoNCkluIHRoaXMgbW9kZWwsIHRoZXJlIGFyZSBhIGZldyBpbXBvcnRhbnQgZGV0YWlscy4gSXQgc2hvd3MgdGhhdCB0aGUgTWlkZGxlIHBlcmlvZCwgd2hlbiBiZWluZyBjb21wYXJlZCB0byB0aGUgRWFybHkgcGVyaW9kLCBoYXMgYSBwLXZhbHVlIG9mIDAuMDkyOS4gVGhlIExhdGUgcGVyaW9kLCB3aGVuIGJlaW5nIGNvbXBhcmVkIHRvIHRoZSBFYXJseSBwZXJpb2QsIGhhcyBhIHAtdmFsdWUgb2YgMC4xMjE3LiBOZWl0aGVyIG9mIHRoZXNlIGlzIGJlbG93IDAuMDUsIHdoaWNoIG1lYW5zIHRoZXkgYXJlIG5vdCBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50Lg0KDQpUaGlzIG1lYW5zIHRoYXQgdGhlcmUgaXMgbm90IHN1ZmZpY2llbnQgc3RhdGlzdGljYWwgZXZpZGVuY2UgdGhhdCB0aGUgd2FybWluZyByYXRlcyBmcm9tIHRoZXNlIHBlcmlvZHMgd2VyZSBzaWduaWZpY2FudGx5IGRpZmZlcmVudCB0aGFuIHRoYXQgb2YgdGhlIEVhcmx5IHBlcmlvZC4NCg0KDQojQnJlYWtkb3duIG9mIFJhdGVzICsgQ29uZmlkZW5jZQ0KDQpXaGlsZSB0aGUgbW9kZWwgYWJvdmUgZXhwbGFpbnMgd2hldGhlciB0aGUgd2FybWluZyByYXRlcyBhcmUgc2lnbmlmaWNhbnRseSBkaWZmZXJlbnQgZnJvbSBvbiBhbm90aGVyLCBJIHRoZW4gd2FudGVkIHRvIGJyZWFrIGl0IGRvd24gYW5kIGxvb2sgYXQgdGhlIGluZGl2aWR1YWwgcmF0ZXMgYW5kIHNlZSBteSBjb25maWRlbmNlIGludGVydmFscy4NCg0KSSBpbml0aWFsbHkgY2FsY3VsYXRlZCB0aGlzIGJ5IG1hbnVhbCBjYWxjdWxhdGlvbnMsIGhvd2V2ZXIgdGhpcyBsZWQgdG8gZXJyb3JzLCBzbyBteSBwcm9mZXNzb3IgcG9pbnRlZCBvdXQgYSBiZXR0ZXIgd2F5IHRvIGNhbGN1bGF0ZSBpbmRpdmlkdWFsIHJhdGVzOg0KDQpgYGB7cn0NCnJhdGVzIDwtIGxtKFZhbHVlIH4gcGVyaW9kICsgcGVyaW9kOmRlY2FkZSAtIDEsDQogICAgICAgICAgICBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KHJhdGVzKQ0KDQpjb25maW50KHJhdGVzKQ0KYGBgDQoNClRoZSBFYXJseSBhbmQgTWlkZGxlIHBlcmlvZHMgYm90aCBoYXZlIGNvbmZpZGVuY2UgaW50ZXJ2YWxzIHRoYXQgaW5jbHVkZSAwIHdoaWNoIG1lYW5zIHRoYXQgdGhlcmUgaXNuJ3QgZW5vdWdoIGNvbmZpZGVuY2UgdG8gc2F5IHdoZXRoZXIgdGhlIGV2aWRlbmNlIHBvaW50cyB0byB3YXJtaW5nIG9yIGNvb2xpbmcgdHJlbmRzLiBIb3dldmVyLCB0aGUgTGF0ZSBwZXJpb2QncyBpbnRlcnZhbHMgYXJlIGJvdGggcG9zaXRpdmUgKDAuMTg2NzM2NCAgMC43NDMzNTUyMiksIHdoaWNoIHByb3ZpZGVzIHN0YXRpc3RpY2FsIGV2aWRlbmNlIHRoYXQgdGhlcmUgd2FzIHdhcm1pbmcgZHVyaW5nIHRoaXMgcGVyaW9kLg0KDQpCdXQgZXZlbiB0aG91Z2ggdGhlc2UgcmVzdWx0cyBzaG93IHdhcm1pbmcgaW4gdGhlIGxhdGUgcGVyaW9kLCBpdCBkb2VzIG5vdCBtZWFuIHRoYXQgdGhlIHdhcm1pbmcgcmF0ZSBoYXMgc2lnbmlmaWNhbnRseSBhY2NlbGVyYXRlZC4NCg0KQmVmb3JlIHdlIHRlc3QgdGhhdCwgbGV0J3MgZmlyc3QgZG8gdGhlIHNhbWUgcmVncmVzc2lvbiBtb2RlbHMgb24gdGhlIGRheXRpbWUgYW5kIG5pZ2h0dGltZSB0ZW1wZXJhdHVyZXMuDQoNCiNEYWlseSBIaWdocyBhbmQgRGFpbHkgTG93cw0KDQpIZXJlIGlzIHRoZSByZWdyZXNzaW9uIG1vZGVsIGZvciB0aGUgZGF5dGltZSBoaWdoOiANCg0KYGBge3J9DQpkYXl0aW1lX3BlcmlvZHMgPC0gZGF5dGltZV9wZXJpb2RzIHw+DQogIG11dGF0ZSgNCiAgICBkZWNhZGUgPSAoeWVhciAtIDE4OTUpIC8gMTAsDQogICAgcGVyaW9kID0gZmFjdG9yKHBlcmlvZCwgbGV2ZWxzID0gYygiRWFybHkiLCAiTWlkZGxlIiwgIkxhdGUiKSkNCiAgKQ0KDQpkYXltb2RlbCA8LSBsbShWYWx1ZSB+IGRlY2FkZSAqIHBlcmlvZCwgZGF0YSA9IGRheXRpbWVfcGVyaW9kcykNCg0Kc3VtbWFyeShkYXltb2RlbCkNCmBgYA0KRnJvbSB0aGlzIG1vZGVsLCB3ZSBjYW4gc2VlIHRoYXQgdGhlIE1pZGRsZSBwZXJpb2QgaW4gcmVsYXRpb24gdG8gdGhlIEVhcmx5IHBlcmlvZCBoYXMgYSBwLXZhbHVlIG9mIDAuMDE3MCB3aGljaCBpcyBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50LiBUaGlzIG1lYW5zIHRoZSBkaWZmZXJlbmNlIGluIHdhcm1pbmcgcmF0ZXMgYmV0d2VlbiB0aGUgdHdvIHBlcmlvZHMgaXMgc3RhdGlzdGljYWxseSBzaWduaWZpY2FudC4gVGhpcyB3YXJtaW5nIHBlcmlvZCB3YXMgbmVnYXRpdmUsIG1lYW5pbmcgdGhlIHdhcm1pbmcgcmF0ZSBkZWNyZWFzZWQgZHVyaW5nIHRoZSBNaWRkbGUgcGVyaW9kIGluIHJlbGF0aW9uIHRvIHRoZSB3YXJtaW5nIHJhdGUgaW4gdGhlIEVhcmx5IHBlcmlvZC4NCg0KVGhlIExhdGUgcGVyaW9kIHJlbGF0aXZlIHRvIHRoZSBFYXJseSBwZXJpb2QgaGFzIGEgZGlmZmVyZW50IHN0b3J5LiBUaGVpciBwLXZhbHVlIHdhcyAwLjkxODggd2hpY2ggaXMgbm90IHNpZ25pZmljYW50LCBzbyBpdCBpcyBub3QgZW5vdWdoIGV2aWRlbmNlIHRvIHN1Z2dlc3QgdGhhdCB0aGUgTGF0ZSBwZXJpb2QncyBkYXl0aW1lIHdhcm1pbmcgcmF0ZSBpcyBkaWZmZXJlbnQgdGhhbiB0aGF0IG9mIHRoZSBFYXJseSBwZXJpb2Qncy4NCg0KTm93IGxldCdzIGJyZWFrIGl0IGRvd24gYW5kIGxvb2sgYXQgY29uZmlkZW5jZSBsZXZlbHMuDQoNCmBgYHtyfQ0KZGF5cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSwNCiAgICAgICAgICAgICAgIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpDQoNCnN1bW1hcnkoZGF5cmF0ZXMpDQoNCmNvbmZpbnQoZGF5cmF0ZXMpDQpgYGANCg0KTm9uZSBvZiB0aGVzZSB0aHJlZSBwZXJpb2RzIHNob3dlZCBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50IHdhcm1pbmcgb3IgY29vbGluZyB0cmVuZHMgaW4gdGhlIGRheXRpbWUgaGlnaHMuIFRoZSBjb25maWRlbmNlIGludGVydmFscyBhbGwgaW5jbHVkZWQgemVyby4gSXQgaXMgaW50ZXJlc3RpbmcgdGhhdCB0aGVyZSB3YXMgbm90IHNpZ25pZmljYW50IHdhcm1pbmcgaW4gdGhlIGxhdGUgcGVyaW9kIGxpa2UgdGhlIG92ZXJhbGwgYXZlcmFnZSB0ZW1wZXJhdHVyZXMgaGFkLg0KDQpOb3cgbGV0J3MgbG9vayBhdCBuaWdodHRpbWUgcmVncmVzc2lvbiBtb2RlbDoNCg0KYGBge3J9DQpuaWdodHRpbWVfcGVyaW9kcyA8LSBuaWdodHRpbWVfcGVyaW9kcyB8Pg0KICBtdXRhdGUoDQogICAgZGVjYWRlID0gKHllYXIgLSAxODk1KSAvIDEwLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpDQogICkNCg0KbmlnaHRtb2RlbCA8LSBsbShWYWx1ZSB+IGRlY2FkZSAqIHBlcmlvZCwgZGF0YSA9IG5pZ2h0dGltZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KG5pZ2h0bW9kZWwpDQpgYGANCg0KVGhpcyBpcyBpbnRlcmVzdGluZyB0byBtZSwgYXMgdGhlIG5pZ2h0dGltZSByZWdyZXNzaW9uIG1vZGVsIHNob3dzIHRoYXQgdGhlIExhdGUgcGVyaW9kIGhhZCBhIHN0cm9uZ2VyIHdhcm1pbmcgdHJlbmQgdGhhdCBpbiB0aGUgZGF5dGltZSB0ZW1wZXJhdHVyZXMuIFRoZSBMYXRlIHBlcmlvZCB3YXJtaW5nIHRyZW5kIGluIHJlbGF0aW9uIHRvIHRoZSBFYXJseSBwZXJpb2QncyBoYXMgYSBwLXZhbHVlIG9mIDAuMDAxMTcsIHdoaWNoIG1lYW5zIGl0IGlzIHN0YXRpc3RpY2FsbHkgc2lnbmlmaWNhbnQsIHNpbWlsYXIgdG8gdGhlIG92ZXJhbGwgc3VtbWVyIGF2ZXJhZ2VzLg0KDQoNCmBgYHtyfQ0KbmlnaHRyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLA0KICAgICAgICAgICAgICAgICBkYXRhID0gbmlnaHR0aW1lX3BlcmlvZHMpDQoNCnN1bW1hcnkobmlnaHRyYXRlcykNCg0KY29uZmludChuaWdodHJhdGVzKQ0KYGBgDQoNClRoZSBjb25maWRlbmNlIGFsc28gc2hvd3MgdGhhdCBmb3IgdGhlIExhdGUgcGVyaW9kLCB0aGVyZSBhcmUgdHdvIHBvc2l0aXZlIGJvdW5kcy4gVGhpcyBtZWFucyB0aGF0IHRoZXJlIGlzIGEgc3RhdGlzdGljYWxseSBzaWduaWZpY2FudCB3YXJtaW5nIHRyZW5kLiBUaGlzIGNvdWxkIHN1Z2dlc3QgdGhhdCBuaWdodHRpbWUgdGVtcGVyYXR1cmVzIGhhdmUgYmVlbiBpbmNyZWFzaW5nIGV2ZW4gYXMgZGF5dGltZSB0ZW1wcyBkbyBub3QuDQoNClRoZSBvdGhlciB0d28gcGVyaW9kJ3MgY29uZmlkZW5jZSBpbnRlcnZhbHMgY29udGFpbiB6ZXJvLg0KDQpgYGB7cn0NCnBsb3RfZGF0YSA8LSBiaW5kX3Jvd3MoDQogICJTdW1tZXIgYXZlcmFnZSIgPSBjbGltYXRlX3BlcmlvZHMsDQogICJEYXl0aW1lIGhpZ2hzIiA9IGRheXRpbWVfcGVyaW9kcywNCiAgIk5pZ2h0dGltZSBsb3dzIiA9IG5pZ2h0dGltZV9wZXJpb2RzLA0KICAuaWQgPSAibWVhc3VyZSINCikgfD4NCiAgbXV0YXRlKA0KICAgIG1lYXN1cmUgPSBmYWN0b3IoDQogICAgICBtZWFzdXJlLA0KICAgICAgbGV2ZWxzID0gYygiU3VtbWVyIGF2ZXJhZ2UiLCAiRGF5dGltZSBoaWdocyIsICJOaWdodHRpbWUgbG93cyIpDQogICAgKQ0KICApDQoNCnBsb3RfZGF0YSB8Pg0KZ2dwbG90KGFlcyh4ID0geWVhciwgeSA9IFZhbHVlKSkgKw0KICBnZW9tX3BvaW50KGFscGhhID0gMC41LCBzaXplID0gMSkgKw0KICBnZW9tX3Ntb290aCgNCiAgICBtZXRob2QgPSAibG0iLA0KICAgIGZvcm11bGEgPSB5IH4geCwNCiAgICBjb2xvciA9ICJzdGVlbGJsdWUiLA0KICAgIHNlID0gVFJVRQ0KICApICsNCiAgZmFjZXRfZ3JpZChtZWFzdXJlIH4gcGVyaW9kLCBzY2FsZXMgPSAiZnJlZSIpICsNCiAgbGFicygNCiAgICB0aXRsZSA9ICJNYXJ5bGFuZCBzdW1tZXIgdGVtcGVyYXR1cmUgdHJlbmRzIiwNCiAgICBzdWJ0aXRsZSA9ICJFYXJseTogMTg5NeKAkzE5MzggfCBNaWRkbGU6IDE5MznigJMxOTgyIHwgTGF0ZTogMTk4M+KAkzIwMjYiLA0KICAgIHggPSAiWWVhciIsDQogICAgeSA9ICJUZW1wZXJhdHVyZSAowrBGKSIsDQogICAgY2FwdGlvbiA9ICJTb3VyY2U6IE5PQUEuIFNoYWRlZCBiYW5kcyBzaG93IDk1JSBjb25maWRlbmNlIGludGVydmFscy4iDQogICkgKw0KICB0aGVtZV9taW5pbWFsKGJhc2Vfc2l6ZSA9IDEyKSArDQogIHRoZW1lKHBhbmVsLmdyaWQubWlub3IgPSBlbGVtZW50X2JsYW5rKCkpDQpgYGANCg0KDQoNCiNUZXN0aW5nIG15IEh5cG90aGVzaXMNCg0KVGhvdWdoIHRoZXJlIGlzIGxpdHRsZSB0byBub3cgZXZpZGVuY2Ugb2YgTWFyeWxhbmQgc3VtbWVyIHRlbXBlcmF0dXJlcyBhY2NlbGVyYXRpbmcgaW4gaXQncyB3YXJtaW5nLCBJIGRvIHN0aWxsIGhhdmUgdG8gdGVzdCBteSBvcmlnaW5hbCBoeXBvdGhlc2lzIG9mIHdoZXRoZXIgdGhlIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcyBoYXZlIGluY3JlYXNlZCBhY3Jvc3MgdGhlIGVudGlyZSB0aW1lIHBlcmlvZC4NCg0KDQpJIHdpbGwgdGVzdCB0aGlzIGJ5IGRvaW5nIGEgc2ltaWxhciByZWdyZXNzaW9uIG1vZGVsIHRvIGJlZm9yZSwgYnV0IHdpdGggYWxsIHRoZSB5ZWFycyBpbiBteSBkYXRhc2V0Lg0KDQpgYGB7cn0NCm92ZXJhbGxfbW9kZWwgPC0gbG0oVmFsdWUgfiB5ZWFyLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KG92ZXJhbGxfbW9kZWwpDQoNCmNvbmZpbnQob3ZlcmFsbF9tb2RlbCkNCmBgYA0KDQpUaGUgcmVzdWx0cyBzaG93IHRoZSBwb3NpdGl2ZSByZWxhdGlvbnNoaXAgYmV0d2VlbiB5ZWFyIGFuZCB0ZW1wZXJhdHVyZSBpcyBWRVJZIHN0YXRpc3RpY2FsbHkgc2lnbmlmaWNhbnQgd2l0aCBhIHAtdmFsdWUgb2YgMi4zNzFlLTEwLiBUaGUgOTUlIGNvbmZpZGVuY2UgaW50ZXJ2YWxzIGFyZSBmcm9tIDAuMDE0MDcxNiB0byAwLjAyNTQ0OTMxLCB3aGljaCBhcmUgYm90aCBwb3NpdGl2ZS4gVGhlc2UgcmVzdWx0IHN1cHBvcnQgbXkgaHlwb3RoZXNpcyB0aGF0IE1hcnlsYW5kJ3MgYXZlcmFnZSBzdW1tZXIgdGVtcGVyYXR1cmVzIGhhdmUgaW5jcmVhc2VkIHNpbmNlIDE5ODUuDQoNCg0KI0NvbmNsdXNpb24NCg0KQmFzZWQgb24gbXkgcmVzZWFyY2gsIEkgd291bGQgc2F5IHRoZXJlIGlzIHBvdGVudGlhbCBmb3IgYSBzdG9yeSBhYm91dCBob3cgTWFyeWxhbmQgc3VtbWVycyBoYXZlIGluY3JlYXNlZCBpbiBhdmVyYWdlIHRlbXBlcmF0dXJlcyBvdmVyIHRoZSBsYXN0IGNlbnR1cnkuIEhvd2V2ZXIsIGZvciBteSBhZGRpdGlvbmFsIGh5cG90aGVzaXMgb24gd2hldGhlciB0aGVyZSB3YXMgYW4gYWNjZWxlcmF0aW9uIGluIHdhcm1pbmcsIHRoZXJlIGlzIG5vdCBzdWZmaWNpZW50IGV2aWRlbmNlLiBUaGUgb3ZlcmFsbCBzdW1tZXIgYXZlcmFnZSB0ZW1wZXJhdHVyZXMgc2hvdyB0aGF0IHRoZSBMYXRlIHBlcmlvZCB3YXMgd2FybWluZyBzaWduaWZpY2FudGx5LCBidXQgdGhlIHJhdGUgd2FzIG5vdCBzaWduaWZpY2FudGx5IGRpZmZlcmVudCBmcm9tIHRoZSBFYXJseSBwZXJpb2QuIFdoZW4gbG9va2luZyBhdCB0aGUgZGF5dGltZSBoaWdocywgdGhlIE1pZGRsZSBwZXJpb2QgcmF0ZSB3YXMgc2lnbmlmaWNhbnRseSBkaWZmZXJlbnQgZnJvbSBlYXJseSwgYnV0IHRoZSBMYXRlIHdhcyBub3QuIEFuZCBmaW5hbGx5LCB0aGUgbmlnaHR0aW1lIGxvd3MsIHRoZSBMYXRlIHBlcmlvZCB3YXJtaW5nIHdhcyBzaWduaWZpY2FudGx5IGZhc3RlciB0aGFuIHRoZSBFYXJseSBwZXJpb2Qgd2FybWluZy4gVGhpcyBpcyB0aGUgb25seSByZXN1bHQgdGhhdCBzdXBwb3J0cyBhbiBpbmNyZWFzZSBpbiB0aGUgd2FybWluZyByYXRlcywgYnV0IHRoZSBhY2NlbGVyYXRpb24gdGhlb3J5IGlzIGRpc3J1cHRlZCBieSB0aGUgZmFjdCB0aGF0IHRoZSBNaWRkbGUgcGVyaW9kIGhhZCBhIG5lZ2F0aXZlIHRyZW5kLCBub3QgYSBwb3NpdGl2ZSBvbmUuDQoNCg0KI1N0b3J5IFBpdGNoIGFuZCBSZXBvcnRpbmcgU3RyYXRlZ3kNCg0KTWFyeWxhbmQncyBzdW1tZXJzIGhhdmUgaGFkIGEgc2lnbmlmaWNhbnQgaW5jcmVhc2UgaW4gdGVtcGVyYXR1cmUgb3ZlciB0aGUgcGFzdCBjZW50dXJ5IGJhc2VkIG9uIGRhdGEgc2luY2UgMTk4NS4gV2hhdCBJIHdvdWxkIHdhbnQgdG8gZm9jdXMgb24gaXMsIGhvd2V2ZXIsIHRoZSBmYWN0IHRoYXQgdGhlIGRhaWx5IGxvdyBpbiB0ZW1wZXJhdHVyZXMgaGF2ZSBiZWVuIHdhcm1pbmcgYXQgYSBzaWduaWZpY2FudGx5IGZhc3RlciByYXRlIHJlY2VudGx5IHRoYW4gdGhleSBoYXZlIGF0IHRoZSBiZWdpbm5pbmcgb2YgdGhpcyBkYXRhLiBUaGlzIGlzIGFuIGltcG9ydGFudCBmaW5kaW5nLCBiZWNhdXNlIHBlb3BsZSByZWx5IG9uIHN1bW1lciBuaWdodHMgdG8gYmUgY29vbCBzbyB0aGF0IHRoZXkgY2FuIGZpbmQgcmVsaWVmIGZyb20gdGhlIGhlYXQgb2YgdGhlIGRheS4gVGhpcyBpcyBlc3BlY2lhbGx5IGltcG9ydGFudCBmb3IgTWFyeWxhbmQgY29tbXVuaXRpZXMgd2hvIGRvIG5vdCBoYXZlIHJlZ3VsYXIgYWlyIGNvbmRpdGlvbmluZy4gRXZlbiB0aG9zZSB3aG8gZG8gaGF2ZSBhaXIgY29uZGl0aW9uaW5nLCB0aGlzIG1lYW5zIHRoZXkgd2lsbCBzcGVuZCBtb3JlIG1vbmV5IG9uIHJ1bm5pbmcgdGhlaXIgYWlyIGNvbiwgbWVhbmluZyB0aGUgc3RhdGUgd2lsbCBnbyB0aHJvdWdoIG1vcmUgZW5lcmd5IGNvbnN1bXB0aW9uLg0KDQpNeSBzdG9yeSB3aWxsIGludmVzdGlnYXRlIHdoZXRoZXIgdGhlcmUgaGFzIGJlZW4gYSBzcGlrZSBpbiBlbmVyZ3kgY29uc3VtcHRpb24sIGFuZCB3aGV0aGVyIE1hcnlsYW5kZXJzIGhhdmUgc2VlbiBhbnkgYWZmZWN0cyBpbiB0aGVpciBwZXJzb25hbCBsaXZlcyB0byB3YXJtZXIgc3VtbWVyIG5pZ2h0cy4gSSB3b3VsZCBzcGVhayB0byBkaWZmZXJlbnQgY29tbXVuaXRpZXMgYXJvdW5kIE1hcnlsYW5kIHRvIGdldCBhIHZpZXcgb2YgdGhlIHN0YXRlIGFzIGEgd2hvbGUgYW5kIGl0J3MgcmVzcG9uc2UgdG8gdGhlc2UgY29uZGl0aW9ucy4gSSB3b3VsZCBhbHNvIHBvbGljeW1ha2VycyB0byBzZWUgaG93IHRoZXkgYXJlIHJlc3BvbmRpbmcgdG8gY2xpbWF0ZSBjaGFuZ2UsIGFuZCBzcGVjaWZpY2FsbHkgaG93IHRoZXkgYXJlIHJlc3BvbmRpbmcgdG8gdGhlIHJlc3VsdGluZyBlbmVyZ3kgY29uc3VtcHRpb24gYW5kIGhpZ2ggZWxlY3RyaWNpdHkgYmlsbHMgdGhlIHdhcm0gc3VtbWVyIG5pZ2h0cyBoYXZlIGNhdXNlZC4NCg0KDQoNCiNTdWJ0cmFjdGlvbiB0aGluZw0KDQpBdCB0aGUgZW5kIG9mIG15IHRyaWFscyBhbmQgZXJyb3JzIHNlY3Rpb24sIEkgYXNrZWQgdGhlIHF1ZXN0aW9uICIgV2h5IGFyZSBuaWdodHRpbWUgdGVtcGVyYXR1cmVzIGluY3JlYXNpbmcgaW4gd2FybWluZyByYXRlIHRoZSB3YXkgdGhleSBhcmUsIGJ1dCBub3QgZGF5dGltZT8gV2hhdCBvdGhlciBmYWN0b3JzIGlzIG15IGFuYWx5c2lzIG1pc3Npbmc/IiBBbmQgeW91IHN1Z2dlc3RlZCBzdWJ0cmFjdGluZyBlYWNoIHN1bW1lcidzIGF2ZXJhZ2UgbG93IGZyb20gaXRzIGF2ZXJhZ2UgaGlnaC4gSSdtIG5vdCBzdXJlIGlmIHRoYXQgaXMgcGVydGluZW50IHRvIG15IGh5cG90aGVzaXMgdGhvdWdoIGFuZCB3aGV0aGVyIEkgc2hvdWxkIGluY2x1ZGUgaXQuDQo=</div>
+<div id="rmd-source-code">LS0tDQp0aXRsZTogIkFyZSBNYXJ5bGFuZCBTdW1tZXJzIEdldHRpbmcgSG90dGVyIEZhc3RlciB0aGFuIHRoZXkgd2VyZSBpbiB0aGUgUGFzdCINCmF1dGhvcjogIlNreWxhciBNdWxsaW4iDQpvdXRwdXQ6IGh0bWxfbm90ZWJvb2sNCi0tLQ0KDQojSW50cm9kdWN0aW9uIGFuZCBIeXBvdGhlc2lzDQoNCkZvciBteSBmaW5hbCBwcm9qZWN0LCBJIHdhbnRlZCB0byBhbmFseXplIGRhdGEgdG8gc2VlIHdoZXRoZXIgTWFyeWxhbmQgc3VtbWVycyBhcmUgd2FybWluZyBhdCBhIGZhc3RlciByYXRlIHRoYW4gdGhleSB3ZXJlIGluIHRoZSBwYXN0LiBDbGltYXRlIGNoYW5nZSBpcyBhbiBpbXBvcnRhbnQgdG9waWMsIGFuZCBJIHdhbnQgdG8gdXNlIGRhdGEgdG8gc2VlIGhvdyBpdCBpcyBhZmZlY3Rpbmcgc3VtbWVycyBpbiBNYXJ5bGFuZC4gSSBnb3QgdGhlIGlkZWEgYWZ0ZXIgcGVyc29uYWxseSBmZWVsaW5nIGxpa2UgZWFjaCBzdW1tZXIgaW4gTWFyeWxhbmQgaGFzIGJlZW4gd2FybWVyIHRoYW4gdGhlIGxhc3QuDQoNCk15IG1haW4gaHlwb3RoZXNpcyBpcyB0aGF0IHRoZSBhdmVyYWdlIHN1bW1lciB0ZW1wZXJhdHVyZXMgaW4gTWFyeWxhbmQgaGF2ZSBpbmNyZWFzZWQgc2luY2UgMTg5NS4gSSB3YW50IHRvIGZ1cnRoZXIgaW52ZXN0aWdhdGUgd2hldGhlciB0aGUgcmF0ZSBhdCB3aGljaCB0aGVzZSB0ZW1wZXJhdHVyZXMgYXJlIGluY3JlYXNpbmcgaGFzIGNoYW5nZWQgb3ZlciB0aW1lLiBUaGUgZGF0YSBJIHdpbGwgYmUgdXNpbmcgZm9yIHRoaXMgYW5hbHlzaXMgaXMgZnJvbSB0aGUgTmF0aW9uYWwgT2NlYW5pYyBhbmQgQXRtb3NwaGVyaWMgQWRtaW5pc3RyYXRpb24gKE5PQUEpLiBJIHdpbGwgYW5hbHl6ZSB0aGUgYXZlcmFnZSBzdW1tZXIgdGVtcGVyYXR1cmVzIGZyb20gYWNyb3NzIHRoZSBzdGF0ZSB0byBpZGVudGlmeSBwb3RlbnRpYWwgd2FybWluZyB0cmVuZHMuDQoNCiNEYXRhIFByZXBhcmF0aW9uDQoNClRoZSBkYXRhIGZyb20gTk9BQSBjYW4gYmUgYWNjZXNzZWQgaGVyZTogaHR0cHM6Ly93d3cubmNlaS5ub2FhLmdvdi9hY2Nlc3MvbW9uaXRvcmluZy9jbGltYXRlLWF0LWEtZ2xhbmNlL3N0YXRld2lkZS90aW1lLXNlcmllcw0KDQpGb3IgdGhpcyBwcm9qZWN0LCBJIHNlbGVjdGVkIHRoZSBzdGF0ZSBNYXJ5bGFuZCwgYSB0aHJlZS1tb250aCB0aW1lIHBlcmlvZCBzcGFubmluZyBmcm9tIEp1bmUgdG8gQXVndXN0LCBhbmQgYSB5ZWFyIHJhbmdlIG9mIDE4OTUgdG8gMjAyNiB3aGljaCBpcyBhbGwgdGhlIGRhdGEgdGhlIE5PQUEgaGFzLiBUaGUgZGF0YSBpcyBhZ2dyZWdhdGVkIHN0YXRld2lkZSwgbm90IGp1c3QgaW5kaXZpZHVhbCB3ZWF0aGVyIHN0YXRpb25zLg0KDQpJIGRvd25sb2FkZWQgdGhyZWUgQ1NWIGZpbGVzIGZvcm0gTk9BQToNCi0gVGhlIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcw0KLSBUaGUgYXZlcmFnZSBkYWlseSBzdW1tZXIgaGlnaCB0ZW1wZXJhdHVyZXMgKGF2ZXJhZ2UgZGF5dGltZSBoaWdoKQ0KLSBUaGUgYXZlcmFnZSBkYWlseSBzdW1tZXIgbG93IHRlbXBlcmF0dXJlcyAoYXZlcmFnZSBuaWdodHRpbWUgbG93KQ0KDQpFYWNoIENTViBoYXMgb25lIGF2ZXJhZ2UgdGVtcGVyYXR1cmUgZnJvbSBlYWNoIHllYXIgZHVyaW5nIHRoZSBKdW5lLUF1Z3VzdCBwZXJpb2QsIG5vdCBlYWNoIG1vbnRoLg0KDQpUaGUgQ1NWIGZpbGVzIGNvbnRhaW5lZCBleHRyYSBoZWFkaW5ncywgd2hpY2ggSSBpbml0aWFsbHkgdHJpZWQgdG8gdXNlIHRoZSBqYW5pdG9yIHBhY2thZ2UgdG8gY2xlYW4gdXAsIGJ1dCBldmVudHVhbGx5IGRpc2NvdmVyZWQgSSBjb3VsZCBoYXZlIFIgc2tpcCB0aGUgZmlyc3QgdHdvIHJvd3MuIFNvIGhlcmUsIHRoZSBvbmx5IHBhY2thZ2UgSSBhbSB1c2luZyBpcyB0aGUgdGlkeXZlcnNlLCBhbmQgSSBhbSBpbXBvcnRpbmcgdGhlIE5PQUEgQ1NWIGZpbGVzIHVzaW5nIHJlYWRfY3N2KCkuDQoNCmBgYHtyfQ0KbGlicmFyeSh0aWR5dmVyc2UpDQpsaWJyYXJ5KGtuaXRyKQ0KbGlicmFyeShicm9vbSkNCmBgYA0KDQpgYGB7cn0NCmNsaW1hdGVfZGF0YSA8LSByZWFkLmNzdigibWFyeWxhbmRzdW1tZXJzLmNzdiIsIHNraXAgPSAyKQ0KYGBgDQpgYGB7cn0NCmRheXRpbWVfaGlnaCA8LSByZWFkLmNzdigic3VtbWVybWF4LmNzdiIsIHNraXAgPSAyKQ0KYGBgDQpgYGB7cn0NCm5pZ2h0dGltZV9sb3cgPC0gcmVhZC5jc3YoInN1bW1lcm1pbi5jc3YiLCBza2lwID0gMikNCmBgYA0KDQpMb29raW5nIGF0IHRoZSBkYXRhLCB0aGVyZSBhcmUgdHdvIGNvbHVtbnM6IERhdGUgYW5kIFZhbHVlICh3aGljaCBpcyByZXBvcnRpbmcgdGhlIHRlbXBlcmF0dXJlIGF2ZXJhZ2VzKS4NCg0KRm9yIHRoaXMgcHJvamVjdCwgdG8gYXNzZXNzIGFjY2VsZXJhdGlvbiwgSSBhbSBnb2luZyB0byBicmVhayB0aGUgZGF0YSBpbnRvIHRocmVlIHNlcGFyYXRlIHRpbWUgcGVyaW9kcyBzbyBJIGNhbiBjb21wYXJlIHRoZSB0ZW1wZXJhdHVyZSByYXRlcyBvdmVyIHRpbWUuIEFmdGVyIGZlZWRiYWNrLCB0aGUgdGltZSBwZXJpb2RzIHdlcmUgY3JlYXRlZCBhcmU6DQoNCi0gRWFybHkgKDE4OTUtMTkzOCkNCi0gTWlkZGxlICgxOTM5LTE5ODIpDQotIExhdGUgKDE5ODMtMjAyNikNCg0KRWFjaCBvZiB0aGVzZSBwZXJpb2RzIGFyZSBlcXVhbGx5IGRpdmlkZWQgdG8gY29udGFpbiA0NCBzdW1tZXJzLiANCg0KSGVyZSBpcyB0aGUgY29kZSB0byBncm91cCB0aGUgZGF0YSBhbmQgdG8gZ2V0IHJpZCBvZiBhbnkgbWlzc2luZyBlbnRyaWVzLg0KDQoNCmBgYHtyfQ0KY2xpbWF0ZV9wZXJpb2RzIDwtIGNsaW1hdGVfZGF0YSB8Pg0KICBtdXRhdGUoeWVhciA9IGFzLmludGVnZXIoRGF0ZSAlLyUgMTAwKSkgfD4NCiAgZmlsdGVyKA0KICAgIGJldHdlZW4oeWVhciwgMTg5NSwgMjAyNiksDQogICAgIWlzLm5hKFZhbHVlKQ0KICApIHw+DQogIG11dGF0ZSgNCiAgICBwZXJpb2QgPSBjYXNlX3doZW4oDQogICAgICB5ZWFyIDw9IDE5MzggfiAiRWFybHkiLA0KICAgICAgeWVhciA8PSAxOTgyIH4gIk1pZGRsZSIsDQogICAgICBUUlVFIH4gIkxhdGUiDQogICAgKSwNCiAgICBwZXJpb2QgPSBmYWN0b3IocGVyaW9kLCBsZXZlbHMgPSBjKCJFYXJseSIsICJNaWRkbGUiLCAiTGF0ZSIpKSwNCiAgICB5ZWFyX2NlbnRlcmVkID0geWVhciAtIDE4OTUNCiAgKQ0KYGBgDQoNClRvIHZlcmlmeSB0aGF0IHRoZSBwZXJpb2RzIGFyZSBncm91cGVkIGNvcnJlY3RseSwgbGV0J3MgcnVuIHRoaXMgY29kZSB0byBjaGVjay4NCg0KYGBge3J9DQojIENoZWNrIHRoZSBib3VuZGFyaWVzIGFuZCBudW1iZXIgb2Ygc3VtbWVycy4NCmNsaW1hdGVfcGVyaW9kcyB8Pg0KICBncm91cF9ieShwZXJpb2QpIHw+DQogIHN1bW1hcml6ZSgNCiAgICBmaXJzdF95ZWFyID0gbWluKHllYXIpLA0KICAgIGxhc3RfeWVhciA9IG1heCh5ZWFyKSwNCiAgICBzdW1tZXJzID0gbigpLA0KICAgIC5ncm91cHMgPSAiZHJvcCINCiAgKQ0KYGBgDQoNClRoZSB0YWJsZSBjb25maXJtcyB0aGF0IHRoZSBwZXJpb2RzIHdlcmUgZ3JvdXBlZCBwcm9wZXJseSwgYXMgdGhlcmUgYXJlIDQ0IHN1bW1lcnMgaW4gZWFjaC4gDQoNClRoaXMgcHJvY2VzcyB3YXMgdGhyb3VnaCBjb2RlIHByb3ZpZGVkIGJ5IFByb2Zlc3NvciBXaWxsaXMuIE15IG9yaWdpbmFsIGNvZGUgc2VwYXJhdGVkIHRoZSBkYXRhIGludG8gdGhyZWUgdGltZSBwZXJpb2RzIHVzaW5nIHRoZSBjYXNlX3doZW4oKSBmdW5jdGlvbi4gVGhlIHRpbWUgcGVyaW9kcyB0aGF0IEkgaGFkIHdlcmUgMTg5NS0xOTM4LCAxOTM5LTE5ODIsIGFuZCAxOTgzLTIwMjYuICBJbiBteSBwcm9mZXNzb3IncyBjb2RlLCBpdCBjcmVhdGVkIGEgd2hvbGUgbmV3IHRhYmxlIHdpdGggdGhlIHByb3BlciBkYXRlcywgZWxpbWluYXRlZCBhbnkgbWlzc2VkIGVudHJpZXMsIGFuZCB3aWxsIGFsbG93IG1lIHRvIHVzZSBhIHNlcGFyYXRlIGRhdGFzZXQgZm9yIG15IG5ldyByZWdyZXNzaW9uIGFuYWx5c2lzLiBIZSBhbHNvIHNldCBhIHRpbWUgZWxlbWVudCB0byB0aGUgZGF0YSB2aWEgdGhlIGZhY3RvcigpIGZ1bmN0aW9uLiBUaGlzIHNldHMgRWFybHksIE1pZGRsZSwgYW5kIExhdGUgdGltZSBwZXJpb2RzIGludG8gY2hyb25vbG9naWNhbCBvcmRlci4gVGhlIHJlZ3Jlc3Npb24gbW9kZWwgd2lsbCBtYWtlIEVhcmx5IHRoZSAicmVmZXJlbmNlIiBwZXJpb2QsIG1lYW5pbmcgdGhlIG90aGVyIHR3byB3aWxsIGJlIGNvbXBhcmVkIHRvIGl0Lg0KDQpJIGxvb2tlZCB1cCB0aGUgZGVzY3JpcHRpb24gb2YgdGhlIGZhY3RvcigpIGZ1bmN0aW9uIGhlcmU6IGh0dHBzOi8vd3d3LmRhdGFjYW1wLmNvbS90dXRvcmlhbC9mYWN0b3JzLWluLXINCg0KSSB3aWxsIHRoZW4gZG8gdGhpcyBmb3IgbXkgZGF5dGltZSBhbmQgbmlnaHR0aW1lIHRlbXBlcmF0dXJlcy4NCg0KYGBge3J9DQpkYXl0aW1lX3BlcmlvZHMgPC0gZGF5dGltZV9oaWdoIHw+DQogIG11dGF0ZSh5ZWFyID0gYXMuaW50ZWdlcihEYXRlICUvJSAxMDApKSB8Pg0KICBmaWx0ZXIoDQogICAgYmV0d2Vlbih5ZWFyLCAxODk1LCAyMDI2KSwNCiAgICAhaXMubmEoVmFsdWUpDQogICkgfD4NCiAgbXV0YXRlKA0KICAgIHBlcmlvZCA9IGNhc2Vfd2hlbigNCiAgICAgIHllYXIgPD0gMTkzOCB+ICJFYXJseSIsDQogICAgICB5ZWFyIDw9IDE5ODIgfiAiTWlkZGxlIiwNCiAgICAgIFRSVUUgfiAiTGF0ZSINCiAgICApLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpLA0KICAgIHllYXJfY2VudGVyZWQgPSB5ZWFyIC0gMTg5NQ0KICApDQpuaWdodHRpbWVfcGVyaW9kcyA8LSBuaWdodHRpbWVfbG93IHw+DQogIG11dGF0ZSh5ZWFyID0gYXMuaW50ZWdlcihEYXRlICUvJSAxMDApKSB8Pg0KICBmaWx0ZXIoDQogICAgYmV0d2Vlbih5ZWFyLCAxODk1LCAyMDI2KSwNCiAgICAhaXMubmEoVmFsdWUpDQogICkgfD4NCiAgbXV0YXRlKA0KICAgIHBlcmlvZCA9IGNhc2Vfd2hlbigNCiAgICAgIHllYXIgPD0gMTkzOCB+ICJFYXJseSIsDQogICAgICB5ZWFyIDw9IDE5ODIgfiAiTWlkZGxlIiwNCiAgICAgIFRSVUUgfiAiTGF0ZSINCiAgICApLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpLA0KICAgIHllYXJfY2VudGVyZWQgPSB5ZWFyIC0gMTg5NQ0KICApDQpgYGANCg0KDQojRmlyc3QgdGVzdHMNCg0KQmVmb3JlIHN0YXJ0aW5nIG15IHJlZ3Jlc3Npb24gbW9kZWxzLCBJIHdhbnRlZCB0byBjYWxjdWxhdGUgdGhlIG1lYW4sIG1lZGlhbiwgYW5kIHN0YW5kYXJkIGRldmlhdGlvbiBmb3IgZWFjaCB0aW1lIHBlcmlvZCB0byBnZXQgYSBiZXR0ZXIgdW5kZXJzdGFuZCBvZiB0aGUgZGF0YSBhcyBhIHdob2xlLiBJIGhhZCB0byBtYWtlIGEgZmV3IGNoYW5nZXMgdG8gdGhpcyBjb2RlIGFmdGVyIGluc3RpdHV0aW5nIFByb2Zlc3NvciBXaWxsaXMnIGNvZGUsIGJlY2F1c2UgbXkgZGF0YXNldHMgd2VyZSBuYW1lZCBkaWZmZXJlbnRseS4NCg0KYGBge3J9DQpjbGltYXRlX3BlcmlvZHMgfD4NCiAgZ3JvdXBfYnkocGVyaW9kKSB8Pg0KICBzdW1tYXJpemUobWVhbl90ZW1wID0gbWVhbihWYWx1ZSwgbmEucm0gPSBUUlVFKSwgbWVkaWFuX3RlbXAgPSBtZWRpYW4oVmFsdWUsIG5hLnJtID0gVFJVRSksIHNkX3RlbXAgPSBzZChWYWx1ZSwgbmEucm0gPSBUUlVFKSkNCmBgYA0KSGVyZSwgZm9yIHRoZSBhdmVyYWdlIHN1bW1lciB0ZW1wZXJhdHVyZXMsIHRoZXNlIHJlc3VsdHMgc2hvdyB0aGF0IHRoZXkgd2VyZSBhdCB0aGVpciBoaWdoZXN0IGR1cmluZyB0aGUgTGF0ZSBwZXJpb2QuIFRoZSBFYXJseSBhbmQgTWlkZGxlIHBlcmlvZHMgaGF2ZSBzaW1pbGFyIGF2ZXJhZ2VzLCB3aGlsZSB0aGUgTGF0ZSBoYXMgYW4gaW5jcmVhc2UuIFRoZSBzdGFuZGFyZCBkZXZpYXRpb24gYWxzbyBnYXZlIG1lIGFuIGlkZWEgb2YgaG93IG11Y2ggdmFyaWF0aW9uIGluIHRlbXBlcmF0dXJlcyBvY2N1cnJlZCB3aXRoaW4gZWFjaCBwZXJpb2QuIEhlcmUsIHRoZSBNaWRkbGUgcGVyaW9kIGhhZCB0aGUgc21hbGxlc3QsIHdoaWxlIHRoZSBMYXRlIHBlcmlvZCBoYWQgdGhlIGxhcmdlc3QuDQoNCkkgdGhlbiBkaWQgdGhlIHNhbWUgY2FsY3VsYXRpb25zIGZvciB0aGUgZGFpbHkgaGlnaCBhbmQgZGFpbHkgbG93IHRlbXBlcmF0dXJlcy4NCg0KYGBge3J9DQpkYXl0aW1lX3BlcmlvZHMgfD4NCiAgZ3JvdXBfYnkocGVyaW9kKSB8Pg0KICBzdW1tYXJpemUoDQogICAgbWVhbl90ZW1wID0gbWVhbihWYWx1ZSwgbmEucm0gPSBUUlVFKSwNCiAgICBtZWRpYW5fdGVtcCA9IG1lZGlhbihWYWx1ZSwgbmEucm0gPSBUUlVFKSwNCiAgICBzZF90ZW1wID0gc2QoVmFsdWUsIG5hLnJtID0gVFJVRSkNCiAgKQ0KDQpuaWdodHRpbWVfcGVyaW9kcyB8Pg0KICBncm91cF9ieShwZXJpb2QpIHw+DQogIHN1bW1hcml6ZSgNCiAgICBtZWFuX3RlbXAgPSBtZWFuKFZhbHVlLCBuYS5ybSA9IFRSVUUpLA0KICAgIG1lZGlhbl90ZW1wID0gbWVkaWFuKFZhbHVlLCBuYS5ybSA9IFRSVUUpLA0KICAgIHNkX3RlbXAgPSBzZChWYWx1ZSwgbmEucm0gPSBUUlVFKQ0KICApDQpgYGANClRoZSBvdXRwdXQgc2hvd3MgdGhhdCB0aGUgYXZlcmFnZSBkYWlseSBoaWdoIGFuZCBkYWlseSBsb3cgdGVtcGVyYXR1cmVzIGhhdmUgYWxzbyBzZWVuIGEgc2ltaWxhciBpbmNyZWFzZSBpbiB0aGUgTGF0ZSBwZXJpb2QsIHdoaWxlIHRoZSBFYXJseSBhbmQgTWlkZGxlIHBlcmlvZHMgYXJlIHZlcnkgc2ltaWxhci4gDQoNCldoaWxlIHRoZXNlIHJlc3VsdHMgc3VnZ2VzdCB0byBtZSB0aGF0IE1hcnlsYW5kIGF2ZXJhZ2UgdGVtcGVyYXR1cmVzIGhhdmUgaW5jcmVhc2VkLCBzcGVjaWZpY2FsbHkgaW4gdGhlIExhdGUgcGVyaW9kLCB0aGV5IHN0aWxsIGRvbid0IHRlbGwgbWUgd2hldGhlciB0aGVyZSBoYXMgYmVlbiBhbiBhY2NlbGVyYXRpb24uIEZvciB0aGF0LCB3ZSBuZWVkIGEgcmVncmVzc2lvbiBtb2RlbC4NCg0KI1dhcm1pbmcgUmF0ZXMNCg0KSSBzdGFydGVkIHRoaXMgcHJvY2VzcyBieSBsb29raW5nIGF0IHNjYXR0ZXJwbG90cyBvZiBhdmVyYWdlIHN1bW1lciB0ZW1wZXJhdHVyZXMgd2l0aCByZWdyZXNzaW9uIGxpbmVzLg0KDQpgYGB7cn0NCmNsaW1hdGVfcGVyaW9kcyB8PiANCiAgZ2dwbG90KCkgKw0KICBnZW9tX3BvaW50KGFlcyh4ID0geWVhciwgeSA9IFZhbHVlKSkgKw0KICBnZW9tX3Ntb290aChhZXMoeCA9IHllYXIsIHkgPSBWYWx1ZSksIG1ldGhvZCA9ICJsbSIpICsNCiAgbGFicygNCiAgICB0aXRsZSA9ICJNYXJ5bGFuZCBzdW1tZXIgdGVtcGVyYXR1cmUgdHJlbmQ6IDE4OTUtMjAyNiIsDQogICAgeCA9ICJZZWFyIiwNCiAgICB5ID0gIlRlbXBlcmF0dXJlICjCsEYpIiwNCiAgICBjYXB0aW9uID0gIlNvdXJjZTogTk9BQS4gU2hhZGVkIGJhbmRzIHNob3cgOTUlIGNvbmZpZGVuY2UgaW50ZXJ2YWxzLiINCiAgKSArDQogIHRoZW1lX21pbmltYWwoYmFzZV9zaXplID0gMTIpICsNCiAgdGhlbWUocGFuZWwuZ3JpZC5taW5vciA9IGVsZW1lbnRfYmxhbmsoKSkNCmBgYA0KDQpUaGUgZ3JhcGggYXBwZWFyZWQgdG8gaGF2ZSBhIHBvc2l0aXZlIGxpbmVhciByZWxhdGlvbnNoaXAgYmV0d2VlbiB5ZWFyIGFuZCB0ZW1wZXJhdHVyZS4gV2Ugd2lsbCBjb21lIGJhY2sgdG8gdGhlIGFuYWx5c2lzIG9mIHRoZSBlbnRpcmUgMTg5NS0yMDI2IHNwYW4gbGF0ZXIgb24uIEkgdGhlbiBtYWRlIHNjYXR0ZXJwbG90cyBmb3IgZWFjaCBwZXJpb2QuIEFuZCBJIGRpZCB0aGUgc2FtZSB3aXRoIHRoZSBkYWlseSBhdmVyYWdlIGhpZ2hzLCBhbmQgZGFpbHkgYXZlcmFnZSBsb3dzLg0KDQpgYGB7cn0NCnBsb3RfZGF0YSA8LSBiaW5kX3Jvd3MoDQogICJTdW1tZXIgYXZlcmFnZSIgPSBjbGltYXRlX3BlcmlvZHMsDQogICJEYXl0aW1lIGhpZ2hzIiA9IGRheXRpbWVfcGVyaW9kcywNCiAgIk5pZ2h0dGltZSBsb3dzIiA9IG5pZ2h0dGltZV9wZXJpb2RzLA0KICAuaWQgPSAibWVhc3VyZSINCikgfD4NCiAgbXV0YXRlKA0KICAgIG1lYXN1cmUgPSBmYWN0b3IoDQogICAgICBtZWFzdXJlLA0KICAgICAgbGV2ZWxzID0gYygiU3VtbWVyIGF2ZXJhZ2UiLCAiRGF5dGltZSBoaWdocyIsICJOaWdodHRpbWUgbG93cyIpDQogICAgKQ0KICApDQoNCnBsb3RfZGF0YSB8Pg0KZ2dwbG90KGFlcyh4ID0geWVhciwgeSA9IFZhbHVlKSkgKw0KICBnZW9tX3BvaW50KGFscGhhID0gMC41LCBzaXplID0gMSkgKw0KICBnZW9tX3Ntb290aCgNCiAgICBtZXRob2QgPSAibG0iLA0KICAgIGZvcm11bGEgPSB5IH4geCwNCiAgICBjb2xvciA9ICJzdGVlbGJsdWUiLA0KICAgIHNlID0gVFJVRQ0KICApICsNCiAgZmFjZXRfZ3JpZChtZWFzdXJlIH4gcGVyaW9kLCBzY2FsZXMgPSAiZnJlZSIpICsNCiAgbGFicygNCiAgICB0aXRsZSA9ICJNYXJ5bGFuZCBzdW1tZXIgdGVtcGVyYXR1cmUgdHJlbmRzIiwNCiAgICBzdWJ0aXRsZSA9ICJFYXJseTogMTg5NeKAkzE5MzggfCBNaWRkbGU6IDE5MznigJMxOTgyIHwgTGF0ZTogMTk4M+KAkzIwMjYiLA0KICAgIHggPSAiWWVhciIsDQogICAgeSA9ICJUZW1wZXJhdHVyZSAowrBGKSIsDQogICAgY2FwdGlvbiA9ICJTb3VyY2U6IE5PQUEuIFNoYWRlZCBiYW5kcyBzaG93IDk1JSBjb25maWRlbmNlIGludGVydmFscy4iDQogICkgKw0KICB0aGVtZV9taW5pbWFsKGJhc2Vfc2l6ZSA9IDEyKSArDQogIHRoZW1lKHBhbmVsLmdyaWQubWlub3IgPSBlbGVtZW50X2JsYW5rKCkpDQpgYGANCg0KDQpUaGVzZSBzY2F0dGVycGxvdHMgcHJvdmlkZSBhIGdvb2QgdmlzdWFsIHJlcHJlc2VudGF0aW9uIG9mIE1hcnlsYW5kJ3Mgc3VtbWVyIHRlbXBlcmF0dXJlcyBhY3Jvc3MgYWxsIHRocmVlIHBlcmlvZHMuIEJ5IGFkZGluZyB0aGUgcmVncmVzc2lvbiBsaW5lLCBJIGNhbiBpZGVudGlmeSB0aGUgZ2VuZXJhbCBkaXJlY3Rpb24gb2YgdGhlIHRyZW5kcy4gVGhlIGdyYXBocyBzaG93IHRoYXQgdGVtcGVyYXR1cmVzIGhhdmUgY2hhbmdlZCBvdmVyIHRpbWUsIGFsdGhvdWdoIHRoZSB0cmVuZHMgZGlmZmVyIGZyb20gdGltZSBwZXJpb2QgdG8gdGltZSBwZXJpb2QsIGFuZCBmcm9tIHdoaWNoIHRlbXBlcmF0dXJlcyB3ZSBhcmUgbG9va2luZyBhdCAoc3VtbWVyIGF2ZXJhZ2UsIGRheXRpbWUgaGlnaHMsIG9yIG5pZ2h0dGltZSBsb3dzKS4gDQoNCkhvd2V2ZXIsIHdoaWxlIHRoZXNlIGdyYXBocyB3ZXJlIGEgZ29vZCBzdGFydGluZyBwb2ludCBmb3IgbXkgYW5hbHlzaXMsIGRvbid0IHByb3ZpZGUgYWxsIHRoZSBpbmZvcm1hdGlvbiBuZWNlc3NhcnkuIEkgaW5pdGlhbGx5IHRyaWVkIHRvIHVzZSB0LXRlc3RzIHRvIGNvbXBhcmUgdGhlIHBlcmlvZHMsIGFsdGhvdWdoLCBhZnRlciBmZWVkYmFjayBmcm9tIG15IHByb2Zlc3NvciwgSSByZWFsaXplZCB0aGUgaW5mb3JtYXRpb24gaW4gdGhvc2UgdGVzdHMgd2VyZW4ndCBpbXBvcnRhbnQgdG8gbXkgYW5hbHlzaXMuIEluc3RlYWQsIEkgbmVlZCBhIHRlc3QgdGhhdCBjYW4gbWVhc3VyZSB0aGUgcmF0ZXMgb2YgY2hhbmdlLCB3aGljaCB3b3VsZCBiZSBsaW5lYXIgcmVncmVzc2lvbiBtb2RlbC4gVGhpcyB3aWxsIGFsbG93IG1lIHRvIGNhbGN1bGF0ZSB0aGUgd2FybWluZyByYXRlIGZvciBlYWNoIHBlcmlvZCBhbmQgdGhlbiBkZXRlcm1pbmUgaG93IHRoZSByYXRlcyBkaWZmZXIgaW4gc3RhdGlzdGljYWwgc2lnbmlmaWNhbmNlIGZyb20gb25lIGFub3RoZXIuDQoNCiNSZWdyZXNzaW9uDQoNCk15IHByb2Zlc3NvciBoZWxwZWQgbWUgY3JlYXRlIHRoZSBhcHByb3ByaWF0ZSBjb2RlIGZvciB0aGUgcmVncmVzc2lvbiBtb2RlbC4gU28sIEkgaW50cm9kdWNlZCB0aGUgZGVjYWRlIHZhcmlhYmxlLCB3aGljaCBhbGxvd3MgdXMgdG8gbG9vayBhdCB3YXJtaW5nIHJhdGVzIHBlciBkZWNhZGUsIHJhdGhlciB0aGFuIHRoZSBpbmRpdmlkdWFsIHllYXIsIGFzIEkgaGFkIGJlZm9yZS4gQXQgdGhlIGJvdHRvbSBvZiB0aGlzIGNvZGUgYmxvY2sgaXMgYWxzbyB0aGUgbW9kZWwgaXRzZWxmLg0KDQpgYGB7cn0NCmNsaW1hdGVfcGVyaW9kcyA8LSBjbGltYXRlX3BlcmlvZHMgfD4NCiAgbXV0YXRlKA0KICAgIGRlY2FkZSA9ICh5ZWFyIC0gMTg5NSkgLyAxMCwNCiAgICBwZXJpb2QgPSBmYWN0b3IocGVyaW9kLCBsZXZlbHMgPSBjKCJFYXJseSIsICJNaWRkbGUiLCAiTGF0ZSIpKQ0KICApDQptb2RlbCA8LSBsbShWYWx1ZSB+IGRlY2FkZSAqIHBlcmlvZCwgZGF0YSA9IGNsaW1hdGVfcGVyaW9kcykNCmBgYA0KDQpUaGVuIHdlIHdhbnQgdG8gbG9vayBhdCBpdCdzIHN1bW1hcnk6DQoNCmBgYHtyfQ0Kc3VtbWFyeShtb2RlbCkNCmBgYA0KDQpJbiB0aGlzIG1vZGVsLCB0aGVyZSBhcmUgYSBmZXcgaW1wb3J0YW50IGRldGFpbHMuIEl0IHNob3dzIHRoYXQgdGhlIE1pZGRsZSBwZXJpb2QsIHdoZW4gYmVpbmcgY29tcGFyZWQgdG8gdGhlIEVhcmx5IHBlcmlvZCwgaGFzIGEgcC12YWx1ZSBvZiAwLjA5MjkuIFRoZSBMYXRlIHBlcmlvZCwgd2hlbiBiZWluZyBjb21wYXJlZCB0byB0aGUgRWFybHkgcGVyaW9kLCBoYXMgYSBwLXZhbHVlIG9mIDAuMTIxNy4gTmVpdGhlciBvZiB0aGVzZSBpcyBiZWxvdyAwLjA1LCB3aGljaCBtZWFucyB0aGV5IGFyZSBub3Qgc3RhdGlzdGljYWxseSBzaWduaWZpY2FudC4NCg0KVGhpcyBtZWFucyB0aGF0IHRoZXJlIGlzIG5vdCBzdWZmaWNpZW50IHN0YXRpc3RpY2FsIGV2aWRlbmNlIHRoYXQgdGhlIHdhcm1pbmcgcmF0ZXMgZnJvbSB0aGVzZSBwZXJpb2RzIHdlcmUgc2lnbmlmaWNhbnRseSBkaWZmZXJlbnQgdGhhbiB0aGF0IG9mIHRoZSBFYXJseSBwZXJpb2QuDQoNCg0KI0JyZWFrZG93biBvZiBSYXRlcyArIENvbmZpZGVuY2UNCg0KV2hpbGUgdGhlIG1vZGVsIGFib3ZlIGV4cGxhaW5zIHdoZXRoZXIgdGhlIHdhcm1pbmcgcmF0ZXMgYXJlIHNpZ25pZmljYW50bHkgZGlmZmVyZW50IGZyb20gb24gYW5vdGhlciwgSSB0aGVuIHdhbnRlZCB0byBicmVhayBpdCBkb3duIGFuZCBsb29rIGF0IHRoZSBpbmRpdmlkdWFsIHJhdGVzIGFuZCBzZWUgbXkgY29uZmlkZW5jZSBpbnRlcnZhbHMuDQoNCkkgaW5pdGlhbGx5IGNhbGN1bGF0ZWQgdGhpcyBieSBtYW51YWwgY2FsY3VsYXRpb25zLCBob3dldmVyIHRoaXMgbGVkIHRvIGVycm9ycywgc28gbXkgcHJvZmVzc29yIHBvaW50ZWQgb3V0IGEgYmV0dGVyIHdheSB0byBjYWxjdWxhdGUgaW5kaXZpZHVhbCByYXRlczoNCg0KYGBge3J9DQpyYXRlcyA8LSBsbShWYWx1ZSB+IHBlcmlvZCArIHBlcmlvZDpkZWNhZGUgLSAxLA0KICAgICAgICAgICAgZGF0YSA9IGNsaW1hdGVfcGVyaW9kcykNCg0Kc3VtbWFyeShyYXRlcykNCg0KY29uZmludChyYXRlcykNCmBgYA0KDQpUaGUgRWFybHkgYW5kIE1pZGRsZSBwZXJpb2RzIGJvdGggaGF2ZSBjb25maWRlbmNlIGludGVydmFscyB0aGF0IGluY2x1ZGUgMCB3aGljaCBtZWFucyB0aGF0IHRoZXJlIGlzbid0IGVub3VnaCBjb25maWRlbmNlIHRvIHNheSB3aGV0aGVyIHRoZSBldmlkZW5jZSBwb2ludHMgdG8gd2FybWluZyBvciBjb29saW5nIHRyZW5kcy4gSG93ZXZlciwgdGhlIExhdGUgcGVyaW9kJ3MgaW50ZXJ2YWxzIGFyZSBib3RoIHBvc2l0aXZlICgwLjE4NjczNjQgIDAuNzQzMzU1MjIpLCB3aGljaCBwcm92aWRlcyBzdGF0aXN0aWNhbCBldmlkZW5jZSB0aGF0IHRoZXJlIHdhcyB3YXJtaW5nIGR1cmluZyB0aGlzIHBlcmlvZC4NCg0KQnV0IGV2ZW4gdGhvdWdoIHRoZXNlIHJlc3VsdHMgc2hvdyB3YXJtaW5nIGluIHRoZSBsYXRlIHBlcmlvZCwgaXQgZG9lcyBub3QgbWVhbiB0aGF0IHRoZSB3YXJtaW5nIHJhdGUgaGFzIHNpZ25pZmljYW50bHkgYWNjZWxlcmF0ZWQuDQoNCkJlZm9yZSB3ZSB0ZXN0IHRoYXQsIGxldCdzIGZpcnN0IGRvIHRoZSBzYW1lIHJlZ3Jlc3Npb24gbW9kZWxzIG9uIHRoZSBkYXl0aW1lIGFuZCBuaWdodHRpbWUgdGVtcGVyYXR1cmVzLg0KDQojRGFpbHkgSGlnaHMgYW5kIERhaWx5IExvd3MNCg0KSGVyZSBpcyB0aGUgcmVncmVzc2lvbiBtb2RlbCBmb3IgdGhlIGRheXRpbWUgaGlnaDogDQoNCmBgYHtyfQ0KZGF5dGltZV9wZXJpb2RzIDwtIGRheXRpbWVfcGVyaW9kcyB8Pg0KICBtdXRhdGUoDQogICAgZGVjYWRlID0gKHllYXIgLSAxODk1KSAvIDEwLA0KICAgIHBlcmlvZCA9IGZhY3RvcihwZXJpb2QsIGxldmVscyA9IGMoIkVhcmx5IiwgIk1pZGRsZSIsICJMYXRlIikpDQogICkNCg0KZGF5bW9kZWwgPC0gbG0oVmFsdWUgfiBkZWNhZGUgKiBwZXJpb2QsIGRhdGEgPSBkYXl0aW1lX3BlcmlvZHMpDQoNCnN1bW1hcnkoZGF5bW9kZWwpDQpgYGANCkZyb20gdGhpcyBtb2RlbCwgd2UgY2FuIHNlZSB0aGF0IHRoZSBNaWRkbGUgcGVyaW9kIGluIHJlbGF0aW9uIHRvIHRoZSBFYXJseSBwZXJpb2QgaGFzIGEgcC12YWx1ZSBvZiAwLjAxNzAgd2hpY2ggaXMgc3RhdGlzdGljYWxseSBzaWduaWZpY2FudC4gVGhpcyBtZWFucyB0aGUgZGlmZmVyZW5jZSBpbiB3YXJtaW5nIHJhdGVzIGJldHdlZW4gdGhlIHR3byBwZXJpb2RzIGlzIHN0YXRpc3RpY2FsbHkgc2lnbmlmaWNhbnQuIFRoaXMgd2FybWluZyBwZXJpb2Qgd2FzIG5lZ2F0aXZlLCBtZWFuaW5nIHRoZSB3YXJtaW5nIHJhdGUgZGVjcmVhc2VkIGR1cmluZyB0aGUgTWlkZGxlIHBlcmlvZCBpbiByZWxhdGlvbiB0byB0aGUgd2FybWluZyByYXRlIGluIHRoZSBFYXJseSBwZXJpb2QuDQoNClRoZSBMYXRlIHBlcmlvZCByZWxhdGl2ZSB0byB0aGUgRWFybHkgcGVyaW9kIGhhcyBhIGRpZmZlcmVudCBzdG9yeS4gVGhlaXIgcC12YWx1ZSB3YXMgMC45MTg4IHdoaWNoIGlzIG5vdCBzaWduaWZpY2FudCwgc28gaXQgaXMgbm90IGVub3VnaCBldmlkZW5jZSB0byBzdWdnZXN0IHRoYXQgdGhlIExhdGUgcGVyaW9kJ3MgZGF5dGltZSB3YXJtaW5nIHJhdGUgaXMgZGlmZmVyZW50IHRoYW4gdGhhdCBvZiB0aGUgRWFybHkgcGVyaW9kJ3MuDQoNCk5vdyBsZXQncyBicmVhayBpdCBkb3duIGFuZCBsb29rIGF0IGNvbmZpZGVuY2UgbGV2ZWxzLg0KDQpgYGB7cn0NCmRheXJhdGVzIDwtIGxtKFZhbHVlIH4gcGVyaW9kICsgcGVyaW9kOmRlY2FkZSAtIDEsDQogICAgICAgICAgICAgICBkYXRhID0gZGF5dGltZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KGRheXJhdGVzKQ0KDQpjb25maW50KGRheXJhdGVzKQ0KYGBgDQoNCk5vbmUgb2YgdGhlc2UgdGhyZWUgcGVyaW9kcyBzaG93ZWQgc3RhdGlzdGljYWxseSBzaWduaWZpY2FudCB3YXJtaW5nIG9yIGNvb2xpbmcgdHJlbmRzIGluIHRoZSBkYXl0aW1lIGhpZ2hzLiBUaGUgY29uZmlkZW5jZSBpbnRlcnZhbHMgYWxsIGluY2x1ZGVkIHplcm8uIEl0IGlzIGludGVyZXN0aW5nIHRoYXQgdGhlcmUgd2FzIG5vdCBzaWduaWZpY2FudCB3YXJtaW5nIGluIHRoZSBsYXRlIHBlcmlvZCBsaWtlIHRoZSBvdmVyYWxsIGF2ZXJhZ2UgdGVtcGVyYXR1cmVzIGhhZC4NCg0KTm93IGxldCdzIGxvb2sgYXQgbmlnaHR0aW1lIHJlZ3Jlc3Npb24gbW9kZWw6DQoNCmBgYHtyfQ0KbmlnaHR0aW1lX3BlcmlvZHMgPC0gbmlnaHR0aW1lX3BlcmlvZHMgfD4NCiAgbXV0YXRlKA0KICAgIGRlY2FkZSA9ICh5ZWFyIC0gMTg5NSkgLyAxMCwNCiAgICBwZXJpb2QgPSBmYWN0b3IocGVyaW9kLCBsZXZlbHMgPSBjKCJFYXJseSIsICJNaWRkbGUiLCAiTGF0ZSIpKQ0KICApDQoNCm5pZ2h0bW9kZWwgPC0gbG0oVmFsdWUgfiBkZWNhZGUgKiBwZXJpb2QsIGRhdGEgPSBuaWdodHRpbWVfcGVyaW9kcykNCg0Kc3VtbWFyeShuaWdodG1vZGVsKQ0KYGBgDQoNClRoaXMgaXMgaW50ZXJlc3RpbmcgdG8gbWUsIGFzIHRoZSBuaWdodHRpbWUgcmVncmVzc2lvbiBtb2RlbCBzaG93cyB0aGF0IHRoZSBMYXRlIHBlcmlvZCBoYWQgYSBzdHJvbmdlciB3YXJtaW5nIHRyZW5kIHRoYXQgaW4gdGhlIGRheXRpbWUgdGVtcGVyYXR1cmVzLiBUaGUgTGF0ZSBwZXJpb2Qgd2FybWluZyB0cmVuZCBpbiByZWxhdGlvbiB0byB0aGUgRWFybHkgcGVyaW9kJ3MgaGFzIGEgcC12YWx1ZSBvZiAwLjAwMTE3LCB3aGljaCBtZWFucyBpdCBpcyBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50LCBzaW1pbGFyIHRvIHRoZSBvdmVyYWxsIHN1bW1lciBhdmVyYWdlcy4NCg0KDQpgYGB7cn0NCm5pZ2h0cmF0ZXMgPC0gbG0oVmFsdWUgfiBwZXJpb2QgKyBwZXJpb2Q6ZGVjYWRlIC0gMSwNCiAgICAgICAgICAgICAgICAgZGF0YSA9IG5pZ2h0dGltZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KG5pZ2h0cmF0ZXMpDQoNCmNvbmZpbnQobmlnaHRyYXRlcykNCmBgYA0KDQpUaGUgY29uZmlkZW5jZSBhbHNvIHNob3dzIHRoYXQgZm9yIHRoZSBMYXRlIHBlcmlvZCwgdGhlcmUgYXJlIHR3byBwb3NpdGl2ZSBib3VuZHMuIFRoaXMgbWVhbnMgdGhhdCB0aGVyZSBpcyBhIHN0YXRpc3RpY2FsbHkgc2lnbmlmaWNhbnQgd2FybWluZyB0cmVuZC4gVGhpcyBjb3VsZCBzdWdnZXN0IHRoYXQgbmlnaHR0aW1lIHRlbXBlcmF0dXJlcyBoYXZlIGJlZW4gaW5jcmVhc2luZyBldmVuIGFzIGRheXRpbWUgdGVtcHMgZG8gbm90Lg0KDQpUaGUgb3RoZXIgdHdvIHBlcmlvZCdzIGNvbmZpZGVuY2UgaW50ZXJ2YWxzIGNvbnRhaW4gemVyby4NCg0KYGBge3J9DQpiaW5kX3Jvd3MoDQogICJTdW1tZXIgYXZlcmFnZSIgPSBicm9vbTo6dGlkeShyYXRlcywgY29uZi5pbnQgPSBUUlVFKSwNCiAgIkRheXRpbWUgaGlnaHMiID0gYnJvb206OnRpZHkoZGF5cmF0ZXMsIGNvbmYuaW50ID0gVFJVRSksDQogICJOaWdodHRpbWUgbG93cyIgPSBicm9vbTo6dGlkeShuaWdodHJhdGVzLCBjb25mLmludCA9IFRSVUUpLA0KICAuaWQgPSAibWVhc3VyZSINCikgfD4NCiAgZmlsdGVyKHN0cl9kZXRlY3QodGVybSwgIjpkZWNhZGUiKSkgfD4NCiAgdHJhbnNtdXRlKA0KICAgIE1lYXN1cmUgPSBtZWFzdXJlLA0KICAgIFBlcmlvZCA9IHN0cl9yZW1vdmVfYWxsKHRlcm0sICJwZXJpb2R8OmRlY2FkZSIpLA0KICAgIGBXYXJtaW5nIHBlciBkZWNhZGUgKMKwRilgID0gZXN0aW1hdGUsDQogICAgYDk1JSBDSSBsb3dlcmAgPSBjb25mLmxvdywNCiAgICBgOTUlIENJIHVwcGVyYCA9IGNvbmYuaGlnaA0KICApIHw+DQogIGtuaXRyOjprYWJsZShkaWdpdHMgPSAyKQ0KYGBgDQoNCkFOQUxZU0lTDQotIHdoYXQgZG9lcyBpdCBzYXkgb3ZlcmFsbD8gd2hhdCBkb2VzIHRoYXQgbWVhbj8gaG93IGRvIHRoZXkgY29tcGFyZT8NCg0KI0NvbXBhcmluZyBEYXkgdG8gTmlnaHQNCg0KT25lIHF1ZXN0aW9uIHRoYXQgYXJvc2UgZHVyaW5nIHRoaXMgcHJvY2VzcyB3YXMgd2h5IG5pZ2h0dGltZSB0ZW1wZXJhdHVyZXMgYXJlIHJpc2luZyBmYXN0ZXIgdGhhbiBkYXl0aW1lIHRlbXBlcmF0dXJlcy4gVG8gYW5zd2VyIHRoaXMsIGZpcnN0IEkgd2lsbCBsb29rIGF0IHRoZSBjb21wYXJpc29uIGJldHdlZW4gdGhlIHR3by4gVG8gZG8gdGhpcywgd2UgY29tYmluZSB0aGUgdHdvIGRhdGFzZXRzIHNvIHdlIGNhbiBsb29rIGF0IHRoZW0gdG9nZXRoZXIsIHRoZW4gaXNvbGF0ZSB0aGUgTGF0ZSBwZXJpb2QsIHRoZW4gbG9vayBhdCB0aGUgZ2FwIGJldHdlZW4gdGhlIHR3byB0ZW1wZXJhdHVyZXMuDQoNCmBgYHtyfQ0KdGVtcGVyYXR1cmVfZ2FwIDwtIGRheXRpbWVfcGVyaW9kcyB8Pg0KICBzZWxlY3QoeWVhciwgZGVjYWRlLCBwZXJpb2QsIGhpZ2ggPSBWYWx1ZSkgfD4NCiAgaW5uZXJfam9pbigNCiAgICBuaWdodHRpbWVfcGVyaW9kcyB8PiBzZWxlY3QoeWVhciwgbG93ID0gVmFsdWUpLA0KICAgIGJ5ID0gInllYXIiDQogICkgfD4NCiAgZmlsdGVyKHBlcmlvZCA9PSAiTGF0ZSIpIHw+DQogIG11dGF0ZShnYXAgPSBoaWdoIC0gbG93KQ0KDQpnYXBfbW9kZWwgPC0gbG0oZ2FwIH4gZGVjYWRlLCBkYXRhID0gdGVtcGVyYXR1cmVfZ2FwKQ0KDQpzdW1tYXJ5KGdhcF9tb2RlbCkNCmBgYA0KDQoNCiNUZXN0aW5nIG15IEh5cG90aGVzaXMNCg0KVGhvdWdoIHRoZXJlIGlzIGxpdHRsZSB0byBub3cgZXZpZGVuY2Ugb2YgTWFyeWxhbmQgc3VtbWVyIHRlbXBlcmF0dXJlcyBhY2NlbGVyYXRpbmcgaW4gaXQncyB3YXJtaW5nLCBJIGRvIHN0aWxsIGhhdmUgdG8gdGVzdCBteSBvcmlnaW5hbCBoeXBvdGhlc2lzIG9mIHdoZXRoZXIgdGhlIGF2ZXJhZ2Ugc3VtbWVyIHRlbXBlcmF0dXJlcyBoYXZlIGluY3JlYXNlZCBhY3Jvc3MgdGhlIGVudGlyZSB0aW1lIHBlcmlvZC4NCg0KDQpJIHdpbGwgdGVzdCB0aGlzIGJ5IGRvaW5nIGEgc2ltaWxhciByZWdyZXNzaW9uIG1vZGVsIHRvIGJlZm9yZSwgYnV0IHdpdGggYWxsIHRoZSB5ZWFycyBpbiBteSBkYXRhc2V0Lg0KDQpgYGB7cn0NCm92ZXJhbGxfbW9kZWwgPC0gbG0oVmFsdWUgfiB5ZWFyLCBkYXRhID0gY2xpbWF0ZV9wZXJpb2RzKQ0KDQpzdW1tYXJ5KG92ZXJhbGxfbW9kZWwpDQoNCmNvbmZpbnQob3ZlcmFsbF9tb2RlbCkNCmBgYA0KDQpUaGUgcmVzdWx0cyBzaG93IHRoZSBwb3NpdGl2ZSByZWxhdGlvbnNoaXAgYmV0d2VlbiB5ZWFyIGFuZCB0ZW1wZXJhdHVyZSBpcyBWRVJZIHN0YXRpc3RpY2FsbHkgc2lnbmlmaWNhbnQgd2l0aCBhIHAtdmFsdWUgb2YgMi4zNzFlLTEwLiBUaGUgOTUlIGNvbmZpZGVuY2UgaW50ZXJ2YWxzIGFyZSBmcm9tIDAuMDE0MDcxNiB0byAwLjAyNTQ0OTMxLCB3aGljaCBhcmUgYm90aCBwb3NpdGl2ZS4gVGhlc2UgcmVzdWx0IHN1cHBvcnQgbXkgaHlwb3RoZXNpcyB0aGF0IE1hcnlsYW5kJ3MgYXZlcmFnZSBzdW1tZXIgdGVtcGVyYXR1cmVzIGhhdmUgaW5jcmVhc2VkIHNpbmNlIDE5ODUuDQoNCg0KI0NvbmNsdXNpb24NCg0KQmFzZWQgb24gbXkgcmVzZWFyY2gsIEkgd291bGQgc2F5IHRoZXJlIGlzIHBvdGVudGlhbCBmb3IgYSBzdG9yeSBhYm91dCBob3cgTWFyeWxhbmQgc3VtbWVycyBoYXZlIGluY3JlYXNlZCBpbiBhdmVyYWdlIHRlbXBlcmF0dXJlcyBvdmVyIHRoZSBsYXN0IGNlbnR1cnkuIEhvd2V2ZXIsIGZvciBteSBhZGRpdGlvbmFsIGh5cG90aGVzaXMgb24gd2hldGhlciB0aGVyZSB3YXMgYW4gYWNjZWxlcmF0aW9uIGluIHdhcm1pbmcsIHRoZXJlIGlzIG5vdCBzdWZmaWNpZW50IGV2aWRlbmNlLiBUaGUgb3ZlcmFsbCBzdW1tZXIgYXZlcmFnZSB0ZW1wZXJhdHVyZXMgc2hvdyB0aGF0IHRoZSBMYXRlIHBlcmlvZCB3YXMgd2FybWluZyBzaWduaWZpY2FudGx5LCBidXQgdGhlIHJhdGUgd2FzIG5vdCBzaWduaWZpY2FudGx5IGRpZmZlcmVudCBmcm9tIHRoZSBFYXJseSBwZXJpb2QuIFdoZW4gbG9va2luZyBhdCB0aGUgZGF5dGltZSBoaWdocywgdGhlIE1pZGRsZSBwZXJpb2QgcmF0ZSB3YXMgc2lnbmlmaWNhbnRseSBkaWZmZXJlbnQgZnJvbSBlYXJseSwgYnV0IHRoZSBMYXRlIHdhcyBub3QuIEFuZCBmaW5hbGx5LCB0aGUgbmlnaHR0aW1lIGxvd3MsIHRoZSBMYXRlIHBlcmlvZCB3YXJtaW5nIHdhcyBzaWduaWZpY2FudGx5IGZhc3RlciB0aGFuIHRoZSBFYXJseSBwZXJpb2Qgd2FybWluZy4gVGhpcyBpcyB0aGUgb25seSByZXN1bHQgdGhhdCBzdXBwb3J0cyBhbiBpbmNyZWFzZSBpbiB0aGUgd2FybWluZyByYXRlcywgYnV0IHRoZSBhY2NlbGVyYXRpb24gdGhlb3J5IGlzIGRpc3J1cHRlZCBieSB0aGUgZmFjdCB0aGF0IHRoZSBNaWRkbGUgcGVyaW9kIGhhZCBhIG5lZ2F0aXZlIHRyZW5kLCBub3QgYSBwb3NpdGl2ZSBvbmUuDQoNCg0KI1N0b3J5IFBpdGNoIGFuZCBSZXBvcnRpbmcgU3RyYXRlZ3kNCg0KTWFyeWxhbmQncyBzdW1tZXJzIGhhdmUgaGFkIGEgc2lnbmlmaWNhbnQgaW5jcmVhc2UgaW4gdGVtcGVyYXR1cmUgb3ZlciB0aGUgcGFzdCBjZW50dXJ5IGJhc2VkIG9uIGRhdGEgc2luY2UgMTk4NS4gV2hhdCBJIHdvdWxkIHdhbnQgdG8gZm9jdXMgb24gaXMsIGhvd2V2ZXIsIHRoZSBmYWN0IHRoYXQgdGhlIGRhaWx5IGxvdyBpbiB0ZW1wZXJhdHVyZXMgaGF2ZSBiZWVuIHdhcm1pbmcgYXQgYSBzaWduaWZpY2FudGx5IGZhc3RlciByYXRlIHJlY2VudGx5IHRoYW4gdGhleSBoYXZlIGF0IHRoZSBiZWdpbm5pbmcgb2YgdGhpcyBkYXRhLiBUaGlzIGlzIGFuIGltcG9ydGFudCBmaW5kaW5nLCBiZWNhdXNlIHBlb3BsZSByZWx5IG9uIHN1bW1lciBuaWdodHMgdG8gYmUgY29vbCBzbyB0aGF0IHRoZXkgY2FuIGZpbmQgcmVsaWVmIGZyb20gdGhlIGhlYXQgb2YgdGhlIGRheS4gVGhpcyBpcyBlc3BlY2lhbGx5IGltcG9ydGFudCBmb3IgTWFyeWxhbmQgY29tbXVuaXRpZXMgd2hvIGRvIG5vdCBoYXZlIHJlZ3VsYXIgYWlyIGNvbmRpdGlvbmluZy4gRXZlbiB0aG9zZSB3aG8gZG8gaGF2ZSBhaXIgY29uZGl0aW9uaW5nLCB0aGlzIG1lYW5zIHRoZXkgd2lsbCBzcGVuZCBtb3JlIG1vbmV5IG9uIHJ1bm5pbmcgdGhlaXIgYWlyIGNvbiwgbWVhbmluZyB0aGUgc3RhdGUgd2lsbCBnbyB0aHJvdWdoIG1vcmUgZW5lcmd5IGNvbnN1bXB0aW9uLg0KDQpNeSBzdG9yeSB3aWxsIGludmVzdGlnYXRlIHdoZXRoZXIgdGhlcmUgaGFzIGJlZW4gYSBzcGlrZSBpbiBlbmVyZ3kgY29uc3VtcHRpb24sIGFuZCB3aGV0aGVyIE1hcnlsYW5kZXJzIGhhdmUgc2VlbiBhbnkgYWZmZWN0cyBpbiB0aGVpciBwZXJzb25hbCBsaXZlcyB0byB3YXJtZXIgc3VtbWVyIG5pZ2h0cy4gSSB3b3VsZCBzcGVhayB0byBkaWZmZXJlbnQgY29tbXVuaXRpZXMgYXJvdW5kIE1hcnlsYW5kIHRvIGdldCBhIHZpZXcgb2YgdGhlIHN0YXRlIGFzIGEgd2hvbGUgYW5kIGl0J3MgcmVzcG9uc2UgdG8gdGhlc2UgY29uZGl0aW9ucy4gSSB3b3VsZCBhbHNvIHBvbGljeW1ha2VycyB0byBzZWUgaG93IHRoZXkgYXJlIHJlc3BvbmRpbmcgdG8gY2xpbWF0ZSBjaGFuZ2UsIGFuZCBzcGVjaWZpY2FsbHkgaG93IHRoZXkgYXJlIHJlc3BvbmRpbmcgdG8gdGhlIHJlc3VsdGluZyBlbmVyZ3kgY29uc3VtcHRpb24gYW5kIGhpZ2ggZWxlY3RyaWNpdHkgYmlsbHMgdGhlIHdhcm0gc3VtbWVyIG5pZ2h0cyBoYXZlIGNhdXNlZC4NCg0KDQpMSU1JVEFUSU9OUyBBTkQgRVZJREVOQ0UgRlJPTSBSRVNFQVJDSCBPRiBXSFkgVEhJUyBNSUdIVCBCRSBIQVBQRU5JTkcuIE1PUkUgU1BFQ0lGSUVEIFBMQU4NCg==</div>
 
 
 
