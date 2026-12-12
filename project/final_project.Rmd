@@ -27,9 +27,10 @@ The CSV files contained extra headings, which I initially tried to use the janit
 
 ```{r}
 library(tidyverse)
-install.packages("broom")
-install.packages("knitr")
+library(knitr)
+library(broom)
 ```
+
 ```{r}
 climate_data <- read.csv("marylandsummers.csv", skip = 2)
 ```
@@ -330,40 +331,44 @@ The confidence also shows that for the Late period, there are two positive bound
 The other two period's confidence intervals contain zero.
 
 ```{r}
-plot_data <- bind_rows(
-  "Summer average" = climate_periods,
-  "Daytime highs" = daytime_periods,
-  "Nighttime lows" = nighttime_periods,
+bind_rows(
+  "Summer average" = broom::tidy(rates, conf.int = TRUE),
+  "Daytime highs" = broom::tidy(dayrates, conf.int = TRUE),
+  "Nighttime lows" = broom::tidy(nightrates, conf.int = TRUE),
   .id = "measure"
 ) |>
-  mutate(
-    measure = factor(
-      measure,
-      levels = c("Summer average", "Daytime highs", "Nighttime lows")
-    )
-  )
-
-plot_data |>
-ggplot(aes(x = year, y = Value)) +
-  geom_point(alpha = 0.5, size = 1) +
-  geom_smooth(
-    method = "lm",
-    formula = y ~ x,
-    color = "steelblue",
-    se = TRUE
-  ) +
-  facet_grid(measure ~ period, scales = "free") +
-  labs(
-    title = "Maryland summer temperature trends",
-    subtitle = "Early: 1895–1938 | Middle: 1939–1982 | Late: 1983–2026",
-    x = "Year",
-    y = "Temperature (°F)",
-    caption = "Source: NOAA. Shaded bands show 95% confidence intervals."
-  ) +
-  theme_minimal(base_size = 12) +
-  theme(panel.grid.minor = element_blank())
+  filter(str_detect(term, ":decade")) |>
+  transmute(
+    Measure = measure,
+    Period = str_remove_all(term, "period|:decade"),
+    `Warming per decade (°F)` = estimate,
+    `95% CI lower` = conf.low,
+    `95% CI upper` = conf.high
+  ) |>
+  knitr::kable(digits = 2)
 ```
 
+ANALYSIS
+- what does it say overall? what does that mean? how do they compare?
+
+#Comparing Day to Night
+
+One question that arose during this process was why nighttime temperatures are rising faster than daytime temperatures. To answer this, first I will look at the comparison between the two. To do this, we combine the two datasets so we can look at them together, then isolate the Late period, then look at the gap between the two temperatures.
+
+```{r}
+temperature_gap <- daytime_periods |>
+  select(year, decade, period, high = Value) |>
+  inner_join(
+    nighttime_periods |> select(year, low = Value),
+    by = "year"
+  ) |>
+  filter(period == "Late") |>
+  mutate(gap = high - low)
+
+gap_model <- lm(gap ~ decade, data = temperature_gap)
+
+summary(gap_model)
+```
 
 
 #Testing my Hypothesis
@@ -396,7 +401,4 @@ Maryland's summers have had a significant increase in temperature over the past 
 My story will investigate whether there has been a spike in energy consumption, and whether Marylanders have seen any affects in their personal lives to warmer summer nights. I would speak to different communities around Maryland to get a view of the state as a whole and it's response to these conditions. I would also policymakers to see how they are responding to climate change, and specifically how they are responding to the resulting energy consumption and high electricity bills the warm summer nights have caused.
 
 
-
-#Subtraction thing
-
-At the end of my trials and errors section, I asked the question " Why are nighttime temperatures increasing in warming rate the way they are, but not daytime? What other factors is my analysis missing?" And you suggested subtracting each summer's average low from its average high. I'm not sure if that is pertinent to my hypothesis though and whether I should include it.
+LIMITATIONS AND EVIDENCE FROM RESEARCH OF WHY THIS MIGHT BE HAPPENING. MORE SPECIFIED PLAN
