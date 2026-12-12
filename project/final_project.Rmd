@@ -27,6 +27,8 @@ The CSV files contained extra headings, which I initially tried to use the janit
 
 ```{r}
 library(tidyverse)
+install.packages("broom")
+install.packages("knitr")
 ```
 ```{r}
 climate_data <- read.csv("marylandsummers.csv", skip = 2)
@@ -167,94 +169,52 @@ I started this process by looking at scatterplots of average summer temperatures
 climate_periods |> 
   ggplot() +
   geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
+  geom_smooth(aes(x = year, y = Value), method = "lm") +
+  labs(
+    title = "Maryland summer temperature trend: 1895-2026",
+    x = "Year",
+    y = "Temperature (°F)",
+    caption = "Source: NOAA. Shaded bands show 95% confidence intervals."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
 ```
 
-The graph appeared to have a positive linear relationship between year and temperature. I then made scatterplots for each period.
+The graph appeared to have a positive linear relationship between year and temperature. We will come back to the analysis of the entire 1895-2026 span later on. I then made scatterplots for each period. And I did the same with the daily average highs, and daily average lows.
 
 ```{r}
-climate_periods |>
-  filter(period == "Early") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
+plot_data <- bind_rows(
+  "Summer average" = climate_periods,
+  "Daytime highs" = daytime_periods,
+  "Nighttime lows" = nighttime_periods,
+  .id = "measure"
+) |>
+  mutate(
+    measure = factor(
+      measure,
+      levels = c("Summer average", "Daytime highs", "Nighttime lows")
+    )
+  )
 
-climate_periods |>
-  filter(period == "Middle") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-climate_periods |>
-  filter(period == "Late") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-```
-
-And I did the same with the daily average highs, and daily average lows.
-
-
-```{r}
-daytime_periods |>
-  filter(period == "Early") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-daytime_periods |>
-  filter(period == "Middle") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-daytime_periods |>
-  filter(period == "Late") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-```
-
-
-```{r}
-nighttime_periods |>
-  filter(period == "Early") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-nighttime_periods |>
-  filter(period == "Middle") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-nighttime_periods |>
-  filter(period == "Late") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-```
-
-
-```{r}
-nighttime_periods |>
-  filter(period == "Early") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-nighttime_periods |>
-  filter(period == "Middle") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
-
-nighttime_periods |>
-  filter(period == "Late") |>
-  ggplot() +
-  geom_point(aes(x = year, y = Value)) +
-  geom_smooth(aes(x = year, y = Value), method = "lm")
+plot_data |>
+ggplot(aes(x = year, y = Value)) +
+  geom_point(alpha = 0.5, size = 1) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    color = "steelblue",
+    se = TRUE
+  ) +
+  facet_grid(measure ~ period, scales = "free") +
+  labs(
+    title = "Maryland summer temperature trends",
+    subtitle = "Early: 1895–1938 | Middle: 1939–1982 | Late: 1983–2026",
+    x = "Year",
+    y = "Temperature (°F)",
+    caption = "Source: NOAA. Shaded bands show 95% confidence intervals."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
 ```
 
 
@@ -337,7 +297,7 @@ summary(dayrates)
 confint(dayrates)
 ```
 
-None of these three periods showed statistically significant warming or colling trends in the daytime hgihs. The confidence intervals all invluded zero. It is interesting that there was not significant warming in the late period like the overall average temperatures had.
+None of these three periods showed statistically significant warming or cooling trends in the daytime highs. The confidence intervals all included zero. It is interesting that there was not significant warming in the late period like the overall average temperatures had.
 
 Now let's look at nighttime regression model:
 
@@ -368,6 +328,42 @@ confint(nightrates)
 The confidence also shows that for the Late period, there are two positive bounds. This means that there is a statistically significant warming trend. This could suggest that nighttime temperatures have been increasing even as daytime temps do not.
 
 The other two period's confidence intervals contain zero.
+
+```{r}
+plot_data <- bind_rows(
+  "Summer average" = climate_periods,
+  "Daytime highs" = daytime_periods,
+  "Nighttime lows" = nighttime_periods,
+  .id = "measure"
+) |>
+  mutate(
+    measure = factor(
+      measure,
+      levels = c("Summer average", "Daytime highs", "Nighttime lows")
+    )
+  )
+
+plot_data |>
+ggplot(aes(x = year, y = Value)) +
+  geom_point(alpha = 0.5, size = 1) +
+  geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    color = "steelblue",
+    se = TRUE
+  ) +
+  facet_grid(measure ~ period, scales = "free") +
+  labs(
+    title = "Maryland summer temperature trends",
+    subtitle = "Early: 1895–1938 | Middle: 1939–1982 | Late: 1983–2026",
+    x = "Year",
+    y = "Temperature (°F)",
+    caption = "Source: NOAA. Shaded bands show 95% confidence intervals."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid.minor = element_blank())
+```
+
 
 
 #Testing my Hypothesis
