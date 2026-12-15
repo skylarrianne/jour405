@@ -6,24 +6,28 @@ output: html_notebook
 
 #Introduction and Hypothesis
 
-For my final project, I wanted to analyze data to see whether Maryland summers are warming at a faster rate than they were in the past. Climate change is an important topic, and I want to use data to see how it is affecting summers in Maryland. I got the idea after personally feeling like each summer in Maryland has been warmer than the last.
+We've all heard it before: climate change is causing the Earth to warm. In Maryland specifically, summer temperatures are getting warmer, but what's interesting is how that warming is presenting itself. Through this project, my analysis suggests that nighttime temperatures have been warming at a faster rate in recent decades. Nighttime temperatures are important in summers, as the typically lower temperatures offer people with relief from the hot days. However, if temperatures at night are rising, this could have negative effects on Marylanders' health, the state's energy consumption, and people's financial ability to keep their homes cool in the summer months. Based on my findings in this project, I want to not only investigate whether Maryland summers are getting warmer but how that warming is a part of a larger story about the effects of climate change on a Maryland resident's life.
 
-My main hypothesis is that the average summer temperatures in Maryland have increased since 1895. I want to further investigate whether the rate at which these temperatures are increasing has changed over time. The data I will be using for this analysis is from the National Oceanic and Atmospheric Administration (NOAA). I will analyze the average summer temperatures from across the state to identify potential warming trends.
+I initially became interested in this topic after personally feeling like each summer in Maryland has been warmer than the last. For my project, my main hypothesis is that the average summer temperatures have increased since 1895. I also wanted to investigate *how* the warming is happening: whether the rate of warming has changed over time, and specifically whether the rate has accelerated. To examine these ideas, I will analyze temperature data from the National Oceanic and Atmospheric Administration (NOAA), looking at both average summer temperatures as well as average daily high and low temperatures (which may be referred to as daytime and nighttime temperatures, respectively).   
+
+For this project, I will first examine descriptive statistics and use scatter plots to visualize temperature trends from three different time periods: 1895-1938, 1939-1982, and 1983-2026. Then, I will use linear regression models to calculate the warming rates for each period and compare them to see whether their differences are statistically significant. This analysis will be conducted for average summer temperatures, daily highs, and daily lows. Finally, I will test my original hypothesis by looking at the overall temperature trend since 1895. 
 
 #Data Preparation
 
 The data from NOAA can be accessed here: https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/statewide/time-series
 
-For this project, I selected the state Maryland, a three-month time period spanning from June to August, and a year range of 1895 to 2026 which is all the data the NOAA has. The data is aggregated statewide, not just individual weather stations.
+I selected Maryland, a three-month time period spanning from June to August, and a year range of 1895 to 2026 which is all the data the NOAA has. The data is aggregated statewide, not just individual weather stations. This means I can analyze temperatures trends across Maryland as a whole instead of one particular location.
 
-I downloaded three CSV files form NOAA:
+I downloaded three CSV files from NOAA:
 - The average summer temperatures
 - The average daily summer high temperatures (average daytime high)
 - The average daily summer low temperatures (average nighttime low)
 
-Each CSV has one average temperature from each year during the June-August period, not each month.
+Each CSV has one average temperature from each year during the June-August period, not each month. I chose the first measurement, average summer temperatures, because this will provide the information to test my overall hypothesis. I chose the daytime and nighttime measurements to compare whether nights are warming faster than days, as this is a common finding and I want to test whether that holds true for Maryland.
 
-The CSV files contained extra headings, which I initially tried to use the janitor package to clean up, but eventually discovered I could have R skip the first two rows. So here, the only package I am using is the tidyverse, and I am importing the NOAA CSV files using read_csv().
+The CSV files contained extra headings, which I initially tried to use the janitor package to clean up, but eventually discovered I could have R skip the first two rows. 
+
+I am loading three libraries. The tidyverse is for organizing data, the knitr is for creating tables, and the broom is for organizing my regression results. My NOAA CSV files will be imported by read.csv().
 
 ```{r}
 library(tidyverse)
@@ -41,17 +45,18 @@ daytime_high <- read.csv("summermax.csv", skip = 2)
 nighttime_low <- read.csv("summermin.csv", skip = 2)
 ```
 
-Looking at the data, there are two columns: Date and Value (which is reporting the temperature averages).
 
-For this project, to assess acceleration, I am going to break the data into three separate time periods so I can compare the temperature rates over time. After feedback, the time periods were created are:
+Looking at the data, there are two columns: Date (reporting the year) and Value (which is reporting the temperature averages).
+
+For this project, to assess acceleration, I am going to break the data into three separate time periods so I can compare the temperature rates over time. After feedback, the time periods created are:
 
 - Early (1895-1938)
 - Middle (1939-1982)
 - Late (1983-2026)
 
-Each of these periods are equally divided to contain 44 summers. 
+Each of these periods are equally divided to contain 44 summers. Examining how warming rates are changing throughout the years, instead of the overall trend, is how I will test my additional hypothesis of whether warming is accelerating.
 
-Here is the code to group the data and to get rid of any missing entries.
+Next, I used R to group the data and to get rid of any missing entries. Here is the code for average summer temperatures: 
 
 
 ```{r}
@@ -75,7 +80,6 @@ climate_periods <- climate_data |>
 To verify that the periods are grouped correctly, let's run this code to check.
 
 ```{r}
-# Check the boundaries and number of summers.
 climate_periods |>
   group_by(period) |>
   summarize(
@@ -86,13 +90,15 @@ climate_periods |>
   )
 ```
 
-The table confirms that the periods were grouped properly, as there are 44 summers in each. 
+The table confirms that the periods were grouped properly, as there are 44 summers in each. Having equally sized groups is important so that one time period doesn't have substantially more observations than another, skewing the data. 
 
-This process was through code provided by Professor Willis. My original code separated the data into three time periods using the case_when() function. The time periods that I had were 1895-1938, 1939-1982, and 1983-2026.  In my professor's code, it created a whole new table with the proper dates, eliminated any missed entries, and will allow me to use a separate dataset for my new regression analysis. He also set a time element to the data via the factor() function. This sets Early, Middle, and Late time periods into chronological order. The regression model will make Early the "reference" period, meaning the other two will be compared to it.
+This process was done through code provided by Professor Willis. My original code separated the data into three time periods using the case_when() function. However, this revised code created a more organized table with the proper dates, eliminated any missed entries, and will allow me to use a separate data set for my regression analysis. 
+
+He also set a time element to the data via the factor() function. This sets Early, Middle, and Late time periods into chronological order. The regression model will make Early the "reference" period, meaning the other two will be compared to it, and I will be able to test whether their warming rates are statistically different.
 
 I looked up the description of the factor() function here: https://www.datacamp.com/tutorial/factors-in-r
 
-I will then do this for my daytime and nighttime temperatures.
+I will then repeat this data preparation process for the daytime and nighttime temperatures data sets. All three measurements will be organized into the same time periods throughout this analysis.
 
 ```{r}
 daytime_periods <- daytime_high |>
@@ -128,18 +134,25 @@ nighttime_periods <- nighttime_low |>
 ```
 
 
-#First tests
+#Descriptive Statistics
 
-Before starting my regression models, I wanted to calculate the mean, median, and standard deviation for each time period to get a better understand of the data as a whole. I had to make a few changes to this code after instituting Professor Willis' code, because my datasets were named differently.
+Before starting my regression models, I wanted to calculate the mean, median, and standard deviation for each time period to get a better understanding of the data. The mean will allow me to compare average temperatures from each period, while the median shows the typical summer temperature that is less affected by particularly hot or cool summers. The standard deviation measures how much the temperatures have varied in each time period, which gives me an idea of whether temperatures experienced greater fluctuations.
+
+I first calculated these statistics for the average summer temperatures:
 
 ```{r}
 climate_periods |>
   group_by(period) |>
   summarize(mean_temp = mean(Value, na.rm = TRUE), median_temp = median(Value, na.rm = TRUE), sd_temp = sd(Value, na.rm = TRUE))
 ```
-Here, for the average summer temperatures, these results show that they were at their highest during the Late period. The Early and Middle periods have similar averages, while the Late has an increase. The standard deviation also gave me an idea of how much variation in temperatures occurred within each period. Here, the Middle period had the smallest, while the Late period had the largest.
+For the average summer temperatures, these results show that the Late period had the highest mean and median temperatures. The Early and Middle periods have similar averages, while the Late is higher. The mean increasing gives me confidence that my overall hypothesis is going to be supported, because it provides preliminary evidence that the average temperature may be increasing. The median increasing as well tells me that this is not just because of a few exceptionally warm days. These also give me the idea that my secondary hypothesis of accelerated warming rates could also potentially be supported, because the difference between the Late and Middle period's means is larger than the Middle and Early period's means.
 
-I then did the same calculations for the daily high and daily low temperatures.
+Early - Middle: 0.21 degrees Fahrenheit increase
+Middle - Late: 1.58 degrees Fahrenheit increase.
+
+The standard deviation also gave me an idea of how much variation in temperatures occurred within each period. Here, the Middle period had the smallest, while the Early period had the largest. However, the standard deviations are all pretty similar, which shows me that the spread of variation within each period is pretty consistent. This means the the higher temperatures in the Late period aren't also with more temperature variability.
+
+I then did the same calculations for the daily high and daily low temperatures:
 
 ```{r}
 daytime_periods |>
@@ -160,11 +173,13 @@ nighttime_periods |>
 ```
 The output shows that the average daily high and daily low temperatures have also seen a similar increase in the Late period, while the Early and Middle periods are very similar. 
 
-While these results suggest to me that Maryland average temperatures have increased, specifically in the Late period, they still don't tell me whether there has been an acceleration. For that, we need a regression model.
+While these results suggest to me that Maryland average temperatures have increased, specifically in the Late period, they still don't tell me whether those increases are statistically significant, or whether there has been an acceleration. For that, we need a regression model.
 
-#Warming Rates
+#Warming Rates with Scatter Plots
 
-I started this process by looking at scatterplots of average summer temperatures with regression lines.
+I started this process by looking at scatter plots of average summer temperatures with regression lines. I wanted to visualize the relationships between the year and the temperature before conducting my regression analysis. Adding the regression line allows me to see the general direction of the temperature trends to see whether they are in general increasing or decreasing.
+
+First, I will graph the average summer temperatures:
 
 ```{r}
 climate_periods |> 
@@ -181,7 +196,9 @@ climate_periods |>
   theme(panel.grid.minor = element_blank())
 ```
 
-The graph appeared to have a positive linear relationship between year and temperature. We will come back to the analysis of the entire 1895-2026 span later on. I then made scatterplots for each period. And I did the same with the daily average highs, and daily average lows.
+The graph appeared to have a general positive linear relationship between year and temperature across the entire 1895-2026 period. This reaffirms what the descriptive statistics suggested: that average summer temperatures are increasing. However, this does not address my secondary hypothesis. We will come back to the analysis of the entire 1895-2026 span later on. 
+
+I then made scatter plots for each period. And I did the same with the daily average highs, and daily average lows.
 
 ```{r}
 plot_data <- bind_rows(
@@ -218,14 +235,26 @@ ggplot(aes(x = year, y = Value)) +
   theme(panel.grid.minor = element_blank())
 ```
 
+The nine scatter plots together show interesting patterns across the three periods. I will write what I can see from the plots and the conclusions based on the regression lines. However, these conclusions cannot be confirmed until we've run our regression model.
 
-These scatterplots provide a good visual representation of Maryland's summer temperatures across all three periods. By adding the regression line, I can identify the general direction of the trends. The graphs show that temperatures have changed over time, although the trends differ from time period to time period, and from which temperatures we are looking at (summer average, daytime highs, or nighttime lows). 
+For the average summer temperatures, the Early period shows a slight positive trend, followed by a slight negative trend during the Middle period. The Late period shows a more substantial positive trend. This suggests that the warming rates have changed throughout time. It follows what the descriptive statistics laid out: that there was relatively little change and now there is more warming in recent decades.
 
-However, while these graphs were a good starting point for my analysis, don't provide all the information necessary. I initially tried to use t-tests to compare the periods, although, after feedback from my professor, I realized the information in those tests weren't important to my analysis. Instead, I need a test that can measure the rates of change, which would be linear regression model. This will allow me to calculate the warming rate for each period and then determine how the rates differ in statistical significance from one another.
+The daytime high temperatures are pretty similar. The Early period has a positive trend, followed by a negative trend in the Middle, and another positive trend in the Late. However, all the trends are very slight, including the Late, which differs from the Late trend in the average summer temperatures. So while this suggests that daytime temperatures are experiencing some shifts in the three periods, the most recent period does not have as substantial of a shift.
 
-#Regression
+The nighttime low temperatures show a different pattern. The Early period appears relatively flat, followed by a Middle period with another negative trend. The Late period shows the strongest positive trend out of all three measurements. This is particularly interesting when looking at the comparison to daytime high temperatures.
 
-My professor helped me create the appropriate code for the regression model. So, I introduced the decade variable, which allows us to look at warming rates per decade, rather than the individual year, as I had before. At the bottom of this code block is also the model itself.
+Looking at all three measurements, the negative trend in the Middle period stands out to me. All three periods show some degree of cooling during this time instead of warming. This is important to consider because it means that Maryland temperatures have not consistently been increasing. 
+
+Another interesting result to point out is that the nighttime temperatures have a stronger positive trend in the Late period than the other two measurements. This provides a visual that nighttime temperatures may be warming at a faster rate than daytime temperatures. We will look at whether the regression model supports this implication, however it suggests that rising nighttime temperatures might be contributing to the increase in average summer temperatures in Maryland.
+
+However, while these scatter plots are a useful visual for temperature trends, they cannot establish statistical significance. 
+
+I initially tried to use t-tests to compare the periods, although, after feedback from my professor, I realized the information in those tests wasn't important to my analysis. Instead, I need a test that can measure the rates of change, which is a linear regression model. This will allow me to calculate the warming rate for each period and then determine how the rates differ in statistical significance from one another.
+
+#Average Summer Temperature Regression Model
+
+This regression model uses the decade variable to allow us to look at warming rates per decade, rather than the individual year. Because Early is the reference period, the model uses its warming rate as the baseline and compares the Middle and Late periods' warming rates to see how they differ.
+
 
 ```{r}
 climate_periods <- climate_periods |>
@@ -236,22 +265,25 @@ climate_periods <- climate_periods |>
 model <- lm(Value ~ decade * period, data = climate_periods)
 ```
 
-Then we want to look at it's summary:
+Then we want to look at its summary:
 
 ```{r}
 summary(model)
 ```
+The model indicates that the Early period experienced an estimated warming rate of about 0.16°F. However, the p-value reveals that this is not statistically significant, meaning there is not enough statistical evidence that the rate is different from zero.
 
-In this model, there are a few important details. It shows that the Middle period, when being compared to the Early period, has a p-value of 0.0929. The Late period, when being compared to the Early period, has a p-value of 0.1217. Neither of these is below 0.05, which means they are not statistically significant.
+The Middle period had a period of cooling of about 0.18°F compared to the Early period. However, the p-value for this difference is not statistically significant, meaning that there is not enough evidence to suggest that there was a change from warming to cooling.
 
-This means that there is not sufficient statistical evidence that the warming rates from these periods were significantly different than that of the Early period.
+The Late period, once again, shows a different result. The interaction between the Late and Early period has a positive 0.3099, with a p-value of 0.1217. This shows a different warming rate than the Early period's ~0.16°F per decade, instead showing that average summer temperatures increased to ~0.47°F during the Late period. However, with the p-value, we know that this difference is not statistically significant.
+
+Looking at all these results together, the model does suggest that Maryland's average summer temperatures are experiencing different warming rates across the three periods. These trends are also the same as the ones reflected in the scatter plots. However, the Middle and Late periods don't have a statistically significant difference in warming rate compared to the Early period. This means that there isn't enough statistical significance to establish acceleration of warming from this model. 
 
 
 #Breakdown of Rates + Confidence
 
-While the model above explains whether the warming rates are significantly different from on another, I then wanted to break it down and look at the individual rates and see my confidence intervals.
+While the model above explains whether the warming rates are significantly different from on another, I then wanted to break it down and look at the individual rates and see my 95% confidence intervals.
 
-I initially calculated this by manual calculations, however this led to errors, so my professor pointed out a better way to calculate individual rates:
+I initially calculated this by manual calculations, however this led to errors, so my professor helped produce this code for me to use to calculate the rates and confidence intervals:
 
 ```{r}
 rates <- lm(Value ~ period + period:decade - 1,
@@ -261,16 +293,21 @@ summary(rates)
 
 confint(rates)
 ```
+Looking at the results, the estimated warming rate for the Early period is ~0.16°F, which is also what our previous model said as well. The p-value from the previous model let us know that this rate was not statistically significant, and the confidence intervals corroborate that finding, ranging from -0.12°F to 0.43°F. This means that while most estimates within this range are positive, which would mean warming, there is still some negative values in this range that could mean to a period of cooling. We cannot rule either out.
 
-The Early and Middle periods both have confidence intervals that include 0 which means that there isn't enough confidence to say whether the evidence points to warming or cooling trends. However, the Late period's intervals are both positive (0.1867364  0.74335522), which provides statistical evidence that there was warming during this period.
+The Middle period tells a similar story. It has an estimated -0.18°F rate of cooling, and the confidence intervals range from -0.46°F to 0.10°F, meaning that while most of the estimates might indicate a period of cooling, we don't have enough evidence to rule either out. We also know that compared to the Early period, the difference in rates is not statistically significant. The standalone p-value for this period's rate is also not statistically significant. While all that is true, the possibility of a cooling trend during the Middle period is still interesting, as it shows that the temperatures have not been warming consistently. 
 
-But even though these results show warming in the late period, it does not mean that the warming rate has significantly accelerated.
+The Late period is the one period with its confidence intervals range both being positive. The estimated warming rate is ~0.47°F per decade, and the 95% confidence intervals range from 0.19°F to 0.74°F. This proof of statistical significance is also corroborated by the p-value of 0.00123 for the Late period's warming rate without any comparisons. This is the period that shows statistically significant warming.
 
-Before we test that, let's first do the same regression models on the daytime and nighttime temperatures.
+These findings are important for my primary hypothesis that Maryland average summer temperatures are warming, as the Late period provides statistical evidence in support. The Late period is only from 1983-2026 though, and can only prove that there was warming during that time, not since 1895. 
 
-#Daily Highs and Daily Lows
+The model does not establish any evidence for my secondary hypothesis that they are warming at accelerated rates. With the regression model in the previous section and the individuals rates with 95% confidence intervals in this section, I can conclude that there is not enough statistically significant evidence to prove that warming rates are accelerating.
 
-Here is the regression model for the daytime high: 
+This distinction between my two hypotheses is important for my potential story. I will not be able to prove accelerated warming patterns. 
+
+#Daily Highs and Daily Lows Regression Models
+
+The third part of my analysis is on daytime high and nighttime low temperatures. I will run the same regression model on these as I did the average summer temperatures. Starting with the regression model for the daytime high: 
 
 ```{r}
 daytime_periods <- daytime_periods |>
@@ -283,11 +320,15 @@ daymodel <- lm(Value ~ decade * period, data = daytime_periods)
 
 summary(daymodel)
 ```
-From this model, we can see that the Middle period in relation to the Early period has a p-value of 0.0170 which is statistically significant. This means the difference in warming rates between the two periods is statistically significant. This warming period was negative, meaning the warming rate decreased during the Middle period in relation to the warming rate in the Early period.
+From this model, we can see that the Middle period warming rate in relation to the Early period warming rate has a p-value of 0.0170 which is statistically significant. This means that rate of change in daytime high temperatures is significantly different between the two periods. 
 
-The Late period relative to the Early period has a different story. Their p-value was 0.9188 which is not significant, so it is not enough evidence to suggest that the Late period's daytime warming rate is different than that of the Early period's.
+The warming rate in the Early period is ~0.32°F per decade (though this is not a statistically significant result), with the interaction between the two periods being -0.6026, that means the Middle period is cooling at -0.28°F per decade. However, we will see after the next test that this estimated cooling trend is not statistically significant, even if the difference between the two periods is.
 
-Now let's break it down and look at confidence levels.
+The Late period, compared to the Early period, has a coefficient of -0.0254, and a p-value of 0.9188. This means that there is not enough statistical evidence that the Late period's daily high's have a different rate than the Early period's. 
+
+These results show that daytime high temperature trends have changed between the Early and Middle periods, but overall does not establish that there are accelerated warming rates occurring.
+
+Now let's break down the individual rates and look at confidence levels, as we did with the overall average summer temperatures:
 
 ```{r}
 dayrates <- lm(Value ~ period + period:decade - 1,
@@ -297,8 +338,11 @@ summary(dayrates)
 
 confint(dayrates)
 ```
+None of the three periods have statistically significant individual trends. This is because all three confidence levels include zero in their ranges, which means we cannot say that they are either warming or cooling, because there are estimates that fall on both sides.
 
-None of these three periods showed statistically significant warming or cooling trends in the daytime highs. The confidence intervals all included zero. It is interesting that there was not significant warming in the late period like the overall average temperatures had.
+What's interesting though is that there is still the estimated trends of warming during the Early period, cooling during the Middle period, and then warming again during the Late period. However, none of these estimates have a low enough p-value to be statistically significant, and their confidence intervals corroborate this. 
+
+This is interesting to my analysis because the only statistically significant result is actually evidence of a change in rate between the Early and Middle periods. There is not even enough statistical evidence to say what this shift was. This tells me that while we have proof that overall summer average temperatures are increasing, it does not mean that the daily highs are increasing.
 
 Now let's look at nighttime regression model:
 
@@ -313,9 +357,13 @@ nightmodel <- lm(Value ~ decade * period, data = nighttime_periods)
 
 summary(nightmodel)
 ```
+What first stands out to me is that the Early period's warming rate is about -0.008°F, which is surprising because the Early period has had estimated positive rates in all the other models. However, this is statistically insignificant.
 
-This is interesting to me, as the nighttime regression model shows that the Late period had a stronger warming trend that in the daytime temperatures. The Late period warming trend in relation to the Early period's has a p-value of 0.00117, which means it is statistically significant, similar to the overall summer averages.
+The results also show the Middle period, in relation to the Early period, has a difference in warming rates of -0.0753. Which means the Middle period's estimated rate is around -0.08°F. This difference is, however, also not statistically significant.
 
+Finally, the Late period in relation to the Early period does show statistical significance. The difference between the two is 0.6340, meaning the Late period has a warming rate of 0.63°F, well above the previous two periods estimated rates. The p-value for this difference is 0.00117, which makes it the only period that has experience a significance change in rate.
+
+Before we analyze this though, let us check the individual rates and confidence intervals:
 
 ```{r}
 nightrates <- lm(Value ~ period + period:decade - 1,
@@ -326,9 +374,15 @@ summary(nightrates)
 confint(nightrates)
 ```
 
-The confidence also shows that for the Late period, there are two positive bounds. This means that there is a statistically significant warming trend. This could suggest that nighttime temperatures have been increasing even as daytime temps do not.
+Based on the results, the individual rates of the Early and Middle periods are not statistically significant. The Early periods rate ranges from -0.2749046°F to 0.2592598°F, while the Middle period's ranges from -0.3502394°F to 0.1839250°F. Both confidence intervals contain positive and negative values, so we cannot rule either warming or cooling out. This means there is not sufficient statistical evidence pointing to either, even if the value veer slightly negative. This is corroborated by the p-value for the Middle period's rate being 0.539 and the p-value for the Early's rate being 0.954. Both of these are statistically insignificant p-values.
 
-The other two period's confidence intervals contain zero.
+What changes in the Late period, however, is that both confidence intervals are positive bounds. The Late period's individual warming rate is 0.63°F per decade, with it's confidence intervals ranging from 0.36°F to 0.89°F. This is strong statistical evidence of nighttime low temperature warming during recent decades. To corroborate it, the p-value is 8.62e-06, way under the threshold of 0.05.
+
+Looking at both nighttime models together, the results not only show that the Late period has experienced significant nighttime warming, but also that the warming rate was significantly higher than the Early period's. This is important and useful for my analysis, because the average summer temperatures and the daytime high models did not establish this.
+
+#Comparing Rates and Confidence Intervals in all Three Measurements
+
+After analyzing each model individually, I will now combined them to compare the three measurements with each other.
 
 ```{r}
 bind_rows(
@@ -348,12 +402,21 @@ bind_rows(
   knitr::kable(digits = 2)
 ```
 
-ANALYSIS
-- what does it say overall? what does that mean? how do they compare?
+There are a few patterns to point out.
+
+First, all three measurements have a negative estimated warming rate for the Middle period. Although none of them were statistically significant, it is interesting that it was a common trend in all three. 
+
+Second, all three measurements have a positive estimated warming rate for the Late period. However, this is only statistically significant in average summer temperatures and nighttime lows. This suggests that summer daytime temperatures and nighttime temperatures have not been warming the same way, which I will analyze in the next section.
+
+Similarly, the estimated nighttime warming rate is 0.63°F per decade, which is double the estimated daytime warming rate of 0.30°F per decade.
+
+This is important for my potential story because it suggests that in recent years, the warming in the Late period is especially during the night. This could affect Maryland residents who need nighttime temperatures to stay cool in order to get relief from the heat in the day.
+
+Finally, the evidence of acceleration is not significant in every measurement. The only one that establishes statistically significant warming acceleration from the Late to Early period is the nighttime lows. The other two measurements do not show significant differences between those periods. This is an important finding, and I want to investigate it further by comparing the daytime and nighttime temperatures to see whether the difference between them has changed over time.
 
 #Comparing Day to Night
 
-One question that arose during this process was why nighttime temperatures are rising faster than daytime temperatures. To answer this, first I will look at the comparison between the two. To do this, we combine the two datasets so we can look at them together, then isolate the Late period, then look at the gap between the two temperatures.
+One question that arose during this process was if nighttime temperatures are rising faster than daytime temperatures. To answer this, I will look at the comparison between the two. To do this, we combine the two data sets so we can look at them together, isolate the Late period, then look at the gap between the two temperatures. If nighttime temperatures are increasing faster, I would expect this to show the gap growing smaller as time goes on.
 
 ```{r}
 temperature_gap <- daytime_periods |>
@@ -370,13 +433,27 @@ gap_model <- lm(gap ~ decade, data = temperature_gap)
 summary(gap_model)
 ```
 
+I will also look at the confidence interval of this model:
+
+```{r}
+confint(gap_model)
+```
+The regression model shows a negative relationship between the year and the temperature gap, which is what I expected to see. The decade coefficient is -0.3283, which means that the difference between daytime highs and nighttime lows has decreased by ~0.33°F per decade during the Late period.
+
+This result is statistically significant as well. The p-value is 0.0186, showing significant evidence that the gap has grown smaller during this period.
+
+The confidence interval for this model ranges from -0.598842°F -0.05767671°F. Both values are negative, which means that we can confidently say that the gap between the high and low temperatures is decreasing over time. By rounding the confidence intervals, we can estimate that the gap has decreased by ~0.06°F to ~0.60°F per decade.
+
+Looking at these results, alongside the results from the previous regression models, these findings prove significant evidence that nighttime temperatures have been warming faster than daytime temperatures during the Late period. 
+
+However, this does not establish *why* this gap is closing. That is something I will do in my potential story. 
 
 #Testing my Hypothesis
 
 Though there is little to now evidence of Maryland summer temperatures accelerating in it's warming, I do still have to test my original hypothesis of whether the average summer temperatures have increased across the entire time period.
 
 
-I will test this by doing a similar regression model to before, but with all the years in my dataset.
+I will test this by doing a similar regression model to my previous ones, but without separating my data into three time periods. This model will include every year from 1895-2026. This allows me to look at the overall relationship between year and average summer temperatures.
 
 ```{r}
 overall_model <- lm(Value ~ year, data = climate_periods)
@@ -386,19 +463,39 @@ summary(overall_model)
 confint(overall_model)
 ```
 
-The results show the positive relationship between year and temperature is VERY statistically significant with a p-value of 2.371e-10. The 95% confidence intervals are from 0.0140716 to 0.02544931, which are both positive. These result support my hypothesis that Maryland's average summer temperatures have increased since 1985.
+The results show a strong positive relationship between year and temperature. Maryland's average summer temperature has increased by an estimated rate of approximately 0.020°F per year. This is about 0.20°F a decade.
 
+The p-value is 2.371e-10 which is far below the 0.05 threshold, making this strong statistical evidence of a warming trend. The confidence intervals range from 0.0140716°F to 0.02544931°F, which further supports that Maryland summer average temperatures have increased since 1895. The warming rate falls between 0.14°F and 0.25°F per decade, which fits what I noted above.
 
-#Conclusion
-
-Based on my research, I would say there is potential for a story about how Maryland summers have increased in average temperatures over the last century. However, for my additional hypothesis on whether there was an acceleration in warming, there is not sufficient evidence. The overall summer average temperatures show that the Late period was warming significantly, but the rate was not significantly different from the Early period. When looking at the daytime highs, the Middle period rate was significantly different from early, but the Late was not. And finally, the nighttime lows, the Late period warming was significantly faster than the Early period warming. This is the only result that supports an increase in the warming rates, but the acceleration theory is disrupted by the fact that the Middle period had a negative trend, not a positive one.
+These results support my overall hypothesis that Maryland's average summer temperatures have increased since 1895. 
 
 
 #Story Pitch and Reporting Strategy
 
-Maryland's summers have had a significant increase in temperature over the past century based on data since 1985. What I would want to focus on is, however, the fact that the daily low in temperatures have been warming at a significantly faster rate recently than they have at the beginning of this data. This is an important finding, because people rely on summer nights to be cool so that they can find relief from the heat of the day. This is especially important for Maryland communities who do not have regular air conditioning. Even those who do have air conditioning, this means they will spend more money on running their air con, meaning the state will go through more energy consumption.
+Maryland's summers have had a significant increase in temperature over the past century based on data since 1895. What is interesting about this, however, is that the warming is not happening equally during the day and night. My analysis found that the average nighttime low temperatures have been increasing by about 0.63°F per decade during recent years (1983-2026). This rate is significantly faster than the rate of warming  over a century ago (1895-1938). In comparison, average daytime high temperatures have not shown a statistically significant warming trend from 1983-2026. In fact, the difference between daytime highs and nighttime lows has been getting smaller during this time frame, meaning that summer nights are becoming warmer relative to daytime temperatures.
 
-My story will investigate whether there has been a spike in energy consumption, and whether Marylanders have seen any affects in their personal lives to warmer summer nights. I would speak to different communities around Maryland to get a view of the state as a whole and it's response to these conditions. I would also policymakers to see how they are responding to climate change, and specifically how they are responding to the resulting energy consumption and high electricity bills the warm summer nights have caused.
+This is important to report on because it could affect the lives of Maryland residents. I want to investigate whether we are already seeing those effects. Since summer nights usually provide relief from the heat of the day, increasingly warm nights can have negative effects on residents' health. It can also affect household energy consumption, as it would change the way residents use their air conditioning, potentially increasing their electricity bill. These concerns are especially important for lower-income households and/or people who don't have access to air conditioning.
+
+In my story, I would first need to establish why Maryland is seeing this increase. There are several possibilities: 
+
+- The urban heat island effect: pavement and buildings absorb heat during the day, then at night, it cools off slower than other spaces, meaning it transfers a lot of heat slowly throughout the night. This would be interesting to look into for Maryland's cities, though a lot of Maryland is rural farmland, so this can't account for all of the temperature changes.
+
+- Cloud cover: the more heat there is during the day, the more warm air rises. As it rises and cools, it reaches saturation and forms clouds. Clouds stop IR waves from leaving the environment, meaning if there are more clouds overnight, the night can't cool off as much.
+
+I would first talk to climatologists and researchers to see about these two phenomena and how they might be affecting Maryland's night temperatures, respectively. I can also look at more localized data from the National Oceanic and Atmospheric Administration. The data I analyzed above was aggregated from all weather stations across Maryland. However, I could look at nighttime heat trends in specific areas and contact researchers of that are to see what causes and effects they are noticing.
+
+Once I have collected background research on how and why nighttime temperatures are rising, I will focus on three different areas: The effect on Maryland residents, the effect on energy consumption, and the state's response.
+
+First, I would interview Maryland residents from different communities and backgrounds to see whether warmer summer nights are affecting their daily lives. For this section, I would get in contact with researchers who can lay out the health risks for increasingly hot summers. From there, I would particularly want to talk to people from lower-income households, or people who do not have access to air conditioners. I would ask if they have noticed a change in sleep patterns, health, and how they go about trying to stay cool during the night. I would also ask what they spend on electricity to set up my next section.
+
+Second, I would investigate the warmer temperatures' effect on energy consumption. I would look at data for Maryland's residential electricity usage during the summer months and compare trends with temperature trends. This can be found in places like this: https://www.eia.gov/state/seds/seds-data-complete.php I would also speak to electricity providers and the Maryland Public Service Commission about whether they have seen changes in electricity usage during summer nights. A limitation here is that it is hard to isolate the temperature factor from other reasons why electricity bills would change, like changes in rates because of inflation.
+
+Finally, I would speak with public health officials and Maryland policymakers to see what they are doing to address the rising temperatures. I would investigate existing programs that are meant to help residents pay for their electricity bills, like some of the ones listed here: https://dhs.maryland.gov/office-of-home-energy-programs. I want to assess the effectiveness of these resources and see whether policymakers are considering more long-term solutions.
+
+All that being said, there are some limitations to this story. My analysis has been on Maryland as a whole, instead of individual communities. That means there might be communities that feel these effects more than others, and I would first need to look into the NOAA data on individual communities to identify the ones who would help the story the most.
 
 
-LIMITATIONS AND EVIDENCE FROM RESEARCH OF WHY THIS MIGHT BE HAPPENING. MORE SPECIFIED PLAN
+Sources used for the climate information in this sotry pitch: 
+
+- https://blog.ucs.org/kristy-dahl/with-climate-change-nights-are-warming-faster-than-days-why/
+
